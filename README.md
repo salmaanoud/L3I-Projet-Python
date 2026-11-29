@@ -25,6 +25,8 @@ Groupe : Groupe projet 03
 ## Fonctionnalités
 
 - Extraction des métadonnées d'un fichier MP3 ou FLAC : titre, artiste, album, durée
+- Modification et enregistrement des tags (titre, artiste, album) en console et dans l'interface graphique
+- Composition d'une playlist par glisser-déposer dans l'interface graphique
 - Exploration récursive d'un dossier (seuls les MP3 et FLAC sont retenus)
 - Génération, lecture et validation de playlists XSPF
 - Mode console avec les options `-f`, `-d`, `-o` et `-h`, et des messages d'erreur clairs
@@ -76,12 +78,14 @@ Depuis le dossier `src/cli` :
 ```
 python cli.py -h
 python cli.py -f morceau.mp3
+python cli.py -f morceau.mp3 --title "Nouveau titre" --artist "Artiste"
 python cli.py -d ./musique
 python cli.py -d ./musique -o playlist.xspf
 ```
 
 - `-h` : affiche l'aide
 - `-f` : affiche les métadonnées d'un fichier
+- `--title`, `--artist`, `--album` : avec `-f`, enregistrent de nouveaux tags dans le fichier ; pour effacer un tag, écrire `--album=` (valeur vide). La forme `--album ""` fonctionne aussi, sauf sous Windows PowerShell 5.1 qui supprime les arguments vides
 - `-d` : analyse un dossier, sous-dossiers compris
 - `-o` : avec `-d`, génère aussi une playlist XSPF
 
@@ -102,6 +106,8 @@ L'interface graphique permet de :
 - Générer une playlist XSPF.
 - Lire un morceau sélectionné.
 - Lire les morceaux d'une playlist successivement.
+- Modifier les tags (titre, artiste, album) du morceau sélectionné avec le bouton « Modifier les tags ».
+- Composer une playlist : glisser des morceaux (ou un dossier entier) du tableau vers le panneau « Ma playlist », réorganiser l'ordre en glissant les lignes, puis « Enregistrer la playlist » (format XSPF). Les boutons « Ajouter la sélection », « Retirer » et « Vider » font la même chose sans la souris.
 - Arrêter la lecture audio.
 - Afficher la pochette intégrée au morceau sélectionné.
 - Rechercher une pochette sur Internet si aucune pochette n'est affichée.
