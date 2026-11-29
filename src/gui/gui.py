@@ -7,7 +7,8 @@ Rôle :
 
     L'interface permet de choisir un dossier ou un morceau,
     de parcourir une arborescence musicale, d'afficher les
-    métadonnées et de générer une playlist au format XSPF.
+    métadonnées, de générer une playlist au format XSPF
+    et de lire des morceaux ou des playlists.
 """
 
 import tkinter as tk
@@ -22,6 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from library.explorateur import lister_fichiers_musicaux
 from library.metadata import extract_metadata
 from library.playlist_xspf import generer_playlist_par_defaut
+from library.lecteur_audio import LecteurAudio
 
 
 class MusicGUI:
@@ -52,125 +54,155 @@ class MusicGUI:
             Aucune.
         """
         self.fenetre = fenetre
+        self.lecteur = None
+        self.tache_audio = None
+        self.fenetre.protocol("WM_DELETE_WINDOW", self.fermer_fenetre)
 
-        # Configuration de la fenêtre
+        # Configuration de la fenêtre et des couleurs
         self.fenetre.title("Gestionnaire de musique MP3/FLAC")
-        self.fenetre.geometry("900x600")
+        self.fenetre.geometry("1100x680")
+        self.fenetre.minsize(780, 500)
+        fond = "#111827"
+        panneau = "#1e293b"
+        texte = "#f1f5f9"
+        secondaire = "#b4bfd0"
+        violet = "#7c3aed"
+        self.fenetre.configure(bg=fond)
 
-        # Création du bouton pour choisir un dossier
-        self.bouton_dossier = tk.Button(
-            self.fenetre,
-            text="Choisir un dossier",
-            command=self.choisir_dossier
-        )
-        self.bouton_dossier.pack(pady=10)
+        # Personnalisation des composants ttk
+        style = ttk.Style(self.fenetre)
+        style.theme_use("clam")
+        style.configure("Treeview", background=panneau,
+                        fieldbackground=panneau, foreground=texte,
+                        rowheight=32, borderwidth=0, font=("Segoe UI", 10))
+        style.configure("Treeview.Heading", background="#334155",
+                        foreground=texte, font=("Segoe UI", 10, "bold"),
+                        padding=8)
+        style.map("Treeview", background=[("selected", "#514078")],
+                  foreground=[("selected", "#ffffff")])
+        style.map("Treeview.Heading", background=[("active", "#475569")])
+        style.configure("TScrollbar", background="#475569",
+                        troughcolor=panneau, arrowcolor=texte,
+                        bordercolor=panneau, lightcolor=panneau,
+                        darkcolor=panneau)
+        style.configure("TButton", background="#334155", foreground=texte,
+                        font=("Segoe UI", 10), padding=10, borderwidth=0)
+        style.map("TButton", background=[("active", "#475569")])
+        style.configure("Lecture.TButton", background=violet,
+                        foreground="#ffffff", font=("Segoe UI", 10, "bold"),
+                        padding=10, borderwidth=0)
+        style.map("Lecture.TButton", background=[("active", "#6d28d9")])
+        style.configure("Infos.TLabelframe", background=panneau,
+                        bordercolor="#334155", relief="solid")
+        style.configure("Infos.TLabelframe.Label", background=panneau,
+                        foreground=texte, font=("Segoe UI", 11, "bold"))
+        style.configure("Infos.TLabel", background=panneau,
+                        foreground=texte, font=("Segoe UI", 10))
 
-        # Bouton pour choisir directement un morceau
-        self.bouton_morceau = tk.Button(
-            self.fenetre,
-            text="Choisir un morceau",
-            command=self.choisir_morceau
-        )
-        self.bouton_morceau.pack(pady=5)
+        # En-tête de l'application
+        entete = tk.Frame(self.fenetre, bg=fond)
+        entete.pack(fill="x", padx=22, pady=16)
+        tk.Label(entete, text="♫  Music Library", bg=fond, fg=texte,
+                 font=("Segoe UI", 23, "bold")).pack(side="left")
+        tk.Label(entete, text="MP3 / FLAC", bg=fond, fg="#c4b5fd",
+                 font=("Segoe UI", 10, "bold")).pack(side="right")
 
-        # Bouton pour générer la playlist par défaut
-        self.bouton_playlist = tk.Button(
-            self.fenetre,
-            text="Generer la playlist par defaut",
-            command=self.generer_playlist
-        )
-        self.bouton_playlist.pack(pady=5)
+        # Barre de lecture en bas de la fenêtre
+        self.cadre_audio = tk.Frame(self.fenetre, bg=panneau)
+        self.cadre_audio.pack(side="bottom", fill="x", padx=20, pady=(0, 16))
+        self.label_lecture = tk.Label(self.cadre_audio,
+                                      text="Lecture : arrêtée", bg=panneau,
+                                      fg=secondaire, font=("Segoe UI", 11))
+        self.label_lecture.pack(side="left", padx=16, pady=14)
+        self.bouton_arreter = ttk.Button(self.cadre_audio,
+                                        text="■  Arrêter la lecture",
+                                        command=self.arreter_lecture)
+        self.bouton_arreter.pack(side="right", padx=(4, 14), pady=10)
+        self.bouton_lire = ttk.Button(self.cadre_audio, text="▶  Lire le morceau",
+                                     style="Lecture.TButton",
+                                     command=self.lire_morceau_selectionne)
+        self.bouton_lire.pack(side="right", padx=4, pady=10)
 
-        # Création du conteneur pour le tableau
-        self.cadre_tableau = ttk.Frame(self.fenetre)
-        self.cadre_tableau.pack(
-            fill="both",
-            expand=True,
-            padx=20,
-            pady=10
-        )
+        # Menu latéral et espace principal
+        contenu = tk.Frame(self.fenetre, bg=fond)
+        contenu.pack(fill="both", expand=True, padx=20, pady=(0, 14))
+        menu = tk.Frame(contenu, bg=panneau, width=205)
+        menu.pack(side="left", fill="y", padx=(0, 16))
+        menu.pack_propagate(False)
+        tk.Label(menu, text="BIBLIOTHÈQUE", bg=panneau, fg=secondaire,
+                 font=("Segoe UI", 10, "bold")).pack(anchor="w", padx=14, pady=(20, 10))
+        self.bouton_dossier = ttk.Button(menu, text="Choisir un dossier",
+                                         command=self.choisir_dossier)
+        self.bouton_dossier.pack(fill="x", padx=12, pady=4)
+        self.bouton_morceau = ttk.Button(menu, text="Choisir un morceau",
+                                         command=self.choisir_morceau)
+        self.bouton_morceau.pack(fill="x", padx=12, pady=4)
+        ttk.Separator(menu).pack(fill="x", padx=14, pady=18)
+        tk.Label(menu, text="PLAYLISTS", bg=panneau, fg=secondaire,
+                 font=("Segoe UI", 10, "bold")).pack(anchor="w", padx=14, pady=(0, 10))
+        self.bouton_playlist = ttk.Button(menu, text="Générer la playlist",
+                                          command=self.generer_playlist)
+        self.bouton_playlist.pack(fill="x", padx=12, pady=4)
+        self.bouton_lire_playlist = ttk.Button(menu, text="Lire une playlist",
+                                               command=self.lire_playlist_audio)
+        self.bouton_lire_playlist.pack(fill="x", padx=12, pady=4)
+        principal = tk.Frame(contenu, bg=fond)
+        principal.pack(side="left", fill="both", expand=True)
+        tk.Label(principal, text="Ma bibliothèque", bg=fond, fg=texte,
+                 font=("Segoe UI", 17, "bold")).pack(anchor="w")
+        tk.Label(principal, text="Parcourez vos fichiers musicaux", bg=fond,
+                 fg=secondaire, font=("Segoe UI", 10)).pack(anchor="w", pady=(2, 12))
 
-        # Création de l'arborescence des fichiers musicaux
-        self.tableau = ttk.Treeview(
-            self.cadre_tableau,
-            columns=("format", "titre", "artiste", "album", "duree"),
-            show="tree headings"
-        )
+        # Informations du morceau et emplacement de la future pochette
+        self.zone_infos = ttk.LabelFrame(principal, text="Informations du morceau",
+                                         style="Infos.TLabelframe", padding=10)
+        self.zone_infos.pack(side="bottom", fill="x", pady=(12, 0))
+        self.label_pochette = tk.Label(self.zone_infos, text="♫\nPochette",
+                                        bg="#334155", fg="#c4b5fd",
+                                        font=("Segoe UI", 12), width=12, height=5)
+        self.label_pochette.pack(side="left", padx=(0, 16))
+        infos = tk.Frame(self.zone_infos, bg=panneau)
+        infos.pack(side="left", fill="both", expand=True)
+        self.label_titre = ttk.Label(infos, text="Titre :", style="Infos.TLabel", wraplength=480)
+        self.label_artiste = ttk.Label(infos, text="Artiste :", style="Infos.TLabel", wraplength=480)
+        self.label_album = ttk.Label(infos, text="Album :", style="Infos.TLabel", wraplength=480)
+        self.label_duree = ttk.Label(infos, text="Duree :", style="Infos.TLabel")
+        for label in (self.label_titre, self.label_artiste, self.label_album, self.label_duree):
+            label.pack(anchor="w", pady=3)
 
-        # Définition des colonnes
+        # Tableau des fichiers et barres de défilement
+        self.cadre_tableau = tk.Frame(principal, bg=panneau)
+        self.cadre_tableau.pack(fill="both", expand=True)
+        self.tableau = ttk.Treeview(self.cadre_tableau,
+                                    columns=("format", "titre", "artiste", "album", "duree"),
+                                    show="tree headings")
         self.tableau.heading("#0", text="Nom du fichier / Dossier")
         self.tableau.heading("format", text="Format")
         self.tableau.heading("titre", text="Titre")
         self.tableau.heading("artiste", text="Artiste")
         self.tableau.heading("album", text="Album")
-        self.tableau.heading("duree", text="Duree")
-
-        # Dimensions des colonnes
-        self.tableau.column("#0", width=220, minwidth=150)
-        self.tableau.column("format", width=70, minwidth=60)
-        self.tableau.column("titre", width=200, minwidth=100)
-        self.tableau.column("artiste", width=150, minwidth=100)
-        self.tableau.column("album", width=150, minwidth=100)
-        self.tableau.column("duree", width=70, minwidth=60)
-
-        # Barre de défilement horizontale
-        self.barre_horizontale = ttk.Scrollbar(
-            self.cadre_tableau,
-            orient="horizontal",
-            command=self.tableau.xview
-        )
+        self.tableau.heading("duree", text="Durée")
+        self.tableau.column("#0", width=210, minwidth=150)
+        self.tableau.column("format", width=65, minwidth=60, anchor="center")
+        self.tableau.column("titre", width=160, minwidth=100)
+        self.tableau.column("artiste", width=125, minwidth=100)
+        self.tableau.column("album", width=125, minwidth=100)
+        self.tableau.column("duree", width=65, minwidth=60, anchor="center")
+        self.barre_horizontale = ttk.Scrollbar(self.cadre_tableau,
+                                               orient="horizontal", command=self.tableau.xview)
         self.barre_horizontale.pack(side="bottom", fill="x")
-
-        # Liaison de la barre au tableau
-        self.tableau.configure(
-            xscrollcommand=self.barre_horizontale.set
-        )
-
-        # Affichage du tableau
+        self.barre_verticale = ttk.Scrollbar(self.cadre_tableau,
+                                             orient="vertical", command=self.tableau.yview)
+        self.barre_verticale.pack(side="right", fill="y")
+        self.tableau.configure(xscrollcommand=self.barre_horizontale.set,
+                               yscrollcommand=self.barre_verticale.set)
         self.tableau.pack(fill="both", expand=True)
-
-        # Détection de la sélection d'un morceau
-        self.tableau.bind(
-            "<<TreeviewSelect>>",
-            self.afficher_metadonnees
-        )
-
-        # Création de la zone des métadonnées
-        self.zone_infos = ttk.LabelFrame(
-            self.fenetre,
-            text="Informations du morceau"
-        )
-        self.zone_infos.pack(fill="x", padx=20, pady=10)
-
-        # Création des champs d'informations
-        self.label_titre = ttk.Label(
-            self.zone_infos,
-            text="Titre :"
-        )
-        self.label_titre.pack(anchor="w", padx=10, pady=3)
-
-        self.label_artiste = ttk.Label(
-            self.zone_infos,
-            text="Artiste :"
-        )
-        self.label_artiste.pack(anchor="w", padx=10, pady=3)
-
-        self.label_album = ttk.Label(
-            self.zone_infos,
-            text="Album :"
-        )
-        self.label_album.pack(anchor="w", padx=10, pady=3)
-
-        self.label_duree = ttk.Label(
-            self.zone_infos,
-            text="Duree :"
-        )
-        self.label_duree.pack(anchor="w", padx=10, pady=3)
+        self.tableau.bind("<<TreeviewSelect>>", self.afficher_metadonnees)
 
     def choisir_morceau(self):
         """
         Rôle :
-            Permettre à l'utilisateur de choisir un fichier MP3 ou FLAC.
+            Permettre à  l'utilisateur de choisir un fichier MP3 ou FLAC.
 
             Le fichier sélectionné est affiché dans le tableau
             avec ses métadonnées.
@@ -232,7 +264,7 @@ class MusicGUI:
     def choisir_dossier(self):
         """
         Rôle :
-            Permettre à l'utilisateur de sélectionner un dossier musical.
+            Permettre à  l'utilisateur de sélectionner un dossier musical.
 
             Rechercher les fichiers MP3 et FLAC dans le dossier
             et ses sous-dossiers, puis afficher leur arborescence
@@ -262,7 +294,7 @@ class MusicGUI:
                 open=True
             )
 
-            # Dictionnaire des dossiers déjà créés
+            # Dictionnaire des dossiers déjà  créés
             dossiers = {".": racine}
 
             # Ajout des fichiers dans l'arborescence
@@ -334,9 +366,9 @@ class MusicGUI:
     def generer_playlist(self):
         """
         Rôle :
-            Générer une playlist au format XSPF à partir d'un dossier.
+            Générer une playlist au format XSPF à  partir d'un dossier.
 
-            Permettre à l'utilisateur de choisir le dossier musical
+            Permettre à  l'utilisateur de choisir le dossier musical
             et l'emplacement d'enregistrement de la playlist.
 
             Afficher un message de confirmation ou d'erreur.
@@ -366,7 +398,7 @@ class MusicGUI:
             if not chemin_sortie:
                 return
 
-            # Génération de la playlist à l'emplacement choisi
+            # Génération de la playlist à  l'emplacement choisi
             chemin_playlist = generer_playlist_par_defaut(
                 dossier,
                 chemin_sortie
@@ -389,7 +421,7 @@ class MusicGUI:
             Réinitialiser les informations du morceau sélectionné.
 
             Remettre les champs titre, artiste, album et durée
-            à leurs valeurs initiales.
+            à  leurs valeurs initiales.
 
         Arguments :
             Aucun.
@@ -458,6 +490,120 @@ class MusicGUI:
             except (ValueError, OSError) as erreur:
                 self.effacer_metadonnees()
                 messagebox.showerror("Erreur", str(erreur))
+
+
+    def initialiser_lecteur(self):
+        """
+        Rôle :
+            Initialiser le lecteur audio uniquement au moment de son utilisation.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        if self.lecteur is None:
+            self.lecteur = LecteurAudio()
+
+    def lire_morceau_selectionne(self):
+        """
+        Rôle :
+            Lire le fichier musical sélectionné dans le tableau.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        selection = self.tableau.selection()
+        if not selection or not os.path.isfile(selection[0]):
+            messagebox.showwarning("Lecture", "Sélectionnez un morceau musical.")
+            return
+
+        try:
+            self.arreter_lecture()
+            self.initialiser_lecteur()
+            self.lecteur.lire_morceau(selection[0])
+            self.label_lecture.config(text="Lecture : en cours")
+            self.verifier_lecture()
+        except Exception as erreur:
+            self.arreter_lecture()
+            messagebox.showerror("Erreur de lecture", str(erreur))
+
+    def lire_playlist_audio(self):
+        """
+        Rôle :
+            Choisir une playlist XSPF et lancer sa lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        chemin = filedialog.askopenfilename(
+            title="Choisir une playlist",
+            filetypes=[("Playlists XSPF", "*.xspf")]
+        )
+        if not chemin:
+            return
+
+        try:
+            self.arreter_lecture()
+            self.initialiser_lecteur()
+            self.lecteur.lire_playlist(chemin)
+            self.label_lecture.config(text="Lecture : playlist en cours")
+            self.verifier_lecture()
+        except Exception as erreur:
+            self.arreter_lecture()
+            messagebox.showerror("Erreur de lecture", str(erreur))
+
+    def verifier_lecture(self):
+        """
+        Rôle :
+            Vérifier la lecture et enchaîner les morceaux sans bloquer Tkinter.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        self.tache_audio = None
+        try:
+            if self.lecteur is not None and self.lecteur.morceau_suivant():
+                self.tache_audio = self.fenetre.after(200, self.verifier_lecture)
+            else:
+                self.label_lecture.config(text="Lecture : terminée")
+        except Exception as erreur:
+            self.arreter_lecture()
+            messagebox.showerror("Erreur de lecture", str(erreur))
+
+    def arreter_lecture(self):
+        """
+        Rôle :
+            Arrêter la lecture et annuler la vérification programmée.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        if self.tache_audio is not None:
+            self.fenetre.after_cancel(self.tache_audio)
+            self.tache_audio = None
+        if self.lecteur is not None:
+            self.lecteur.arreter()
+        self.label_lecture.config(text="Lecture : arrêtée")
+
+    def fermer_fenetre(self):
+        """
+        Rôle :
+            Libérer les ressources audio avant de fermer la fenêtre.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
+        try:
+            self.arreter_lecture()
+            if self.lecteur is not None:
+                self.lecteur.fermer()
+        finally:
+            self.fenetre.destroy()
 
 
 # Lancement de l'application uniquement en exécution directe
