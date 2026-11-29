@@ -205,7 +205,7 @@ class TestMusicGUI(unittest.TestCase):
         Rôle :
             Vérifier la génération d'une playlist XSPF.
 
-            Simuler la sélection d'un dossier musical et
+            Simuler un dossier déjà exploré dans l'interface et
             le choix du fichier de sortie.
 
             Contrôler que la fonction de génération reçoit
@@ -218,22 +218,26 @@ class TestMusicGUI(unittest.TestCase):
         Valeur renvoyée :
             Aucune.
         """
-        # Simulation du choix du dossier et du fichier de sortie
+        # Simulation d'un dossier déjà exploré et du fichier de sortie
         from unittest.mock import patch
 
         dossier = os.path.abspath("test_music")
         sortie = os.path.abspath("playlist_test.xspf")
+        self.application.dossier_courant = dossier
 
         with patch(
-            "gui.gui.filedialog.askdirectory",
-            return_value=dossier
-        ), patch(
             "gui.gui.filedialog.asksaveasfilename",
             return_value=sortie
         ), patch(
             "gui.gui.generer_playlist_par_defaut",
             return_value=sortie
         ) as mock_generation, patch(
+            "gui.gui.lire_playlist",
+            return_value=[]
+        ), patch(
+            "gui.gui.valider_playlist",
+            return_value=(True, [])
+        ), patch(
             "gui.gui.messagebox.showinfo"
         ) as mock_message:
 
