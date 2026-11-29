@@ -1,6 +1,8 @@
 
 """
 playlist_xspf.py
+
+Nom : playlist_xspf.py
 Role : generation, lecture et validation de playlists au format XSPF
        (format texte/XML standard, cf https://xspf.org/), y compris la
        playlist par defaut regroupant tous les MP3/FLAC d'un dossier
@@ -8,10 +10,16 @@ Role : generation, lecture et validation de playlists au format XSPF
        quand elles sont disponibles (module metadata.py). Le fichier XSPF
        est construit et relu a la main, avec de simples chaines de
        caracteres, sans librairie XML.
+Auteur : LAIFAOUI Ines
+Version : 1.2 - 29/11/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 playlist_xspf.py <dossier>
 """
 
 import os
 import sys
+import urllib.parse
 
 # import relatif car explorateur.py et metadata.py sont dans le meme
 # package (library) ; le except gere le cas ou on lance ce fichier tout
@@ -75,13 +83,42 @@ def chemin_vers_uri(chemin):
         chemin (str) : chemin du fichier
 
     Valeur renvoyee :
-        str : l'URI correspondante (ex: "file:///home/ines/musique/a.mp3")
+        str : l'URI correspondante (ex: "file:///home/ines/musique/a.mp3").
+            Les caracteres qui ne sont pas autorises dans une URI (espace,
+            accents, #, ?, %...) sont encodes (ex: "%20" pour une espace).
     """
     chemin_absolu = os.path.abspath(chemin).replace("\\", "/")
     if not chemin_absolu.startswith("/"):
         # cas Windows, ou le chemin absolu commence par "C:/..."
         chemin_absolu = "/" + chemin_absolu
-    return "file://" + chemin_absolu
+    # on garde "/" et ":" (le ":" de "C:") tels quels, le reste est encode
+    return "file://" + urllib.parse.quote(chemin_absolu, safe="/:")
+
+
+def uri_vers_chemin(uri):
+    """
+    Role : fait l'operation inverse de chemin_vers_uri : retrouve le
+    chemin d'un fichier a partir d'une URI file:///..., en decodant les
+    caracteres encodes (%20, %C3%A9...). Sert a rouvrir une playlist
+    enregistree.
+
+    Arguments :
+        uri (str) : l'URI lue dans la balise <location> (ex:
+            "file:///home/ines/ma%20musique/a.mp3")
+
+    Valeur renvoyee :
+        str : le chemin du fichier (ex: "/home/ines/ma musique/a.mp3").
+            Si l'URI ne commence pas par "file://", elle est decodee
+            et renvoyee telle quelle.
+    """
+    chemin = uri
+    if chemin.startswith("file://"):
+        chemin = chemin[len("file://"):]
+    chemin = urllib.parse.unquote(chemin)
+    # cas Windows : "/C:/Users/..." devient "C:/Users/..."
+    if len(chemin) > 2 and chemin[0] == "/" and chemin[2] == ":":
+        chemin = chemin[1:]
+    return chemin
 
 
 def creer_playlist(pistes, chemin_sortie):
@@ -232,6 +269,26 @@ def lire_playlist(chemin):
                         piste_courante[champ] = contenu
 
     return pistes
+
+
+def lire_chemins_playlist(chemin):
+    """
+    Role : lit un fichier XSPF et renvoie les chemins des fichiers audio
+    de ses pistes (les URI de location, decodees). Sert a rouvrir une
+    playlist enregistree.
+
+    Arguments :
+        chemin (str) : chemin du fichier .xspf a lire
+
+    Valeur renvoyee :
+        list[str] : les chemins des fichiers audio, dans l'ordre de la
+            playlist (les pistes sans location sont ignorees)
+    """
+    chemins = []
+    for piste in lire_playlist(chemin):
+        if "location" in piste:
+            chemins.append(uri_vers_chemin(piste["location"]))
+    return chemins
 
 
 def valider_playlist(chemin):

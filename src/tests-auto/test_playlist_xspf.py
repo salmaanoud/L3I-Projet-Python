@@ -24,8 +24,10 @@ from library.playlist_xspf import (
     deechapper_xml,
     echapper_xml,
     generer_playlist_par_defaut,
+    lire_chemins_playlist,
     lire_playlist,
     piste_depuis_fichier,
+    uri_vers_chemin,
     valider_playlist,
 )
 
@@ -123,6 +125,131 @@ class TestCheminVersUri(unittest.TestCase):
         uri = chemin_vers_uri("dossier_relatif/a.mp3")
         self.assertTrue(uri.startswith("file:///"))
         self.assertTrue(uri.endswith("/dossier_relatif/a.mp3"))
+
+
+class TestUriEncodee(unittest.TestCase):
+    """
+    Role : regroupe les tests de l'encodage des URI (chemin_vers_uri) et
+    de l'operation inverse (uri_vers_chemin, lire_chemins_playlist),
+    necessaires pour des noms avec espaces, accents ou caracteres
+    speciaux, et pour rouvrir une playlist enregistree.
+
+    Attributs d'instance :
+        aucun
+
+    Prototypes des methodes :
+        test_*(self) : un test par comportement verifie
+    """
+
+    def test_espaces_et_accents_encodes(self):
+        """
+        Role : une espace devient %20 et un accent est encode en UTF-8 ;
+        l'URI ne contient plus de caractere interdit.
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        uri = chemin_vers_uri("/musique/Ma Musique/Été.mp3")
+        self.assertTrue(uri.endswith("/musique/Ma%20Musique/%C3%89t%C3%A9.mp3"))
+        self.assertNotIn(" ", uri)
+
+    def test_caracteres_speciaux_encodes(self):
+        """
+        Role : #, ? et % sont encodes (sinon ils changeraient le sens de
+        l'URI : # et ? commencent un fragment ou des parametres).
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        uri = chemin_vers_uri("/musique/a#b?c%d.mp3")
+        self.assertTrue(uri.endswith("/musique/a%23b%3Fc%25d.mp3"))
+
+    def test_aller_retour_chemin_uri(self):
+        """
+        Role : chemin_vers_uri puis uri_vers_chemin redonne le chemin
+        absolu de depart, meme avec des caracteres difficiles.
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        for nom in ["simple.mp3", "avec espace.mp3", "Été & Hiver.mp3",
+                    "a#b?c%d.mp3", "100% rock+roll.flac"]:
+            chemin = os.path.abspath(os.path.join("dossier test", nom))
+            with self.subTest(nom=nom):
+                # sous Windows, chemin_vers_uri remplace les \ par des /
+                self.assertEqual(uri_vers_chemin(chemin_vers_uri(chemin)),
+                                 chemin.replace("\\", "/"))
+
+    def test_uri_windows_decodee(self):
+        """
+        Role : une URI de chemin Windows (file:///C:/...) est decodee en
+        C:/... (sans le slash devant la lettre du lecteur).
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        self.assertEqual(uri_vers_chemin("file:///C:/Users/ines/Ma%20Musique/a.mp3"),
+                         "C:/Users/ines/Ma Musique/a.mp3")
+
+    def test_uri_linux_decodee(self):
+        """
+        Role : une URI de chemin Linux garde son slash initial.
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        self.assertEqual(uri_vers_chemin("file:///home/ines/a%20b.mp3"),
+                         "/home/ines/a b.mp3")
+
+    def test_texte_sans_schema_decode_seulement(self):
+        """
+        Role : un texte qui ne commence pas par file:// est seulement
+        decode, pas modifie autrement.
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        self.assertEqual(uri_vers_chemin("dossier/a%20b.mp3"), "dossier/a b.mp3")
+
+    def test_playlist_enregistree_puis_rouverte(self):
+        """
+        Role : une playlist creee avec des noms difficiles puis relue
+        redonne les memes fichiers, dans le meme ordre.
+
+        Arguments :
+            self (TestUriEncodee) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
+        with tempfile.TemporaryDirectory() as dossier:
+            chemins = [os.path.join(dossier, "Ma Musique", "Été 99.mp3"),
+                       os.path.join(dossier, "a#b", "c?d%e.flac")]
+            sortie = os.path.join(dossier, "p.xspf")
+            creer_playlist([{"location": c} for c in chemins], sortie)
+
+            relus = lire_chemins_playlist(sortie)
+            attendus = [os.path.abspath(c).replace("\\", "/") for c in chemins]
+            self.assertEqual(relus, attendus)
+            self.assertEqual(valider_playlist(sortie), (True, []))
 
 
 class TestPlaylist(unittest.TestCase):

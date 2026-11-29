@@ -10,6 +10,7 @@ Execution :
     python3 cli.py -f music.mp3
     python3 cli.py -d ./music/
     python3 cli.py -d ./music/ -o playlist.xspf
+    python3 cli.py -f music.mp3 -i
 """
 
 import argparse
@@ -23,6 +24,12 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from library.metadata import extract_metadata  # noqa: E402
 from library.explorateur import lister_fichiers_musicaux  # noqa: E402
 from library.playlist_xspf import generer_playlist_par_defaut  # noqa: E402
+from library.api_web import (  # noqa: E402
+    ErreurApi,
+    afficher_progression,
+    formater_infos,
+    obtenir_infos_album,
+)
 
 
 def format_duree(secondes):
@@ -62,7 +69,7 @@ def afficher_track(track):
 def creer_parser():
     """
     Role : construit l'analyseur de la ligne de commande (argparse) avec
-    les options -h, -f, -d et -o. Les options -f (fichier) et -d
+    les options -h, -f, -d, -o et -i. Les options -f (fichier) et -d
     (dossier) sont exclusives l'une de l'autre, comme demandé dans le
     sujet.
 
@@ -95,17 +102,62 @@ def creer_parser():
         "-o", "--output", metavar="PLAYLIST.xspf",
         help="fichier XSPF où sauvegarder la playlist (à utiliser avec -d)",
     )
+    parser.add_argument(
+        "-i", "--infos", action="store_true",
+        help="avec -f : affiche aussi les informations complètes de l'album "
+             "et les paroles de tous ses morceaux (API web, Internet requis)",
+    )
     return parser
 
 
-def traiter_fichier(chemin):
+def afficher_infos_album(track):
+    """
+    Role : option -i. Cherche sur Internet (API web) les informations
+    complètes de l'album d'un morceau, avec les paroles de tous ses
+    morceaux, et les affiche. Il faut que l'artiste et l'album soient
+    présents dans les tags du fichier.
+
+    Arguments :
+        track (Track) : le morceau dont on veut l'album
+
+    Valeur renvoyee :
+        int : 0 si l'album a été affiché, 1 en cas d'erreur (tags
+            manquants, album introuvable, pas de connexion...)
+    """
+    if not track.artist or not track.album:
+        print("Erreur : l'artiste ou l'album est absent des tags du fichier, "
+              "impossible de chercher les informations de l'album.", file=sys.stderr)
+        return 1
+
+    print()
+    print("Recherche de l'album sur Internet (cela peut prendre un moment)...")
+    try:
+        infos = obtenir_infos_album(track.artist, track.album, suivi=afficher_progression)
+    except ErreurApi as erreur:
+        print(f"Erreur : {erreur.message}", file=sys.stderr)
+        return 1
+
+    if infos is None:
+        print(f"Erreur : album « {track.album} » de {track.artist} introuvable.",
+              file=sys.stderr)
+        return 1
+
+    print()
+    print(formater_infos(infos))
+    return 0
+
+
+def traiter_fichier(chemin, infos=False):
     """
     Role : option -f. Lit les métadonnées d'un fichier MP3 ou FLAC et les
     affiche. Si le fichier n'existe pas ou n'est pas lisible, affiche un
-    message d'erreur sur la sortie d'erreur.
+    message d'erreur sur la sortie d'erreur. Avec infos=True (option -i),
+    affiche ensuite les informations complètes de l'album.
 
     Arguments :
         chemin (str) : chemin du fichier à analyser
+        infos (bool) : True pour afficher aussi l'album et ses paroles
+            (API web), False par défaut
 
     Valeur renvoyee :
         int : 0 si tout s'est bien passé, 1 en cas d'erreur
@@ -119,6 +171,8 @@ def traiter_fichier(chemin):
         print(f"Erreur : {erreur}", file=sys.stderr)
         return 1
     afficher_track(track)
+    if infos:
+        return afficher_infos_album(track)
     return 0
 
 
@@ -182,9 +236,11 @@ def main(argv=None):
                      "Tapez -h (ou --help) pour obtenir de l'aide.")
     if args.output and args.directory is None:
         parser.error("l'option -o s'utilise avec -d (génération d'une playlist).")
+    if args.infos and args.file is None:
+        parser.error("l'option -i s'utilise avec -f (informations de l'album d'un fichier).")
 
     if args.file is not None:
-        return traiter_fichier(args.file)
+        return traiter_fichier(args.file, args.infos)
     return traiter_dossier(args.directory, args.output)
 
 
