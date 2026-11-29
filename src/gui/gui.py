@@ -22,8 +22,19 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 # Import des fonctions du projet
 from library.explorateur import lister_fichiers_musicaux
 from library.metadata import extract_metadata
-from library.playlist_xspf import generer_playlist_par_defaut
+from library.playlist_xspf import (
+    generer_playlist_par_defaut,
+    lire_playlist,
+    valider_playlist,
+)
 from library.lecteur_audio import LecteurAudio
+
+# import relatif quand gui.py est importé comme module du package gui
+# (tests), import direct quand on lance « python3 gui.py »
+try:
+    from .fenetre_infos_album import FenetreInfosAlbum
+except ImportError:
+    from fenetre_infos_album import FenetreInfosAlbum
 
 
 class MusicGUI:
@@ -40,6 +51,9 @@ class MusicGUI:
         cadre_tableau : Conteneur du tableau.
         barre_horizontale : Barre de défilement horizontale.
         zone_infos : Zone d'affichage des métadonnées.
+        dossier_courant (str ou None) : Dossier exploré et affiché dans
+            le tableau (None tant qu'aucun dossier n'a été choisi). C'est
+            lui qui est utilisé pour la playlist par défaut.
     """
 
     def __init__(self, fenetre):
@@ -57,6 +71,9 @@ class MusicGUI:
         self.lecteur = None
         self.tache_audio = None
         self.fenetre.protocol("WM_DELETE_WINDOW", self.fermer_fenetre)
+
+        # Dossier actuellement exploré (aucun au démarrage)
+        self.dossier_courant = None
 
         # Configuration de la fenêtre et des couleurs
         self.fenetre.title("Gestionnaire de musique MP3/FLAC")
@@ -146,6 +163,12 @@ class MusicGUI:
         self.bouton_lire_playlist = ttk.Button(menu, text="Lire une playlist",
                                                command=self.lire_playlist_audio)
         self.bouton_lire_playlist.pack(fill="x", padx=12, pady=4)
+        ttk.Separator(menu).pack(fill="x", padx=14, pady=18)
+        tk.Label(menu, text="INTERNET", bg=panneau, fg=secondaire,
+                 font=("Segoe UI", 10, "bold")).pack(anchor="w", padx=14, pady=(0, 10))
+        self.bouton_infos = ttk.Button(menu, text="Infos de l'album",
+                                       command=self.afficher_infos_album)
+        self.bouton_infos.pack(fill="x", padx=12, pady=4)
         principal = tk.Frame(contenu, bg=fond)
         principal.pack(side="left", fill="both", expand=True)
         tk.Label(principal, text="Ma bibliothèque", bg=fond, fg=texte,
@@ -240,7 +263,9 @@ class MusicGUI:
             album = ""
             duree = ""
 
-        # Remplacement du contenu du tableau par le morceau choisi
+        # Remplacement du contenu du tableau par le morceau choisi :
+        # aucun dossier n'est plus affiché
+        self.dossier_courant = None
         for ligne in self.tableau.get_children():
             self.tableau.delete(ligne)
 
@@ -251,7 +276,7 @@ class MusicGUI:
             iid=fichier,
             text=os.path.basename(fichier),
             values=(
-                os.path.splitext(fichier)[1].lower(),
+                os.path.splitext(fichier)[1].lstrip(".").upper(),
                 titre,
                 artiste,
                 album,
@@ -279,6 +304,9 @@ class MusicGUI:
         dossier = filedialog.askdirectory()
 
         if dossier:
+            # Mémorisation du dossier exploré (utilisé pour la playlist)
+            self.dossier_courant = dossier
+
             # Recherche des fichiers MP3 et FLAC
             fichiers = lister_fichiers_musicaux(dossier)
 
@@ -324,7 +352,7 @@ class MusicGUI:
 
                 # Récupération du nom et du format
                 nom = os.path.basename(fichier)
-                format_fichier = os.path.splitext(fichier)[1].lower()
+                format_fichier = os.path.splitext(fichier)[1].lstrip(".").upper()
 
                 # Récupération des métadonnées du fichier
                 try:
@@ -366,12 +394,16 @@ class MusicGUI:
     def generer_playlist(self):
         """
         Rôle :
-            Générer une playlist au format XSPF à  partir d'un dossier.
+            Générer la playlist par défaut au format XSPF : tous les
+            fichiers MP3 et FLAC du dossier actuellement exploré (celui
+            affiché dans le tableau), sous-dossiers compris.
 
-            Permettre à  l'utilisateur de choisir le dossier musical
-            et l'emplacement d'enregistrement de la playlist.
+            Demander seulement l'emplacement d'enregistrement, avec
+            default_playlist.xspf comme nom proposé.
 
-            Afficher un message de confirmation ou d'erreur.
+            Afficher un message avec le nombre de pistes et le résultat
+            de la validation du fichier, ou un message d'erreur. Si
+            aucun dossier n'a été exploré, inviter à en choisir un.
 
         Arguments :
             Aucun.
@@ -379,41 +411,101 @@ class MusicGUI:
         Valeur renvoyée :
             Aucune.
         """
-        dossier = filedialog.askdirectory(
-            title="Choisir un dossier pour la playlist"
+        if not self.dossier_courant:
+            messagebox.showwarning(
+                "Aucun dossier",
+                "Choisissez d'abord un dossier à explorer "
+                "(bouton « Choisir un dossier »)."
+            )
+            return
+
+        # Choix du nom et de l'emplacement de la playlist
+        chemin_sortie = filedialog.asksaveasfilename(
+            title="Enregistrer la playlist XSPF",
+            defaultextension=".xspf",
+            filetypes=[("Playlists XSPF", "*.xspf")],
+            initialfile="default_playlist.xspf"
         )
 
-        if not dossier:
+        if not chemin_sortie:
             return
 
         try:
-            # Choix du nom et de l'emplacement de la playlist
-            chemin_sortie = filedialog.asksaveasfilename(
-                title="Enregistrer la playlist XSPF",
-                defaultextension=".xspf",
-                filetypes=[("Playlists XSPF", "*.xspf")],
-                initialfile="default_playlist.xspf"
-            )
-
-            if not chemin_sortie:
-                return
-
-            # Génération de la playlist à  l'emplacement choisi
+            # Génération de la playlist du dossier exploré
             chemin_playlist = generer_playlist_par_defaut(
-                dossier,
+                self.dossier_courant,
                 chemin_sortie
             )
 
-            messagebox.showinfo(
-                "Playlist generee",
-                f"La playlist a ete creee :\n{os.path.abspath(chemin_playlist)}"
-            )
+            # Contrôle du fichier généré
+            nombre_pistes = len(lire_playlist(chemin_playlist))
+            valide, erreurs = valider_playlist(chemin_playlist)
 
-        except Exception as erreur:
+        except OSError as erreur:
             messagebox.showerror(
                 "Erreur",
                 f"Impossible de generer la playlist :\n{erreur}"
             )
+            return
+
+        message = (
+            f"La playlist a ete creee :\n{os.path.abspath(chemin_playlist)}"
+            f"\n\n{nombre_pistes} piste(s)."
+        )
+        if valide:
+            message += "\nLe fichier est valide."
+        else:
+            message += "\nAttention, le fichier n'est pas valide :\n- "
+            message += "\n- ".join(erreurs)
+
+        messagebox.showinfo("Playlist generee", message)
+
+    def afficher_infos_album(self):
+        """
+        Rôle :
+            Afficher les informations complètes de l'album du morceau
+            sélectionné, avec les paroles de tous ses morceaux, dans une
+            nouvelle fenêtre (recherche par API web sur Internet).
+
+            Un message est affiché si aucun morceau n'est sélectionné,
+            si le fichier est illisible ou si son artiste ou son album
+            est absent des tags.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        selection = self.tableau.selection()
+
+        if not selection or not os.path.isfile(selection[0]):
+            messagebox.showwarning(
+                "Aucun morceau",
+                "Sélectionnez d'abord un morceau dans le tableau."
+            )
+            return
+
+        try:
+            morceau = extract_metadata(selection[0])
+        except (ValueError, OSError) as erreur:
+            messagebox.showerror("Erreur", str(erreur))
+            return
+
+        if not morceau.artist or not morceau.album:
+            messagebox.showwarning(
+                "Tags manquants",
+                "L'artiste ou l'album est absent des tags de ce morceau : "
+                "impossible de chercher les informations de l'album."
+            )
+            return
+
+        fenetre_album = FenetreInfosAlbum(
+            self.fenetre,
+            morceau.artist,
+            morceau.album
+        )
+        fenetre_album.lancer_recherche()
 
     def effacer_metadonnees(self):
         """

@@ -1,11 +1,18 @@
 
 """
 explorateur.py
+
+Nom : explorateur.py
 Role : exploration recursive d'un dossier pour recuperer tous les fichiers
        musicaux MP3 et FLAC. Un fichier n'est retenu que si son extension
        est bonne ET si le type MIME lu dans le contenu du fichier (ses
        premiers octets) correspond a cette extension, comme demande dans
        le sujet.
+Auteur : LAIFAOUI Ines
+Version : 1.1 - 09/11/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 explorateur.py <dossier>
 """
 
 import os
