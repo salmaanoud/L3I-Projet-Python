@@ -38,8 +38,10 @@ from library.api_web import ErreurApi
 # import relatif quand gui.py est importe comme module du package gui
 # (tests), import direct quand on lance  python3 gui.py 
 try:
+    from .editeur_tags import EditeurTags
     from .fenetre_infos_album import FenetreInfosAlbum
 except ImportError:
+    from editeur_tags import EditeurTags
     from fenetre_infos_album import FenetreInfosAlbum
 
 
@@ -163,6 +165,9 @@ class MusicGUI:
         self.bouton_morceau = ttk.Button(menu, text="Choisir un morceau",
                                          command=self.choisir_morceau)
         self.bouton_morceau.pack(fill="x", padx=12, pady=4)
+        self.bouton_tags = ttk.Button(menu, text="Modifier les tags",
+                                      command=self.modifier_tags_selectionne)
+        self.bouton_tags.pack(fill="x", padx=12, pady=4)
         ttk.Separator(menu).pack(fill="x", padx=14, pady=18)
         tk.Label(menu, text="PLAYLISTS", bg=panneau, fg=secondaire,
                  font=("Segoe UI", 10, "bold")).pack(anchor="w", padx=14, pady=(0, 10))
@@ -756,6 +761,54 @@ class MusicGUI:
             messagebox.showinfo("Pochette", "Pochette enregistrée.")
         except (OSError, ValueError) as erreur:
             messagebox.showerror("Erreur de sauvegarde", str(erreur))
+
+    def modifier_tags_selectionne(self):
+        """
+        Rôle :
+            Ouvrir la fenêtre de modification des tags du morceau
+            sélectionné dans le tableau.
+
+            La lecture est arrêtée avant, car le fichier en cours de
+            lecture ne peut pas toujours être modifié (Windows).
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        selection = self.tableau.selection()
+        if not selection or not os.path.isfile(selection[0]):
+            messagebox.showwarning("Modifier les tags",
+                                   "Sélectionnez un morceau musical.")
+            return
+
+        self.arreter_lecture()
+        try:
+            EditeurTags(self.fenetre, selection[0], self.apres_modification_tags)
+        except ValueError as erreur:
+            messagebox.showerror("Erreur", str(erreur))
+
+    def apres_modification_tags(self, morceau):
+        """
+        Rôle :
+            Mettre à jour le tableau et la zone d'informations
+            après l'enregistrement de nouveaux tags.
+
+        Arguments :
+            morceau (Track) :
+                Morceau relu depuis le fichier modifié.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        if self.tableau.exists(morceau.path):
+            valeurs = list(self.tableau.item(morceau.path, "values"))
+            valeurs[1] = morceau.title
+            valeurs[2] = morceau.artist
+            valeurs[3] = morceau.album
+            self.tableau.item(morceau.path, values=valeurs)
+        self.afficher_metadonnees(None)
 
     def initialiser_lecteur(self):
         """
