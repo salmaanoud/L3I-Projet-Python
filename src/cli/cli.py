@@ -1,16 +1,24 @@
 """
 cli.py
-Role : interface en ligne de commande (CLI) du projet : affichage des
-       métadonnées d'un fichier MP3/FLAC, analyse récursive d'un dossier et
-       génération d'une playlist XSPF. Réutilise la bibliothèque
-       (metadata.py, explorateur.py, playlist_xspf.py).
 
-Execution :
-    python3 cli.py -h
-    python3 cli.py -f music.mp3
-    python3 cli.py -d ./music/
-    python3 cli.py -d ./music/ -o playlist.xspf
-    python3 cli.py -f music.mp3 -i
+Nom : cli.py
+Role : interface en ligne de commande (CLI) du projet : affichage des
+       métadonnées d'un fichier MP3/FLAC, modification de ses tags
+       (--title, --artist, --album), analyse récursive d'un dossier et
+       génération d'une playlist XSPF. Réutilise la bibliothèque
+       (metadata.py, explorateur.py, playlist_xspf.py, api_web.py).
+Auteur : SIMYA Meriem
+Version : 1.1 - 29/11/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 cli.py -h
+            python3 cli.py -f music.mp3
+            python3 cli.py -f music.mp3 --title "Nouveau titre" --artist "Artiste"
+            python3 cli.py -f music.mp3 --album=      (efface l'album)
+            python3 cli.py -f music.mp3 -i
+            python3 cli.py -d ./music/
+            python3 cli.py -d ./music/ -o playlist.xspf
+            (depuis le dossier src/cli)
 """
 
 import argparse
@@ -21,7 +29,7 @@ import sys
 # de recherche pour que « import library » fonctionne.
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from library.metadata import extract_metadata  # noqa: E402
+from library.metadata import extract_metadata, write_metadata  # noqa: E402
 from library.explorateur import lister_fichiers_musicaux  # noqa: E402
 from library.playlist_xspf import generer_playlist_par_defaut  # noqa: E402
 from library.api_web import (  # noqa: E402
@@ -69,7 +77,8 @@ def afficher_track(track):
 def creer_parser():
     """
     Role : construit l'analyseur de la ligne de commande (argparse) avec
-    les options -h, -f, -d, -o et -i. Les options -f (fichier) et -d
+    les options -h, -f, -d, -o et -i, ainsi que --title, --artist et --album
+    pour modifier les tags d'un fichier. Les options -f (fichier) et -d
     (dossier) sont exclusives l'une de l'autre, comme demandé dans le
     sujet.
 
@@ -106,6 +115,20 @@ def creer_parser():
         "-i", "--infos", action="store_true",
         help="avec -f : affiche aussi les informations complètes de l'album "
              "et les paroles de tous ses morceaux (API web, Internet requis)",
+    )
+    # modification des tags : seulement avec -f ; pour effacer un tag, écrire
+    # --album= (valeur vide), car PowerShell 5.1 supprime l'argument ""
+    parser.add_argument(
+        "--title", metavar="TITRE",
+        help="nouveau titre du morceau (à utiliser avec -f ; --title= efface le tag)",
+    )
+    parser.add_argument(
+        "--artist", metavar="ARTISTE",
+        help="nouvel artiste du morceau (à utiliser avec -f ; --artist= efface le tag)",
+    )
+    parser.add_argument(
+        "--album", metavar="ALBUM",
+        help="nouvel album du morceau (à utiliser avec -f ; --album= efface le tag)",
     )
     return parser
 
@@ -176,6 +199,36 @@ def traiter_fichier(chemin, infos=False):
     return 0
 
 
+def modifier_tags(chemin, titre, artiste, album):
+    """
+    Role : options -f avec --title, --artist et/ou --album. Enregistre les
+    nouveaux tags dans le fichier MP3 ou FLAC, puis affiche les
+    métadonnées relues dans le fichier pour montrer le résultat. Si le
+    fichier n'existe pas ou ne peut pas être modifié, affiche un message
+    d'erreur sur la sortie d'erreur.
+
+    Arguments :
+        chemin (str) : chemin du fichier à modifier
+        titre (str ou None) : nouveau titre (None = inchangé, "" = effacé)
+        artiste (str ou None) : nouvel artiste (None = inchangé, "" = effacé)
+        album (str ou None) : nouvel album (None = inchangé, "" = effacé)
+
+    Valeur renvoyee :
+        int : 0 si les tags ont été enregistrés, 1 en cas d'erreur
+    """
+    if not os.path.isfile(chemin):
+        print(f"Erreur : le fichier « {chemin} » n'existe pas.", file=sys.stderr)
+        return 1
+    try:
+        track = write_metadata(chemin, title=titre, artist=artiste, album=album)
+    except ValueError as erreur:
+        print(f"Erreur : {erreur}", file=sys.stderr)
+        return 1
+    print(f"Tags enregistrés dans « {chemin} ».")
+    afficher_track(track)
+    return 0
+
+
 def traiter_dossier(dossier, sortie):
     """
     Role : option -d. Explore un dossier et tous ses sous-dossiers,
@@ -216,9 +269,10 @@ def traiter_dossier(dossier, sortie):
 def main(argv=None):
     """
     Role : point d'entrée du mode console. Lit la ligne de commande, vérifie
-    les combinaisons d'options, puis lance le traitement d'un fichier (-f)
-    ou d'un dossier (-d). Sans paramètre, affiche une erreur qui propose
-    l'aide (-h).
+    les combinaisons d'options, puis lance le traitement d'un fichier (-f),
+    la modification de ses tags (-f avec --title, --artist ou --album) ou
+    le traitement d'un dossier (-d). Sans paramètre, affiche une erreur
+    qui propose l'aide (-h).
 
     Arguments :
         argv (list[str] ou None) : arguments de la ligne de commande
@@ -239,7 +293,18 @@ def main(argv=None):
     if args.infos and args.file is None:
         parser.error("l'option -i s'utilise avec -f (informations de l'album d'un fichier).")
 
+    tags = (args.title, args.artist, args.album)
+    modification = any(tag is not None for tag in tags)
+    if modification and args.file is None:
+        parser.error("les options --title, --artist et --album s'utilisent "
+                     "avec -f (modification des tags d'un fichier).")
+    if modification and args.infos:
+        parser.error("l'option -i ne se combine pas avec --title, --artist "
+                     "ni --album : modifiez d'abord les tags, puis relancez avec -i.")
+
     if args.file is not None:
+        if modification:
+            return modifier_tags(args.file, *tags)
         return traiter_fichier(args.file, args.infos)
     return traiter_dossier(args.directory, args.output)
 
