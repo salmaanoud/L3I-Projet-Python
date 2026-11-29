@@ -1,14 +1,19 @@
 """
-Module : Interface graphique
+gui.py
 
-Role :
-    Fournir une interface graphique Tkinter pour le gestionnaire
-    de fichiers musicaux MP3 et FLAC.
-
-    L'interface permet de choisir un dossier ou un morceau,
-    de parcourir une arborescence musicale, d'afficher les
-    metadonnees, de generer une playlist au format XSPF
-    et de lire des morceaux ou des playlists.
+Nom : gui.py
+Role : interface graphique Tkinter du gestionnaire de fichiers musicaux
+       MP3 et FLAC : exploration d'un dossier, affichage et modification
+       des métadonnées, pochettes, informations d'album et paroles
+       (API web), génération et lecture de playlists XSPF, et composition
+       d'une playlist par glisser-déposer.
+Auteur : ANOUD Salma, LAIFAOUI Ines, SIMYA Meriem
+Version : 1.2 - 29/11/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 gui.py
+            (depuis le dossier src/gui ; python3 src/gui/gui.py depuis
+            la racine du projet)
 """
 
 import tkinter as tk
@@ -38,9 +43,11 @@ from library.api_web import ErreurApi
 # import relatif quand gui.py est importe comme module du package gui
 # (tests), import direct quand on lance  python3 gui.py 
 try:
+    from .composeur_playlist import ComposeurPlaylist
     from .editeur_tags import EditeurTags
     from .fenetre_infos_album import FenetreInfosAlbum
 except ImportError:
+    from composeur_playlist import ComposeurPlaylist
     from editeur_tags import EditeurTags
     from fenetre_infos_album import FenetreInfosAlbum
 
@@ -88,8 +95,8 @@ class MusicGUI:
 
         # Configuration de la fenetre et des couleurs
         self.fenetre.title("Gestionnaire de musique MP3/FLAC")
-        self.fenetre.geometry("1100x680")
-        self.fenetre.minsize(780, 500)
+        self.fenetre.geometry("1280x720")
+        self.fenetre.minsize(1000, 680)
         fond = "#111827"
         panneau = "#1e293b"
         texte = "#f1f5f9"
@@ -190,6 +197,9 @@ class MusicGUI:
         self.bouton_pochette_web = ttk.Button(menu, text="Chercher une pochette",
                                               command=self.rechercher_pochette)
         self.bouton_pochette_web.pack(fill="x", padx=12, pady=3)
+        # Panneau « Ma playlist » : composition par glisser-déposer
+        self.composeur = ComposeurPlaylist(contenu)
+        self.composeur.pack(side="right", fill="y", padx=(16, 0))
         principal = tk.Frame(contenu, bg=fond)
         principal.pack(side="left", fill="both", expand=True)
         tk.Label(principal, text="Ma bibliothèque", bg=fond, fg=texte,
@@ -246,6 +256,7 @@ class MusicGUI:
                                yscrollcommand=self.barre_verticale.set)
         self.tableau.pack(fill="both", expand=True)
         self.tableau.bind("<<TreeviewSelect>>", self.afficher_metadonnees)
+        self.composeur.activer_glisser(self.tableau)
 
     def choisir_morceau(self):
         """
@@ -704,7 +715,13 @@ class MusicGUI:
                 self.effacer_pochette()
 
     def effacer_pochette(self):
-        """Role : Reinitialiser la zone de la pochette."""
+        """
+        Role : Reinitialiser la zone de la pochette : remettre le texte
+        par defaut, oublier l'image affichee et desactiver le bouton de
+        sauvegarde.
+        Arguments : Aucun.
+        Valeur renvoyee : Aucune.
+        """
         self.label_pochette.config(image="", text="♫\nPochette", width=12, height=5)
         self.image_pochette = None
         self.donnees_pochette = None
@@ -724,7 +741,15 @@ class MusicGUI:
         self.bouton_sauvegarder_pochette.config(state="normal")
 
     def rechercher_pochette(self):
-        """Role : Rechercher et afficher une pochette absente des tags."""
+        """
+        Role : Rechercher sur Internet la pochette du morceau selectionne
+        quand aucune n'est affichee, puis l'afficher. Un message est
+        montre si aucun morceau n'est selectionne, si l'artiste ou
+        l'album manque dans les tags, si rien n'est trouve ou en cas
+        d'erreur.
+        Arguments : Aucun.
+        Valeur renvoyee : Aucune.
+        """
         selection = self.tableau.selection()
         if not selection or not os.path.isfile(selection[0]):
             messagebox.showwarning("Pochette", "Sélectionnez un morceau musical.")
@@ -746,7 +771,14 @@ class MusicGUI:
             messagebox.showerror("Erreur de pochette", str(erreur))
 
     def enregistrer_pochette(self):
-        """Role : Sauvegarder la pochette apres confirmation de l'utilisateur."""
+        """
+        Role : Sauvegarder la pochette affichee sous le nom cover.jpg
+        dans le dossier du morceau selectionne, apres confirmation de
+        l'utilisateur. Ne fait rien s'il n'y a pas de morceau selectionne
+        ou de pochette affichee.
+        Arguments : Aucun.
+        Valeur renvoyee : Aucune.
+        """
         selection = self.tableau.selection()
         if not selection or not os.path.isfile(selection[0]) or self.donnees_pochette is None:
             return
