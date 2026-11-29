@@ -27,6 +27,7 @@ from library.explorateur import lister_fichiers_musicaux
 from library.metadata import extract_metadata
 from library.playlist_xspf import (
     generer_playlist_par_defaut,
+    lire_chemins_playlist,
     lire_playlist,
     valider_playlist,
 )
@@ -48,7 +49,8 @@ class MusicGUI:
         Representer l'interface graphique du gestionnaire musical.
 
         Cette classe permet de parcourir les fichiers MP3 et FLAC,
-        d'afficher leurs metadonnees et de generer des playlists XSPF.
+        d'afficher leurs metadonnees, de generer des playlists XSPF et de
+        rouvrir une playlist enregistree.
 
     Attributs :
         fenetre : Fenetre principale Tkinter.
@@ -167,6 +169,9 @@ class MusicGUI:
         self.bouton_playlist = ttk.Button(menu, text="Générer la playlist",
                                           command=self.generer_playlist)
         self.bouton_playlist.pack(fill="x", padx=12, pady=4)
+        self.bouton_ouvrir_playlist = ttk.Button(menu, text="Ouvrir une playlist",
+                                                 command=self.ouvrir_playlist)
+        self.bouton_ouvrir_playlist.pack(fill="x", padx=12, pady=4)
         self.bouton_lire_playlist = ttk.Button(menu, text="Lire une playlist",
                                                command=self.lire_playlist_audio)
         self.bouton_lire_playlist.pack(fill="x", padx=12, pady=4)
@@ -473,6 +478,87 @@ class MusicGUI:
             message += "\n- ".join(erreurs)
 
         messagebox.showinfo("Playlist generee", message)
+
+    def ouvrir_playlist(self):
+        """
+        Rôle :
+            Rouvrir une playlist XSPF enregistrée : choisir le fichier,
+            puis afficher ses pistes dans le tableau avec leurs
+            métadonnées, à la place du contenu actuel.
+
+            Un fichier musical qui n'existe plus (déplacé ou supprimé)
+            est affiché avec la mention « Fichier introuvable », et un
+            avertissement indique combien de pistes sont concernées.
+            Un morceau présent plusieurs fois n'est affiché qu'une fois.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        chemin_playlist = filedialog.askopenfilename(
+            title="Ouvrir une playlist",
+            filetypes=[("Playlists XSPF", "*.xspf")]
+        )
+        if not chemin_playlist:
+            return
+
+        try:
+            valide, erreurs = valider_playlist(chemin_playlist)
+            if not valide:
+                messagebox.showerror(
+                    "Playlist invalide",
+                    "Ce fichier n'est pas une playlist XSPF valide :\n"
+                    + "\n".join(erreurs)
+                )
+                return
+            chemins = lire_chemins_playlist(chemin_playlist)
+        except (OSError, ValueError) as erreur:
+            messagebox.showerror("Erreur", f"Impossible de lire la playlist :\n{erreur}")
+            return
+
+        if not chemins:
+            messagebox.showwarning("Playlist vide", "Cette playlist ne contient aucune piste.")
+            return
+
+        # Remplacement du contenu du tableau par les pistes de la playlist :
+        # aucun dossier n'est plus affiché
+        self.dossier_courant = None
+        for ligne in self.tableau.get_children():
+            self.tableau.delete(ligne)
+        self.effacer_metadonnees()
+
+        introuvables = 0
+        for fichier in chemins:
+            fichier = os.path.normpath(fichier)
+            if self.tableau.exists(fichier):
+                continue
+            format_fichier = os.path.splitext(fichier)[1].lstrip(".").upper()
+            if os.path.isfile(fichier):
+                try:
+                    morceau = extract_metadata(fichier)
+                    valeurs = (
+                        format_fichier,
+                        morceau.title or "",
+                        morceau.artist or "",
+                        morceau.album or "",
+                        f"{int(morceau.duration // 60)}:{int(morceau.duration % 60):02d}"
+                    )
+                except (ValueError, OSError):
+                    valeurs = (format_fichier, "", "", "", "")
+            else:
+                introuvables += 1
+                valeurs = (format_fichier, "Fichier introuvable", "", "", "")
+            self.tableau.insert("", "end", iid=fichier,
+                                text=os.path.basename(fichier), values=valeurs)
+
+        if introuvables:
+            messagebox.showwarning(
+                "Fichiers introuvables",
+                f"{introuvables} fichier(s) de la playlist n'existent plus à "
+                "l'emplacement enregistré (déplacés ou supprimés)."
+            )
 
     def afficher_infos_album(self):
         """
