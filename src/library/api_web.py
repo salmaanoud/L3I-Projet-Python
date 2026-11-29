@@ -42,6 +42,8 @@ DELAI_MAX = 10
 
 # MusicBrainz limite a environ une requete par seconde
 PAUSE_ENTRE_REQUETES = 1.1
+NOMBRE_ESSAIS = 3
+PAUSE_NOUVEL_ESSAI = 3
 
 
 class ErreurApi(Exception):
@@ -91,19 +93,24 @@ def lire_json(url):
             dict)
     """
     requete = urllib.request.Request(url, headers={"User-Agent": AGENT_UTILISATEUR})
-    try:
-        with urllib.request.urlopen(requete, timeout=DELAI_MAX) as reponse:
-            corps = reponse.read().decode("utf-8")
-    except urllib.error.HTTPError as erreur:
-        serveur = urllib.parse.urlparse(url).netloc
-        message = f"le serveur {serveur} a repondu avec l'erreur {erreur.code}"
-        if erreur.code == 503:
-            message += " (service indisponible ou trop de requetes, reessayez dans un instant)"
-        raise ErreurApi(message, erreur.code)
-    except urllib.error.URLError:
-        raise ErreurApi("connexion impossible (verifiez votre acces a Internet)")
-    except OSError:
-        raise ErreurApi("le serveur n'a pas repondu a temps")
+    for essai in range(1, NOMBRE_ESSAIS + 1):
+        try:
+            with urllib.request.urlopen(requete, timeout=DELAI_MAX) as reponse:
+                corps = reponse.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as erreur:
+            if erreur.code == 503 and essai < NOMBRE_ESSAIS:
+                time.sleep(PAUSE_NOUVEL_ESSAI)
+                continue
+            serveur = urllib.parse.urlparse(url).netloc
+            message = f"le serveur {serveur} a repondu avec l'erreur {erreur.code}"
+            if erreur.code == 503:
+                message += " (service indisponible ou trop de requetes, reessayez dans un instant)"
+            raise ErreurApi(message, erreur.code)
+        except urllib.error.URLError:
+            raise ErreurApi("connexion impossible (verifiez votre acces a Internet)")
+        except OSError:
+            raise ErreurApi("le serveur n'a pas repondu a temps")
 
     try:
         return json.loads(corps)
