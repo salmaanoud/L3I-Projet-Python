@@ -1,9 +1,9 @@
 """
 Module : Lecture audio
 
-Rôle :
+Role :
     Permettre la lecture des fichiers musicaux MP3 et FLAC
-    ainsi que des playlists XSPF à l'aide de pygame.
+    ainsi que des playlists XSPF a l'aide de pygame.
 
     Ce module est utilisable depuis l'interface graphique
     et l'interface en ligne de commande.
@@ -17,20 +17,20 @@ from .playlist_xspf import lire_playlist, valider_playlist
 
 class LecteurAudio:
     """
-    Rôle :
-        Gérer la lecture et l'arrêt des fichiers musicaux
-        ainsi que l'enchaînement des morceaux d'une playlist.
+    Role :
+        Gerer la lecture et l'arret des fichiers musicaux
+        ainsi que l'enchainement des morceaux d'une playlist.
     """
 
     def __init__(self):
         """
-        Rôle :
-            Initialiser le système de lecture audio.
+        Role :
+            Initialiser le systeme de lecture audio.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         pygame.mixer.init()
@@ -38,13 +38,13 @@ class LecteurAudio:
 
     def lire_morceau(self, chemin):
         """
-        Rôle :
+        Role :
             Charger et lire un fichier musical MP3 ou FLAC.
 
         Arguments :
             chemin (str) : Chemin du fichier musical.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         if not os.path.isfile(chemin):
@@ -61,14 +61,14 @@ class LecteurAudio:
 
     def charger_playlist(self, chemin):
         """
-        Rôle :
-            Récupérer les chemins des morceaux contenus
+        Role :
+            Recuperer les chemins des morceaux contenus
             dans une playlist XSPF valide.
 
         Arguments :
             chemin (str) : Chemin de la playlist XSPF.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             list[str] : Liste des chemins des fichiers musicaux.
         """
         valide, erreurs = valider_playlist(chemin)
@@ -96,13 +96,13 @@ class LecteurAudio:
 
     def lire_playlist(self, chemin):
         """
-        Rôle :
+        Role :
             Charger une playlist et lancer son premier morceau.
 
         Arguments :
             chemin (str) : Chemin de la playlist XSPF.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         morceaux = self.charger_playlist(chemin)
@@ -111,16 +111,16 @@ class LecteurAudio:
 
     def morceau_suivant(self):
         """
-        Rôle :
+        Role :
             Lire le morceau suivant lorsque le morceau
-            en cours est terminé.
+            en cours est termine.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             bool : True si la lecture continue,
-            False si la playlist est terminée.
+            False si la playlist est terminee.
         """
         if self.est_en_lecture():
             return True
@@ -136,13 +136,13 @@ class LecteurAudio:
 
     def arreter(self):
         """
-        Rôle :
-            Arrêter la lecture et vider la liste des morceaux.
+        Role :
+            Arreter la lecture et vider la liste des morceaux.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         pygame.mixer.music.stop()
@@ -150,13 +150,13 @@ class LecteurAudio:
 
     def est_en_lecture(self):
         """
-        Rôle :
-            Vérifier si un morceau est en cours de lecture.
+        Role :
+            Verifier si un morceau est en cours de lecture.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             bool : True si un morceau est en cours de lecture,
             False sinon.
         """
@@ -164,13 +164,13 @@ class LecteurAudio:
 
     def fermer(self):
         """
-        Rôle :
-            Arrêter la lecture et libérer les ressources audio.
+        Role :
+            Arreter la lecture et liberer les ressources audio.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         self.arreter()
