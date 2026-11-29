@@ -24,6 +24,7 @@ Execution : python3 api_web.py <artiste> <album>
 """
 
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -94,7 +95,11 @@ def lire_json(url):
         with urllib.request.urlopen(requete, timeout=DELAI_MAX) as reponse:
             corps = reponse.read().decode("utf-8")
     except urllib.error.HTTPError as erreur:
-        raise ErreurApi(f"le serveur a repondu avec l'erreur {erreur.code}", erreur.code)
+        serveur = urllib.parse.urlparse(url).netloc
+        message = f"le serveur {serveur} a repondu avec l'erreur {erreur.code}"
+        if erreur.code == 503:
+            message += " (service indisponible ou trop de requetes, reessayez dans un instant)"
+        raise ErreurApi(message, erreur.code)
     except urllib.error.URLError:
         raise ErreurApi("connexion impossible (verifiez votre acces a Internet)")
     except OSError:
@@ -277,6 +282,24 @@ def chercher_album(artiste, album, lecteur=lire_json, pause=True):
     }
 
 
+def nettoyer_paroles(texte):
+    """
+    Role : retire des paroles les lignes de metadonnees au format LRC
+    (par exemple "[00:00.00-1] Composed by : ...") que lyrics.ovh renvoie
+    parfois a la place des vraies paroles.
+
+    Arguments :
+        texte (str) : paroles brutes renvoyees par le serveur
+
+    Valeur renvoyee :
+        str : les paroles sans les lignes de metadonnees, sans espaces
+            inutiles au debut et a la fin (chaine vide s'il ne reste rien)
+    """
+    lignes = [ligne for ligne in texte.splitlines()
+              if not re.match(r"\s*\[\d+:\d+", ligne)]
+    return "\n".join(lignes).strip()
+
+
 def chercher_paroles(artiste, titre, lecteur=lire_json):
     """
     Role : cherche les paroles d'un morceau sur lyrics.ovh.
@@ -299,10 +322,10 @@ def chercher_paroles(artiste, titre, lecteur=lire_json):
             return None
         raise
 
-    paroles = reponse.get("lyrics", "")
-    if not paroles or not paroles.strip():
+    paroles = nettoyer_paroles(reponse.get("lyrics", "") or "")
+    if not paroles:
         return None
-    return paroles.strip()
+    return paroles
 
 
 def obtenir_infos_album(artiste, album, lecteur=lire_json, pause=True, suivi=None):

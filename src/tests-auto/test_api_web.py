@@ -399,6 +399,17 @@ class TestChercherParoles(unittest.TestCase):
         with self.assertRaises(ErreurApi):
             api_web.chercher_paroles("A", "B", serveur)
 
+    def test_lignes_de_metadonnees_retirees(self):
+        """Les lignes [mm:ss...] sont retirees, le reste est conserve."""
+        reponse = {"lyrics": "[00:00.00-1] Composed by : Tool\n\nLigne 1\nLigne 2"}
+        paroles = api_web.chercher_paroles("Tool", "Lateralus", lambda url: reponse)
+        self.assertEqual(paroles, "Ligne 1\nLigne 2")
+
+    def test_que_des_metadonnees_donne_none(self):
+        """Si seules des metadonnees sont renvoyees, il n'y a pas de paroles."""
+        reponse = {"lyrics": "[00:00.00-1] Composed by : Tool\n[00:00.00-1] Lyrics by : Tool"}
+        self.assertIsNone(api_web.chercher_paroles("Tool", "Faaip de Oiad", lambda url: reponse))
+
     def test_paroles_vides_ou_absentes(self):
         """
         Role : des paroles vides, blanches ou une reponse sans la cle
