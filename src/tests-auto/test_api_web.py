@@ -20,6 +20,8 @@ import os
 import sys
 import tempfile
 import unittest
+import urllib.error
+from unittest import mock
 
 # ajout du dossier src au chemin de recherche, pour trouver le package library
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -675,6 +677,27 @@ class TestLireJson(unittest.TestCase):
         """
         url = self.url_fichier(json.dumps({"lyrics": "été"}, ensure_ascii=False))
         self.assertEqual(api_web.lire_json(url), {"lyrics": "été"})
+
+    def test_nouvel_essai_apres_503(self):
+        """Un 503 isole est retente : la 2e reponse (valide) est renvoyee."""
+        erreur_503 = urllib.error.HTTPError("https://exemple.org", 503, "indisponible", None, None)
+        bonne_reponse = mock.MagicMock()
+        bonne_reponse.__enter__.return_value.read.return_value = b'{"ok": 1}'
+        with mock.patch("library.api_web.urllib.request.urlopen",
+                        side_effect=[erreur_503, bonne_reponse]), \
+                mock.patch("library.api_web.time.sleep"):
+            self.assertEqual(api_web.lire_json("https://exemple.org"), {"ok": 1})
+
+    def test_503_persistant_leve_erreur_apres_les_essais(self):
+        """Si le serveur reste en 503, l'erreur est levee apres NOMBRE_ESSAIS."""
+        erreur_503 = urllib.error.HTTPError("https://exemple.org", 503, "indisponible", None, None)
+        with mock.patch("library.api_web.urllib.request.urlopen",
+                        side_effect=erreur_503) as faux_urlopen, \
+                mock.patch("library.api_web.time.sleep"):
+            with self.assertRaises(ErreurApi) as contexte:
+                api_web.lire_json("https://exemple.org")
+        self.assertEqual(contexte.exception.code, 503)
+        self.assertEqual(faux_urlopen.call_count, api_web.NOMBRE_ESSAIS)
 
     def test_json_invalide(self):
         """
