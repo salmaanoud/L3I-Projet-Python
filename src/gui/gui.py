@@ -1,13 +1,13 @@
 """
 Module : Interface graphique
 
-Rôle :
+Role :
     Fournir une interface graphique Tkinter pour le gestionnaire
     de fichiers musicaux MP3 et FLAC.
 
     L'interface permet de choisir un dossier ou un morceau,
     de parcourir une arborescence musicale, d'afficher les
-    métadonnées, de générer une playlist au format XSPF
+    metadonnees, de generer une playlist au format XSPF
     et de lire des morceaux ou des playlists.
 """
 
@@ -15,6 +15,9 @@ import tkinter as tk
 from tkinter import filedialog, ttk, messagebox
 import os
 import sys
+from io import BytesIO
+from PIL import Image, ImageTk
+from mutagen import MutagenError
 
 # Ajout du dossier src au chemin de recherche
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -28,9 +31,11 @@ from library.playlist_xspf import (
     valider_playlist,
 )
 from library.lecteur_audio import LecteurAudio
+from library.pochette import extraire_pochette, chercher_pochette_web, sauvegarder_pochette
+from library.api_web import ErreurApi
 
-# import relatif quand gui.py est importé comme module du package gui
-# (tests), import direct quand on lance « python3 gui.py »
+# import relatif quand gui.py est importe comme module du package gui
+# (tests), import direct quand on lance  python3 gui.py 
 try:
     from .fenetre_infos_album import FenetreInfosAlbum
 except ImportError:
@@ -39,43 +44,45 @@ except ImportError:
 
 class MusicGUI:
     """
-    Rôle :
-        Représenter l'interface graphique du gestionnaire musical.
+    Role :
+        Representer l'interface graphique du gestionnaire musical.
 
         Cette classe permet de parcourir les fichiers MP3 et FLAC,
-        d'afficher leurs métadonnées et de générer des playlists XSPF.
+        d'afficher leurs metadonnees et de generer des playlists XSPF.
 
     Attributs :
-        fenetre : Fenêtre principale Tkinter.
+        fenetre : Fenetre principale Tkinter.
         tableau : Arborescence des fichiers musicaux.
         cadre_tableau : Conteneur du tableau.
-        barre_horizontale : Barre de défilement horizontale.
-        zone_infos : Zone d'affichage des métadonnées.
-        dossier_courant (str ou None) : Dossier exploré et affiché dans
-            le tableau (None tant qu'aucun dossier n'a été choisi). C'est
-            lui qui est utilisé pour la playlist par défaut.
+        barre_horizontale : Barre de defilement horizontale.
+        zone_infos : Zone d'affichage des metadonnees.
+        dossier_courant (str ou None) : Dossier explore et affiche dans
+            le tableau (None tant qu'aucun dossier n'a ete choisi). C'est
+            lui qui est utilise pour la playlist par defaut.
     """
 
     def __init__(self, fenetre):
         """
-        Rôle :
-            Initialiser la fenêtre principale et les composants graphiques.
+        Role :
+            Initialiser la fenetre principale et les composants graphiques.
 
         Arguments :
-            fenetre (tk.Tk) : Fenêtre principale de l'application.
+            fenetre (tk.Tk) : Fenetre principale de l'application.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         self.fenetre = fenetre
         self.lecteur = None
         self.tache_audio = None
+        self.image_pochette = None
+        self.donnees_pochette = None
         self.fenetre.protocol("WM_DELETE_WINDOW", self.fermer_fenetre)
 
-        # Dossier actuellement exploré (aucun au démarrage)
+        # Dossier actuellement explore (aucun au demarrage)
         self.dossier_courant = None
 
-        # Configuration de la fenêtre et des couleurs
+        # Configuration de la fenetre et des couleurs
         self.fenetre.title("Gestionnaire de musique MP3/FLAC")
         self.fenetre.geometry("1100x680")
         self.fenetre.minsize(780, 500)
@@ -116,7 +123,7 @@ class MusicGUI:
         style.configure("Infos.TLabel", background=panneau,
                         foreground=texte, font=("Segoe UI", 10))
 
-        # En-tête de l'application
+        # En-tete de l'application
         entete = tk.Frame(self.fenetre, bg=fond)
         entete.pack(fill="x", padx=22, pady=16)
         tk.Label(entete, text="♫  Music Library", bg=fond, fg=texte,
@@ -124,7 +131,7 @@ class MusicGUI:
         tk.Label(entete, text="MP3 / FLAC", bg=fond, fg="#c4b5fd",
                  font=("Segoe UI", 10, "bold")).pack(side="right")
 
-        # Barre de lecture en bas de la fenêtre
+        # Barre de lecture en bas de la fenetre
         self.cadre_audio = tk.Frame(self.fenetre, bg=panneau)
         self.cadre_audio.pack(side="bottom", fill="x", padx=20, pady=(0, 16))
         self.label_lecture = tk.Label(self.cadre_audio,
@@ -140,7 +147,7 @@ class MusicGUI:
                                      command=self.lire_morceau_selectionne)
         self.bouton_lire.pack(side="right", padx=4, pady=10)
 
-        # Menu latéral et espace principal
+        # Menu lateral et espace principal
         contenu = tk.Frame(self.fenetre, bg=fond)
         contenu.pack(fill="both", expand=True, padx=20, pady=(0, 14))
         menu = tk.Frame(contenu, bg=panneau, width=205)
@@ -169,6 +176,9 @@ class MusicGUI:
         self.bouton_infos = ttk.Button(menu, text="Infos de l'album",
                                        command=self.afficher_infos_album)
         self.bouton_infos.pack(fill="x", padx=12, pady=4)
+        self.bouton_pochette_web = ttk.Button(menu, text="Chercher une pochette",
+                                              command=self.rechercher_pochette)
+        self.bouton_pochette_web.pack(fill="x", padx=12, pady=4)
         principal = tk.Frame(contenu, bg=fond)
         principal.pack(side="left", fill="both", expand=True)
         tk.Label(principal, text="Ma bibliothèque", bg=fond, fg=texte,
@@ -184,6 +194,10 @@ class MusicGUI:
                                         bg="#334155", fg="#c4b5fd",
                                         font=("Segoe UI", 12), width=12, height=5)
         self.label_pochette.pack(side="left", padx=(0, 16))
+        self.bouton_sauvegarder_pochette = ttk.Button(
+            self.zone_infos, text="Sauvegarder la pochette",
+            command=self.enregistrer_pochette, state="disabled")
+        self.bouton_sauvegarder_pochette.pack(side="right", padx=4)
         infos = tk.Frame(self.zone_infos, bg=panneau)
         infos.pack(side="left", fill="both", expand=True)
         self.label_titre = ttk.Label(infos, text="Titre :", style="Infos.TLabel", wraplength=480)
@@ -193,7 +207,7 @@ class MusicGUI:
         for label in (self.label_titre, self.label_artiste, self.label_album, self.label_duree):
             label.pack(anchor="w", pady=3)
 
-        # Tableau des fichiers et barres de défilement
+        # Tableau des fichiers et barres de defilement
         self.cadre_tableau = tk.Frame(principal, bg=panneau)
         self.cadre_tableau.pack(fill="both", expand=True)
         self.tableau = ttk.Treeview(self.cadre_tableau,
@@ -224,16 +238,16 @@ class MusicGUI:
 
     def choisir_morceau(self):
         """
-        Rôle :
-            Permettre à  l'utilisateur de choisir un fichier MP3 ou FLAC.
+        Role :
+            Permettre a  l'utilisateur de choisir un fichier MP3 ou FLAC.
 
-            Le fichier sélectionné est affiché dans le tableau
-            avec ses métadonnées.
+            Le fichier selectionne est affiche dans le tableau
+            avec ses metadonnees.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         fichier = filedialog.askopenfilename(
@@ -248,7 +262,7 @@ class MusicGUI:
         if not fichier:
             return
 
-        # Récupération des métadonnées du morceau
+        # Recuperation des metadonnees du morceau
         try:
             morceau = extract_metadata(fichier)
             titre = morceau.title or ""
@@ -264,7 +278,7 @@ class MusicGUI:
             duree = ""
 
         # Remplacement du contenu du tableau par le morceau choisi :
-        # aucun dossier n'est plus affiché
+        # aucun dossier n'est plus affiche
         self.dossier_courant = None
         for ligne in self.tableau.get_children():
             self.tableau.delete(ligne)
@@ -288,23 +302,23 @@ class MusicGUI:
 
     def choisir_dossier(self):
         """
-        Rôle :
-            Permettre à  l'utilisateur de sélectionner un dossier musical.
+        Role :
+            Permettre a  l'utilisateur de selectionner un dossier musical.
 
             Rechercher les fichiers MP3 et FLAC dans le dossier
             et ses sous-dossiers, puis afficher leur arborescence
-            et leurs métadonnées dans le tableau.
+            et leurs metadonnees dans le tableau.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         dossier = filedialog.askdirectory()
 
         if dossier:
-            # Mémorisation du dossier exploré (utilisé pour la playlist)
+            # Memorisation du dossier explore (utilise pour la playlist)
             self.dossier_courant = dossier
 
             # Recherche des fichiers MP3 et FLAC
@@ -314,7 +328,7 @@ class MusicGUI:
             for ligne in self.tableau.get_children():
                 self.tableau.delete(ligne)
 
-            # Création du dossier principal
+            # Creation du dossier principal
             racine = self.tableau.insert(
                 "",
                 "end",
@@ -322,7 +336,7 @@ class MusicGUI:
                 open=True
             )
 
-            # Dictionnaire des dossiers déjà  créés
+            # Dictionnaire des dossiers deja  crees
             dossiers = {".": racine}
 
             # Ajout des fichiers dans l'arborescence
@@ -333,7 +347,7 @@ class MusicGUI:
                 parent = racine
                 chemin_dossier = "."
 
-                # Création des sous-dossiers
+                # Creation des sous-dossiers
                 for nom_dossier in parties[:-1]:
                     chemin_dossier = os.path.join(
                         chemin_dossier,
@@ -350,11 +364,11 @@ class MusicGUI:
 
                     parent = dossiers[chemin_dossier]
 
-                # Récupération du nom et du format
+                # Recuperation du nom et du format
                 nom = os.path.basename(fichier)
                 format_fichier = os.path.splitext(fichier)[1].lstrip(".").upper()
 
-                # Récupération des métadonnées du fichier
+                # Recuperation des metadonnees du fichier
                 try:
                     morceau = extract_metadata(fichier)
 
@@ -373,7 +387,7 @@ class MusicGUI:
                     album = ""
                     duree = ""
 
-                # Ajout du fichier musical avec ses métadonnées
+                # Ajout du fichier musical avec ses metadonnees
                 self.tableau.insert(
                     parent,
                     "end",
@@ -388,27 +402,27 @@ class MusicGUI:
                     )
                 )
 
-            # Réinitialisation des informations
+            # Reinitialisation des informations
             self.effacer_metadonnees()
 
     def generer_playlist(self):
         """
-        Rôle :
-            Générer la playlist par défaut au format XSPF : tous les
-            fichiers MP3 et FLAC du dossier actuellement exploré (celui
-            affiché dans le tableau), sous-dossiers compris.
+        Role :
+            Generer la playlist par defaut au format XSPF : tous les
+            fichiers MP3 et FLAC du dossier actuellement explore (celui
+            affiche dans le tableau), sous-dossiers compris.
 
             Demander seulement l'emplacement d'enregistrement, avec
-            default_playlist.xspf comme nom proposé.
+            default_playlist.xspf comme nom propose.
 
-            Afficher un message avec le nombre de pistes et le résultat
+            Afficher un message avec le nombre de pistes et le resultat
             de la validation du fichier, ou un message d'erreur. Si
-            aucun dossier n'a été exploré, inviter à en choisir un.
+            aucun dossier n'a ete explore, inviter a en choisir un.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         if not self.dossier_courant:
@@ -431,13 +445,13 @@ class MusicGUI:
             return
 
         try:
-            # Génération de la playlist du dossier exploré
+            # Generation de la playlist du dossier explore
             chemin_playlist = generer_playlist_par_defaut(
                 self.dossier_courant,
                 chemin_sortie
             )
 
-            # Contrôle du fichier généré
+            # Controle du fichier genere
             nombre_pistes = len(lire_playlist(chemin_playlist))
             valide, erreurs = valider_playlist(chemin_playlist)
 
@@ -462,19 +476,19 @@ class MusicGUI:
 
     def afficher_infos_album(self):
         """
-        Rôle :
-            Afficher les informations complètes de l'album du morceau
-            sélectionné, avec les paroles de tous ses morceaux, dans une
-            nouvelle fenêtre (recherche par API web sur Internet).
+        Role :
+            Afficher les informations completes de l'album du morceau
+            selectionne, avec les paroles de tous ses morceaux, dans une
+            nouvelle fenetre (recherche par API web sur Internet).
 
-            Un message est affiché si aucun morceau n'est sélectionné,
+            Un message est affiche si aucun morceau n'est selectionne,
             si le fichier est illisible ou si son artiste ou son album
             est absent des tags.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         selection = self.tableau.selection()
@@ -509,48 +523,54 @@ class MusicGUI:
 
     def effacer_metadonnees(self):
         """
-        Rôle :
-            Réinitialiser les informations du morceau sélectionné.
+        Role :
+            Reinitialiser les informations du morceau selectionne.
 
-            Remettre les champs titre, artiste, album et durée
-            à  leurs valeurs initiales.
+            Remettre les champs titre, artiste, album et duree
+            a  leurs valeurs initiales.
 
         Arguments :
             Aucun.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         self.label_titre.config(text="Titre :")
         self.label_artiste.config(text="Artiste :")
         self.label_album.config(text="Album :")
         self.label_duree.config(text="Duree :")
+        self.effacer_pochette()
 
     def afficher_metadonnees(self, event):
         """
-        Rôle :
-            Afficher les métadonnées du fichier musical sélectionné.
+        Role :
+            Afficher les metadonnees du fichier musical selectionne.
 
-            Vérifier que l'élément sélectionné est un fichier,
+            Verifier que l'element selectionne est un fichier,
             puis afficher son titre, son artiste, son album
-            et sa durée dans la zone d'informations.
+            et sa duree dans la zone d'informations.
 
-            Effacer les informations si un dossier est sélectionné.
+            Effacer les informations si un dossier est selectionne.
 
         Arguments :
             event (tkinter.Event) :
-                Événement déclenché lors de la sélection
-                d'un élément du tableau.
+                Evenement declenche lors de la selection
+                d'un element du tableau.
 
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         selection = self.tableau.selection()
 
+        self.effacer_pochette()
+        if not selection:
+            self.effacer_metadonnees()
+            return
+
         if selection:
             chemin = selection[0]
 
-            # Vérification que la sélection est un fichier musical
+            # Verification que la selection est un fichier musical
             if not os.path.isfile(chemin):
                 self.effacer_metadonnees()
                 return
@@ -558,7 +578,7 @@ class MusicGUI:
             try:
                 morceau = extract_metadata(chemin)
 
-                # Affichage des informations dans la fenêtre
+                # Affichage des informations dans la fenetre
                 self.label_titre.config(
                     text="Titre : " + str(morceau.title)
                 )
@@ -582,15 +602,82 @@ class MusicGUI:
             except (ValueError, OSError) as erreur:
                 self.effacer_metadonnees()
                 messagebox.showerror("Erreur", str(erreur))
+                return
 
+            try:
+                donnees = extraire_pochette(chemin)
+                if donnees is not None:
+                    self.afficher_pochette(donnees)
+            except (OSError, ValueError, MutagenError):
+                self.effacer_pochette()
+
+    def effacer_pochette(self):
+        """Role : Reinitialiser la zone de la pochette."""
+        self.label_pochette.config(image="", text="♫\nPochette", width=12, height=5)
+        self.image_pochette = None
+        self.donnees_pochette = None
+        self.bouton_sauvegarder_pochette.config(state="disabled")
+
+    def afficher_pochette(self, donnees):
+        """
+        Role : Afficher une pochette sans modifier ses proportions.
+        Arguments : donnees (bytes) : donnees de l'image.
+        Valeur renvoyee : Aucune.
+        """
+        with Image.open(BytesIO(donnees)) as image:
+            image.thumbnail((110, 110))
+            self.image_pochette = ImageTk.PhotoImage(image, master=self.fenetre)
+        self.label_pochette.config(image=self.image_pochette, text="", width=110, height=110)
+        self.donnees_pochette = donnees
+        self.bouton_sauvegarder_pochette.config(state="normal")
+
+    def rechercher_pochette(self):
+        """Role : Rechercher et afficher une pochette absente des tags."""
+        selection = self.tableau.selection()
+        if not selection or not os.path.isfile(selection[0]):
+            messagebox.showwarning("Pochette", "Sélectionnez un morceau musical.")
+            return
+        if self.donnees_pochette is not None:
+            messagebox.showinfo("Pochette", "Une pochette est déjà affichée.")
+            return
+        try:
+            morceau = extract_metadata(selection[0])
+            if not morceau.artist or not morceau.album:
+                messagebox.showwarning("Pochette", "Artiste ou album manquant.")
+                return
+            donnees = chercher_pochette_web(morceau.artist, morceau.album)
+            if donnees is None:
+                messagebox.showinfo("Pochette", "Aucune pochette trouvée.")
+                return
+            self.afficher_pochette(donnees)
+        except (ErreurApi, OSError, ValueError, MutagenError) as erreur:
+            messagebox.showerror("Erreur de pochette", str(erreur))
+
+    def enregistrer_pochette(self):
+        """Role : Sauvegarder la pochette apres confirmation de l'utilisateur."""
+        selection = self.tableau.selection()
+        if not selection or not os.path.isfile(selection[0]) or self.donnees_pochette is None:
+            return
+        dossier = os.path.dirname(os.path.abspath(selection[0]))
+        chemin = os.path.join(dossier, "cover.jpg")
+        message = f"Enregistrer cette pochette dans :\n{chemin} ?"
+        if os.path.exists(chemin):
+            message += "\nLe fichier existant sera remplacé."
+        if not messagebox.askyesno("Confirmation", message):
+            return
+        try:
+            sauvegarder_pochette(self.donnees_pochette, dossier)
+            messagebox.showinfo("Pochette", "Pochette enregistrée.")
+        except (OSError, ValueError) as erreur:
+            messagebox.showerror("Erreur de sauvegarde", str(erreur))
 
     def initialiser_lecteur(self):
         """
-        Rôle :
+        Role :
             Initialiser le lecteur audio uniquement au moment de son utilisation.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         if self.lecteur is None:
@@ -598,11 +685,11 @@ class MusicGUI:
 
     def lire_morceau_selectionne(self):
         """
-        Rôle :
-            Lire le fichier musical sélectionné dans le tableau.
+        Role :
+            Lire le fichier musical selectionne dans le tableau.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         selection = self.tableau.selection()
@@ -622,11 +709,11 @@ class MusicGUI:
 
     def lire_playlist_audio(self):
         """
-        Rôle :
+        Role :
             Choisir une playlist XSPF et lancer sa lecture.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         chemin = filedialog.askopenfilename(
@@ -648,11 +735,11 @@ class MusicGUI:
 
     def verifier_lecture(self):
         """
-        Rôle :
-            Vérifier la lecture et enchaîner les morceaux sans bloquer Tkinter.
+        Role :
+            Verifier la lecture et enchainer les morceaux sans bloquer Tkinter.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         self.tache_audio = None
@@ -667,11 +754,11 @@ class MusicGUI:
 
     def arreter_lecture(self):
         """
-        Rôle :
-            Arrêter la lecture et annuler la vérification programmée.
+        Role :
+            Arreter la lecture et annuler la verification programmee.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         if self.tache_audio is not None:
@@ -683,11 +770,11 @@ class MusicGUI:
 
     def fermer_fenetre(self):
         """
-        Rôle :
-            Libérer les ressources audio avant de fermer la fenêtre.
+        Role :
+            Liberer les ressources audio avant de fermer la fenetre.
         Arguments :
             Aucun.
-        Valeur renvoyée :
+        Valeur renvoyee :
             Aucune.
         """
         try:
@@ -698,14 +785,14 @@ class MusicGUI:
             self.fenetre.destroy()
 
 
-# Lancement de l'application uniquement en exécution directe
+# Lancement de l'application uniquement en execution directe
 if __name__ == "__main__":
 
-    # Création de la fenêtre principale
+    # Creation de la fenetre principale
     fenetre = tk.Tk()
 
-    # Création de l'objet interface graphique
+    # Creation de l'objet interface graphique
     application = MusicGUI(fenetre)
 
-    # Affichage de la fenêtre
+    # Affichage de la fenetre
     fenetre.mainloop()
