@@ -23,6 +23,13 @@ from library.explorateur import lister_fichiers_musicaux
 from library.metadata import extract_metadata
 from library.playlist_xspf import generer_playlist_par_defaut
 
+# import relatif quand gui.py est importé comme module du package gui
+# (tests), import direct quand on lance « python3 gui.py »
+try:
+    from .fenetre_infos_album import FenetreInfosAlbum
+except ImportError:
+    from fenetre_infos_album import FenetreInfosAlbum
+
 
 class MusicGUI:
     """
@@ -80,6 +87,14 @@ class MusicGUI:
             command=self.generer_playlist
         )
         self.bouton_playlist.pack(pady=5)
+
+        # Bouton pour afficher les informations de l'album (API web)
+        self.bouton_infos = tk.Button(
+            self.fenetre,
+            text="Infos de l'album (Internet)",
+            command=self.afficher_infos_album
+        )
+        self.bouton_infos.pack(pady=5)
 
         # Création du conteneur pour le tableau
         self.cadre_tableau = ttk.Frame(self.fenetre)
@@ -382,6 +397,53 @@ class MusicGUI:
                 "Erreur",
                 f"Impossible de generer la playlist :\n{erreur}"
             )
+
+    def afficher_infos_album(self):
+        """
+        Rôle :
+            Afficher les informations complètes de l'album du morceau
+            sélectionné, avec les paroles de tous ses morceaux, dans une
+            nouvelle fenêtre (recherche par API web sur Internet).
+
+            Un message est affiché si aucun morceau n'est sélectionné,
+            si le fichier est illisible ou si son artiste ou son album
+            est absent des tags.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        selection = self.tableau.selection()
+
+        if not selection or not os.path.isfile(selection[0]):
+            messagebox.showwarning(
+                "Aucun morceau",
+                "Sélectionnez d'abord un morceau dans le tableau."
+            )
+            return
+
+        try:
+            morceau = extract_metadata(selection[0])
+        except (ValueError, OSError) as erreur:
+            messagebox.showerror("Erreur", str(erreur))
+            return
+
+        if not morceau.artist or not morceau.album:
+            messagebox.showwarning(
+                "Tags manquants",
+                "L'artiste ou l'album est absent des tags de ce morceau : "
+                "impossible de chercher les informations de l'album."
+            )
+            return
+
+        fenetre_album = FenetreInfosAlbum(
+            self.fenetre,
+            morceau.artist,
+            morceau.album
+        )
+        fenetre_album.lancer_recherche()
 
     def effacer_metadonnees(self):
         """
