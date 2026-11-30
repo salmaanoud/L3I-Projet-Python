@@ -45,11 +45,27 @@ class TestPositionEtCommandes(unittest.TestCase):
     """
 
     def setUp(self):
+        """
+        Rôle :
+            Remplacer pygame par un faux module et créer le lecteur.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.patcher = patch("library.lecteur_audio.pygame")
         self.pygame = self.patcher.start()
         self.lecteur = LecteurAudio()
 
     def tearDown(self):
+        """
+        Rôle :
+            Rétablir le vrai module pygame.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.patcher.stop()
 
     def test_position_au_debut(self):

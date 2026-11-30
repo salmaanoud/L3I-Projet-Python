@@ -61,6 +61,15 @@ class FauxLecteur:
     """
 
     def __init__(self, tours=2, erreur_lecture=None):
+        """
+        Rôle :
+            Créer un faux lecteur qui « joue » un nombre de tours donné.
+        Arguments :
+            tours (int) : nombre d'interrogations avant la fin de la lecture.
+            erreur_lecture (Exception ou None) : erreur levée au lancement.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.morceaux = []
         self.playlists = []
         self.ferme = False
@@ -69,25 +78,65 @@ class FauxLecteur:
         self.erreur_lecture = erreur_lecture
 
     def lire_morceau(self, chemin):
+        """
+        Rôle :
+            Mémoriser le morceau demandé (ou lever l'erreur prévue).
+        Arguments :
+            chemin (str) : fichier à lire.
+        Valeur renvoyée :
+            Aucune.
+        """
         if self.erreur_lecture:
             raise self.erreur_lecture
         self.morceaux.append(chemin)
         self.restant = self.tours
 
     def lire_playlist(self, chemin):
+        """
+        Rôle :
+            Mémoriser la playlist demandée (ou lever l'erreur prévue).
+        Arguments :
+            chemin (str) : fichier .xspf à lire.
+        Valeur renvoyée :
+            Aucune.
+        """
         if self.erreur_lecture:
             raise self.erreur_lecture
         self.playlists.append(chemin)
         self.restant = self.tours
 
     def est_en_lecture(self):
+        """
+        Rôle :
+            Indiquer si la lecture continue (un tour de moins à chaque appel).
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            bool : True tant qu'il reste des tours.
+        """
         self.restant -= 1
         return self.restant >= 0
 
     def morceau_suivant(self):
+        """
+        Rôle :
+            Passer au morceau suivant de la playlist simulée.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            bool : True si la lecture continue.
+        """
         return self.est_en_lecture()
 
     def fermer(self):
+        """
+        Rôle :
+            Noter que le lecteur a été fermé.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.ferme = True
 
 
@@ -129,11 +178,27 @@ class TestLectureConsole(unittest.TestCase):
     """
 
     def setUp(self):
+        """
+        Rôle :
+            Créer un fichier MP3 de test dans un dossier temporaire.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self._tmp = tempfile.TemporaryDirectory()
         self.mp3 = os.path.join(self._tmp.name, "a.mp3")
         outils_audio.creer_mp3(self.mp3, "Titre A", "Artiste A", "Album A")
 
     def tearDown(self):
+        """
+        Rôle :
+            Supprimer le dossier temporaire.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self._tmp.cleanup()
 
     def test_morceau_joue_jusqu_a_la_fin(self):
@@ -187,6 +252,14 @@ class TestLectureConsole(unittest.TestCase):
         lecteur = FauxLecteur(tours=10)
 
         def interrompre(secondes):
+            """
+            Rôle :
+                Simuler un Ctrl+C pendant l'attente.
+            Arguments :
+                secondes (float) : durée d'attente demandée (ignorée).
+            Valeur renvoyée :
+                Aucune (lève KeyboardInterrupt).
+            """
             raise KeyboardInterrupt
 
         code, sortie, _ = lancer(self.mp3, lecteur, attendre=interrompre)
@@ -197,6 +270,14 @@ class TestLectureConsole(unittest.TestCase):
     def test_carte_son_indisponible(self):
         """Rôle : une erreur à la création du lecteur est signalée."""
         def echouer():
+            """
+            Rôle :
+                Simuler l'absence de carte son.
+            Arguments :
+                Aucun.
+            Valeur renvoyée :
+                Aucune (lève RuntimeError).
+            """
             raise RuntimeError("pas de carte son")
 
         code, _, erreur = lancer(self.mp3, creer=echouer)

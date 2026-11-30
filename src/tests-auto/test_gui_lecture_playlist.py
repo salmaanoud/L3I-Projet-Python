@@ -65,6 +65,14 @@ class FauxLecteur:
     """
 
     def __init__(self):
+        """
+        Rôle :
+            Créer un faux lecteur qui enregistre les appels reçus.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.lues = []
         self.en_cours = False
         self.pauses = 0
@@ -75,31 +83,96 @@ class FauxLecteur:
         self.temps = 0.0
 
     def lire_morceau(self, chemin):
+        """
+        Rôle :
+            Noter le morceau lu et passer en lecture.
+        Arguments :
+            chemin (str) : fichier à lire.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.lues.append(chemin)
         self.en_cours = True
 
     def est_en_lecture(self):
+        """
+        Rôle :
+            Indiquer si le faux lecteur est en lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            bool : l'état de lecture simulé.
+        """
         return self.en_cours
 
     def position(self):
+        """
+        Rôle :
+            Donner la position simulée dans le morceau.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            float : position en secondes.
+        """
         return self.temps
 
     def aller_a(self, secondes, duree=None):
+        """
+        Rôle :
+            Noter un déplacement dans le morceau (ou lever l'erreur prévue).
+        Arguments :
+            secondes (float) : position demandée.
+            duree (float ou None) : durée du morceau.
+        Valeur renvoyée :
+            bool : réponse prévue par le test.
+        """
         if self.erreur_aller_a:
             raise self.erreur_aller_a
         self.sauts.append((secondes, duree))
         return self.reponse_aller_a
 
     def mettre_en_pause(self):
+        """
+        Rôle :
+            Compter une mise en pause.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.pauses += 1
 
     def reprendre(self):
+        """
+        Rôle :
+            Compter une reprise.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.reprises += 1
 
     def arreter(self):
+        """
+        Rôle :
+            Arrêter la lecture simulée.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.en_cours = False
 
     def fermer(self):
+        """
+        Rôle :
+            Fermer le faux lecteur.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.arreter()
 
 
@@ -130,6 +203,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
     """
 
     def setUp(self):
+        """
+        Rôle :
+            Créer la fenêtre, un faux lecteur, trois MP3 et une playlist de test.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         # métadonnées simulées : chaque morceau dure 200 s
         self.patch_meta = patch(
             "gui.gui.extract_metadata",
@@ -151,6 +232,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         creer_playlist([piste_depuis_fichier(c) for c in self.morceaux], self.playlist)
 
     def tearDown(self):
+        """
+        Rôle :
+            Arrêter la lecture, fermer la fenêtre et supprimer les fichiers.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.application.arreter_lecture()
         self.fenetre.destroy()
         self.patch_meta.stop()
@@ -368,8 +457,10 @@ class TestLecturePlaylistGUI(unittest.TestCase):
 
         Arguments :
             ligne (str) : identifiant de la ligne cliquée.
-            x0, y0 (int) : position de l'appui.
-            x1, y1 (int) : position du relâchement.
+            x0 (int) : abscisse de l'appui.
+            y0 (int) : ordonnée de l'appui.
+            x1 (int) : abscisse du relâchement.
+            y1 (int) : ordonnée du relâchement.
 
         Valeur renvoyée :
             Aucune.
