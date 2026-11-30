@@ -35,6 +35,7 @@ class LecteurAudio:
         """
         pygame.mixer.init()
         self.morceaux = []
+        self.decalage = 0.0
 
     def lire_morceau(self, chemin):
         """
@@ -58,6 +59,7 @@ class LecteurAudio:
         pygame.mixer.music.load(chemin)
         pygame.mixer.music.play()
         self.morceaux = []
+        self.decalage = 0.0
 
     def charger_playlist(self, chemin):
         """
@@ -147,6 +149,71 @@ class LecteurAudio:
         """
         pygame.mixer.music.stop()
         self.morceaux = []
+
+    def position(self):
+        """
+        Rôle :
+            Donner la position actuelle de la lecture dans le morceau.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            float : position en secondes depuis le début du morceau.
+        """
+        ecoule = max(0, pygame.mixer.music.get_pos())
+        return self.decalage + ecoule / 1000
+
+    def aller_a(self, secondes, duree=None):
+        """
+        Rôle :
+            Se placer à une position du morceau en cours : la lecture
+            reprend à cet endroit.
+
+        Arguments :
+            secondes (float) : position voulue, en secondes depuis le
+            début du morceau.
+            duree (float ou None) : durée du morceau en secondes, si on
+            la connaît.
+
+        Valeur renvoyée :
+            bool : True si la lecture a repris à cette position, False
+            si la position est à la fin du morceau ou au-delà (rien
+            n'est alors changé).
+        """
+        secondes = max(0.0, float(secondes))
+        if duree is not None and secondes >= duree:
+            return False
+        pygame.mixer.music.play(start=secondes)
+        self.decalage = secondes
+        return True
+
+    def mettre_en_pause(self):
+        """
+        Rôle :
+            Mettre en pause le morceau en cours de lecture.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        pygame.mixer.music.pause()
+
+    def reprendre(self):
+        """
+        Rôle :
+            Reprendre la lecture d'un morceau mis en pause, à l'endroit
+            où il s'était arrêté.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyée :
+            Aucune.
+        """
+        pygame.mixer.music.unpause()
 
     def est_en_lecture(self):
         """
