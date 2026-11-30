@@ -5,10 +5,11 @@ Nom : cli.py
 Role : interface en ligne de commande (CLI) du projet : affichage des
        métadonnées d'un fichier MP3/FLAC, modification de ses tags
        (--title, --artist, --album), analyse récursive d'un dossier et
-       génération d'une playlist XSPF. Réutilise la bibliothèque
+       génération d'une playlist XSPF, lecture d'un morceau ou d'une
+       playlist (-p). Réutilise la bibliothèque
        (metadata.py, explorateur.py, playlist_xspf.py, api_web.py).
 Auteur : SIMYA Meriem
-Version : 1.1 - 29/11/2026
+Version : 1.2 - 30/11/2026
 Licence : usage pedagogique (L3)
 Compilation : aucune (Python interprete)
 Execution : python3 cli.py -h
@@ -16,6 +17,8 @@ Execution : python3 cli.py -h
             python3 cli.py -f music.mp3 --title "Nouveau titre" --artist "Artiste"
             python3 cli.py -f music.mp3 --album=      (efface l'album)
             python3 cli.py -f music.mp3 -i
+            python3 cli.py -p music.mp3
+            python3 cli.py -p playlist.xspf
             python3 cli.py -d ./music/
             python3 cli.py -d ./music/ -o playlist.xspf
             (depuis le dossier src/cli)
@@ -24,6 +27,7 @@ Execution : python3 cli.py -h
 import argparse
 import os
 import sys
+import time
 
 # Permet de lancer « python3 cli.py » depuis src/cli : on ajoute src au chemin
 # de recherche pour que « import library » fonctionne.
@@ -106,6 +110,11 @@ def creer_parser():
     entree.add_argument(
         "-d", "--directory", metavar="DOSSIER",
         help="dossier à explorer (récursivement) pour générer une playlist",
+    )
+    entree.add_argument(
+        "-p", "--play", metavar="FICHIER",
+        help="joue un fichier MP3/FLAC, ou une playlist .xspf "
+             "(Ctrl+C pour arrêter)",
     )
     parser.add_argument(
         "-o", "--output", metavar="PLAYLIST.xspf",
@@ -266,12 +275,82 @@ def traiter_dossier(dossier, sortie):
     return 0
 
 
+def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep):
+    """
+    Role : option -p. Joue un fichier MP3/FLAC, ou toutes les pistes d'une
+    playlist .xspf, puis attend la fin de la lecture. Ctrl+C arrête la
+    lecture proprement. Pour un morceau, affiche d'abord son titre et son
+    artiste. Si le fichier n'existe pas, n'est pas lisible ou si la
+    carte son n'est pas disponible, affiche un message d'erreur sur la
+    sortie d'erreur.
+
+    Arguments :
+        chemin (str) : chemin du fichier MP3/FLAC ou de la playlist .xspf
+        creer_lecteur (fonction ou None) : fonction sans argument qui
+            renvoie le lecteur audio (par défaut LecteurAudio, importé
+            seulement ici pour que les autres options n'aient pas besoin
+            de pygame) ; sert à tester sans son
+        attendre (fonction) : fonction d'attente en secondes (par défaut
+            time.sleep)
+
+    Valeur renvoyee :
+        int : 0 si la lecture s'est terminée (ou a été interrompue par
+            Ctrl+C), 1 en cas d'erreur
+    """
+    if not os.path.isfile(chemin):
+        print(f"Erreur : le fichier « {chemin} » n'existe pas.", file=sys.stderr)
+        return 1
+
+    playlist = os.path.splitext(chemin)[1].lower() == ".xspf"
+    if not playlist:
+        try:
+            track = extract_metadata(chemin)
+        except ValueError as erreur:
+            print(f"Erreur : {erreur}", file=sys.stderr)
+            return 1
+
+    if creer_lecteur is None:
+        from library.lecteur_audio import LecteurAudio
+        creer_lecteur = LecteurAudio
+
+    try:
+        lecteur = creer_lecteur()
+    except (OSError, RuntimeError) as erreur:
+        print(f"Erreur : lecture audio impossible ({erreur}).", file=sys.stderr)
+        return 1
+
+    try:
+        if playlist:
+            print(f"Lecture de la playlist « {chemin} » (Ctrl+C pour arrêter)...")
+            lecteur.lire_playlist(chemin)
+            while lecteur.morceau_suivant():
+                attendre(0.2)
+        else:
+            titre = track.title or os.path.basename(chemin)
+            artiste = track.artist or "artiste inconnu"
+            print(f"Lecture : {titre} - {artiste} ({format_duree(track.duration)}) "
+                  "(Ctrl+C pour arrêter)...")
+            lecteur.lire_morceau(chemin)
+            while lecteur.est_en_lecture():
+                attendre(0.2)
+        print("Lecture terminée.")
+    except KeyboardInterrupt:
+        print("\nLecture interrompue.")
+    except (OSError, ValueError, RuntimeError) as erreur:
+        print(f"Erreur : {erreur}", file=sys.stderr)
+        return 1
+    finally:
+        lecteur.fermer()
+    return 0
+
+
 def main(argv=None):
     """
     Role : point d'entrée du mode console. Lit la ligne de commande, vérifie
     les combinaisons d'options, puis lance le traitement d'un fichier (-f),
-    la modification de ses tags (-f avec --title, --artist ou --album) ou
-    le traitement d'un dossier (-d). Sans paramètre, affiche une erreur
+    la modification de ses tags (-f avec --title, --artist ou --album), la
+    lecture d'un morceau ou d'une playlist (-p) ou le traitement d'un
+    dossier (-d). Sans paramètre, affiche une erreur
     qui propose l'aide (-h).
 
     Arguments :
@@ -285,9 +364,9 @@ def main(argv=None):
     parser = creer_parser()
     args = parser.parse_args(argv)
 
-    if args.file is None and args.directory is None:
-        parser.error("aucun paramètre : indiquez -f FICHIER ou -d DOSSIER. "
-                     "Tapez -h (ou --help) pour obtenir de l'aide.")
+    if args.file is None and args.directory is None and args.play is None:
+        parser.error("aucun paramètre : indiquez -f FICHIER, -d DOSSIER ou "
+                     "-p FICHIER. Tapez -h (ou --help) pour obtenir de l'aide.")
     if args.output and args.directory is None:
         parser.error("l'option -o s'utilise avec -d (génération d'une playlist).")
     if args.infos and args.file is None:
@@ -302,6 +381,8 @@ def main(argv=None):
         parser.error("l'option -i ne se combine pas avec --title, --artist "
                      "ni --album : modifiez d'abord les tags, puis relancez avec -i.")
 
+    if args.play is not None:
+        return lire_en_console(args.play)
     if args.file is not None:
         if modification:
             return modifier_tags(args.file, *tags)
