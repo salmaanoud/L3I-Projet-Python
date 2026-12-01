@@ -5,10 +5,10 @@ Nom : gui.py
 Role : interface graphique Tkinter du gestionnaire de fichiers musicaux
        MP3 et FLAC : exploration d'un dossier, affichage et modification
        des métadonnées, pochettes, informations d'album et paroles
-       (API web), génération et lecture de playlists XSPF, et composition
-       d'une playlist par glisser-déposer.
+       (API web), génération et lecture de playlists XSPF (avec réglage du
+       volume), et composition d'une playlist par glisser-déposer.
 Auteur : ANOUD Salma, LAIFAOUI Ines, SIMYA Meriem
-Version : 1.2 - 29/11/2026
+Version : 1.3 - 01/12/2026
 Licence : usage pedagogique (L3)
 Compilation : aucune (Python interprete)
 Execution : python3 gui.py
@@ -41,7 +41,7 @@ from library.pochette import extraire_pochette, chercher_pochette_web, sauvegard
 from library.api_web import ErreurApi
 
 # import relatif quand gui.py est importe comme module du package gui
-# (tests), import direct quand on lance  python3 gui.py 
+# (tests), import direct quand on lance  python3 gui.py
 try:
     from .composeur_playlist import ComposeurPlaylist
     from .editeur_tags import EditeurTags
@@ -85,6 +85,7 @@ class MusicGUI:
         """
         self.fenetre = fenetre
         self.lecteur = None
+        self.volume = 1.0
         self.tache_audio = None
         self.file_lecture = []
         self.index_lecture = 0
@@ -158,6 +159,19 @@ class MusicGUI:
                                       text="Lecture : arrêtée", bg=panneau,
                                       fg=secondaire, font=("Segoe UI", 11))
         self.label_lecture.pack(side="left", padx=16, pady=14)
+        # reglage du volume, a droite de la barre de lecture
+        self.cadre_volume = tk.Frame(self.cadre_audio, bg=panneau)
+        self.cadre_volume.pack(side="right", padx=16)
+        tk.Label(self.cadre_volume, text="Volume", bg=panneau, fg=secondaire,
+                 font=("Segoe UI", 9)).pack(side="left")
+        self.curseur_volume = ttk.Scale(self.cadre_volume, from_=0, to=100,
+                                        orient="horizontal", length=110)
+        self.curseur_volume.set(100)
+        self.label_volume = tk.Label(self.cadre_volume, text="100 %", bg=panneau,
+                                     fg=secondaire, font=("Segoe UI", 9), width=5)
+        self.curseur_volume.pack(side="left", padx=6)
+        self.label_volume.pack(side="left")
+        self.curseur_volume.config(command=self.changer_volume)
         # commandes de lecture : ◀◀ ▶/▮▮ ▶▶ puis la barre de progression
         # (placés au milieu de la barre ; le bouton Lire garde toujours la même
         # place : des cases de largeur fixe réservent celle de ◀◀ et ▶▶)
@@ -1501,6 +1515,28 @@ class MusicGUI:
         """
         if self.lecteur is None:
             self.lecteur = LecteurAudio()
+            if self.volume != 1.0:
+                self.lecteur.regler_volume(self.volume)
+
+    def changer_volume(self, valeur):
+        """
+        Role :
+            Appliquer le volume choisi avec le curseur : l'afficher en
+            pourcentage, le memoriser et, si le lecteur existe, le lui
+            transmettre. Le volume memorise est applique des la creation
+            du lecteur.
+
+        Arguments :
+            valeur (str ou float) : position du curseur, de 0 a 100.
+
+        Valeur renvoyee :
+            Aucune.
+        """
+        pourcentage = int(round(float(valeur)))
+        self.volume = pourcentage / 100
+        self.label_volume.config(text=f"{pourcentage} %")
+        if self.lecteur is not None:
+            self.lecteur.regler_volume(self.volume)
 
     def fermer_fenetre(self):
         """
