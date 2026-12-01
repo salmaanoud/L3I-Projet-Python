@@ -87,7 +87,7 @@ def creer_parser():
     sujet.
 
     Arguments :
-        aucun
+        Aucun.
 
     Valeur renvoyee :
         argparse.ArgumentParser : l'analyseur prêt à lire les arguments
@@ -302,6 +302,7 @@ def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep):
         return 1
 
     playlist = os.path.splitext(chemin)[1].lower() == ".xspf"
+    track = None
     if not playlist:
         try:
             track = extract_metadata(chemin)

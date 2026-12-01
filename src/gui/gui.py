@@ -987,14 +987,14 @@ class MusicGUI:
         return bool(selection) and os.path.isfile(selection[0]) \
             and selection[0] != self.file_lecture[self.index_lecture]
 
-    def mettre_a_jour_bouton_lire(self, evenement=None):
+    def mettre_a_jour_bouton_lire(self, _evenement=None):
         """
         Role :
             Afficher sur le bouton principal l'action qu'il va faire :
             « Lire » (rien ne joue, ou un autre morceau est selectionne),
             « Pause » ou « Reprendre » (le morceau en cours).
         Arguments :
-            evenement (tkinter.Event ou None) : evenement de selection
+            _evenement (tkinter.Event ou None) : evenement de selection
             du tableau.
         Valeur renvoyee :
             Aucune.
@@ -1209,7 +1209,7 @@ class MusicGUI:
         Valeur renvoyee :
             str : par exemple « 3:05 ».
         """
-        total = int(max(0, secondes))
+        total = int(secondes) if secondes > 0 else 0
         return f"{total // 60}:{total % 60:02d}"
 
     def marquer_piste(self, chemin):
@@ -1326,37 +1326,37 @@ class MusicGUI:
             self.arreter_lecture()
             messagebox.showerror("Erreur de lecture", str(erreur))
 
-    def debut_glisse(self, evenement):
+    def debut_glisse(self, _evenement):
         """
         Role :
             Noter que l'utilisateur tient le curseur de progression :
             la mise a jour automatique est suspendue.
         Arguments :
-            evenement (tkinter.Event) : clic sur le curseur.
+            _evenement (tkinter.Event) : clic sur le curseur.
         Valeur renvoyee :
             Aucune.
         """
         self.glisse = True
 
-    def pendant_glisse(self, evenement):
+    def pendant_glisse(self, _evenement):
         """
         Role :
             Afficher le temps correspondant a la position du curseur
             pendant que l'utilisateur le deplace.
         Arguments :
-            evenement (tkinter.Event) : deplacement du curseur.
+            _evenement (tkinter.Event) : deplacement du curseur.
         Valeur renvoyee :
             Aucune.
         """
         self.label_ecoule.config(text=self.formater_temps(self.curseur_position.get()))
 
-    def fin_glisse(self, evenement):
+    def fin_glisse(self, _evenement):
         """
         Role :
             Aller a la position choisie quand l'utilisateur relache le
             curseur de progression.
         Arguments :
-            evenement (tkinter.Event) : relachement du curseur.
+            _evenement (tkinter.Event) : relachement du curseur.
         Valeur renvoyee :
             Aucune.
         """
