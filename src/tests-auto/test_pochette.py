@@ -1,10 +1,16 @@
 """
-Module : Tests automatiques des pochettes
+test_pochette.py
 
-Role :
-    Verifier l'extraction, la recherche sur Internet
-    et la sauvegarde des pochettes des fichiers
-    musicaux MP3 et FLAC.
+Nom : test_pochette.py
+Role : tests automatiques des pochettes (src/library/pochette.py) :
+       extraction, recherche sur Internet et sauvegarde des pochettes des
+       fichiers MP3 et FLAC, avec des accès simulés.
+Auteur : ANOUD Salma
+Version : 1.0 - 01/12/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_pochette -v
+            (depuis le dossier src/tests-auto)
 """
 
 import os
@@ -27,17 +33,36 @@ from library.pochette import (
 from library.api_web import ErreurApi
 
 
+# noinspection unresolved-references
 class TestPochette(unittest.TestCase):
 
+    """Role : Regrouper les tests de Pochette."""
+
     def setUp(self):
-        """Role : Creer une image pour les tests."""
+        """
+        Role : Creer une image pour les tests.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         image = Image.new("RGB", (100, 100), "blue")
         tampon = BytesIO()
         image.save(tampon, format="PNG")
         self.donnees = tampon.getvalue()
 
     def test_extraire_pochette_mp3(self):
-        """Role : Verifier l'extraction d'une pochette MP3."""
+        """
+        Role : Verifier l'extraction d'une pochette MP3.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         pochette = Mock()
         pochette.data = self.donnees
 
@@ -50,7 +75,15 @@ class TestPochette(unittest.TestCase):
         self.assertEqual(resultat, self.donnees)
 
     def test_mp3_sans_pochette(self):
-        """Role : Verifier le cas d'un MP3 sans pochette."""
+        """
+        Role : Verifier le cas d'un MP3 sans pochette.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.os.path.isfile", return_value=True):
             with patch("library.pochette.MP3") as mp3:
                 mp3.return_value.tags.getall.return_value = []
@@ -60,7 +93,15 @@ class TestPochette(unittest.TestCase):
         self.assertIsNone(resultat)
 
     def test_mp3_sans_tags(self):
-        """Role : Verifier le cas d'un MP3 sans metadonnees."""
+        """
+        Role : Verifier le cas d'un MP3 sans metadonnees.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.os.path.isfile", return_value=True):
             with patch("library.pochette.MP3") as mp3:
                 mp3.return_value.tags = None
@@ -70,7 +111,15 @@ class TestPochette(unittest.TestCase):
         self.assertIsNone(resultat)
 
     def test_extraire_pochette_flac(self):
-        """Role : Verifier l'extraction d'une pochette FLAC."""
+        """
+        Role : Verifier l'extraction d'une pochette FLAC.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         pochette = Mock()
         pochette.data = self.donnees
 
@@ -83,7 +132,15 @@ class TestPochette(unittest.TestCase):
         self.assertEqual(resultat, self.donnees)
 
     def test_flac_sans_pochette(self):
-        """Role : Verifier le cas d'un FLAC sans pochette."""
+        """
+        Role : Verifier le cas d'un FLAC sans pochette.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.os.path.isfile", return_value=True):
             with patch("library.pochette.FLAC") as flac:
                 flac.return_value.pictures = []
@@ -93,19 +150,43 @@ class TestPochette(unittest.TestCase):
         self.assertIsNone(resultat)
 
     def test_fichier_inexistant(self):
-        """Role : Verifier le refus d'un fichier inexistant."""
+        """
+        Role : Verifier le refus d'un fichier inexistant.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.os.path.isfile", return_value=False):
             with self.assertRaises(FileNotFoundError):
                 extraire_pochette("inexistant.mp3")
 
     def test_format_invalide(self):
-        """Role : Verifier le refus d'un format non pris en charge."""
+        """
+        Role : Verifier le refus d'un format non pris en charge.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.os.path.isfile", return_value=True):
             with self.assertRaises(ValueError):
                 extraire_pochette("document.txt")
 
     def test_sauvegarder_pochette(self):
-        """Role : Verifier la sauvegarde d'une pochette en JPEG."""
+        """
+        Role : Verifier la sauvegarde d'une pochette en JPEG.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with tempfile.TemporaryDirectory() as dossier:
             chemin = sauvegarder_pochette(self.donnees, dossier)
 
@@ -117,7 +198,15 @@ class TestPochette(unittest.TestCase):
                 self.assertEqual(image.size, (100, 100))
 
     def test_chercher_pochette_web(self):
-        """Role : Verifier le telechargement d'une pochette."""
+        """
+        Role : Verifier le telechargement d'une pochette.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         reponse = {"releases": [{"id": "album-test"}]}
 
         with patch("library.pochette.lire_json", return_value=reponse):
@@ -136,7 +225,15 @@ class TestPochette(unittest.TestCase):
         self.assertEqual(resultat, self.donnees)
 
     def test_album_introuvable(self):
-        """Role : Verifier le cas d'un album introuvable."""
+        """
+        Role : Verifier le cas d'un album introuvable.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.lire_json", return_value={"releases": []}):
             with patch("library.pochette.urllib.request.urlopen") as ouvrir:
                 resultat = chercher_pochette_web("Artiste", "Album")
@@ -146,7 +243,15 @@ class TestPochette(unittest.TestCase):
         self.assertIsNone(resultat)
 
     def test_album_sans_pochette(self):
-        """Role : Verifier le cas d'un album sans pochette en ligne."""
+        """
+        Role : Verifier le cas d'un album sans pochette en ligne.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         reponse = {"releases": [{"id": "album-test"}]}
 
         erreur = urllib.error.HTTPError(
@@ -164,7 +269,15 @@ class TestPochette(unittest.TestCase):
         self.assertIsNone(resultat)
 
     def test_metadonnees_manquantes(self):
-        """Role : Verifier le cas de metadonnees manquantes."""
+        """
+        Role : Verifier le cas de metadonnees manquantes.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("library.pochette.lire_json") as lire:
             self.assertIsNone(chercher_pochette_web("", "Album"))
             self.assertIsNone(chercher_pochette_web("Artiste", ""))
@@ -173,7 +286,15 @@ class TestPochette(unittest.TestCase):
             lire.assert_not_called()
 
     def test_erreur_musicbrainz(self):
-        """Role : Verifier la gestion d'une erreur MusicBrainz."""
+        """
+        Role : Verifier la gestion d'une erreur MusicBrainz.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch(
             "library.pochette.lire_json",
             side_effect=ErreurApi("Service indisponible", 503)
@@ -182,7 +303,15 @@ class TestPochette(unittest.TestCase):
                 chercher_pochette_web("Artiste", "Album")
 
     def test_erreur_connexion_pochette(self):
-        """Role : Verifier une erreur de connexion a Cover Art Archive."""
+        """
+        Role : Verifier une erreur de connexion a Cover Art Archive.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         reponse = {"releases": [{"id": "album-test"}]}
 
         with patch("library.pochette.lire_json", return_value=reponse):
@@ -194,7 +323,15 @@ class TestPochette(unittest.TestCase):
                     chercher_pochette_web("Artiste", "Album")
 
     def test_image_web_invalide(self):
-        """Role : Verifier le refus d'une image invalide."""
+        """
+        Role : Verifier le refus d'une image invalide.
+
+        Arguments :
+            self (TestPochette) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         reponse = {"releases": [{"id": "album-test"}]}
 
         with patch("library.pochette.lire_json", return_value=reponse):

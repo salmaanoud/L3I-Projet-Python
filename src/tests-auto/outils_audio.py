@@ -1,8 +1,17 @@
-"""Outils pour les tests : fabrique de minuscules fichiers MP3 / FLAC valides.
+"""
+outils_audio.py
 
-Les fichiers .mp3 et .flac sont ignorés par git (voir .gitignore), donc les
-tests les créent à la volée dans un dossier temporaire au lieu de les stocker
-dans le dépôt.
+Nom : outils_audio.py
+Role : outils pour les tests : fabrique de minuscules fichiers MP3 et FLAC
+       valides. Les fichiers .mp3 et .flac sont ignorés par git (voir
+       .gitignore) : les tests les créent à la volée dans un dossier
+       temporaire au lieu de les stocker dans le dépôt.
+Auteur : SIMYA Meriem
+Version : 1.0 - 01/12/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : module d'aide, importé par les tests de src/tests-auto (il ne se
+            lance pas seul)
 """
 
 import os
@@ -32,7 +41,19 @@ DUREE_FLAC = 1.0
 
 
 def _ajouter_tags(chemin, titre, artiste, album):
-    """Écrit titre / artiste / album dans le fichier (ID3 ou Vorbis)."""
+    """
+    Role : écrit titre / artiste / album dans le fichier (tags ID3 ou
+    Vorbis comment). Une valeur vide n'est pas écrite.
+
+    Arguments :
+        chemin (str) : chemin du fichier MP3 ou FLAC
+        titre (str) : titre à écrire ("" pour ne rien écrire)
+        artiste (str) : artiste à écrire ("" pour ne rien écrire)
+        album (str) : album à écrire ("" pour ne rien écrire)
+
+    Valeur renvoyee :
+        None
+    """
     audio = mutagen.File(chemin, easy=True)
     if audio.tags is None:
         audio.add_tags()
@@ -46,7 +67,19 @@ def _ajouter_tags(chemin, titre, artiste, album):
 
 
 def creer_mp3(chemin, titre="", artiste="", album=""):
-    """Crée un petit MP3 valide, avec des tags ID3 si on en donne."""
+    """
+    Role : crée un petit MP3 valide (environ 1 seconde), avec des tags ID3
+    si on en donne.
+
+    Arguments :
+        chemin (str) : chemin du fichier à créer
+        titre (str) : titre à écrire dans les tags (facultatif)
+        artiste (str) : artiste à écrire dans les tags (facultatif)
+        album (str) : album à écrire dans les tags (facultatif)
+
+    Valeur renvoyee :
+        str : le chemin du fichier créé (= chemin)
+    """
     trame = _ENTETE_TRAME_MP3 + bytes(_TAILLE_TRAME_MP3 - len(_ENTETE_TRAME_MP3))
     with open(chemin, "wb") as fichier:
         fichier.write(trame * NB_TRAMES_MP3)
@@ -56,7 +89,19 @@ def creer_mp3(chemin, titre="", artiste="", album=""):
 
 
 def creer_flac(chemin, titre="", artiste="", album=""):
-    """Crée un petit FLAC valide, avec des tags Vorbis si on en donne."""
+    """
+    Role : crée un petit FLAC valide (1 seconde, sans trame audio), avec
+    des tags Vorbis si on en donne.
+
+    Arguments :
+        chemin (str) : chemin du fichier à créer
+        titre (str) : titre à écrire dans les tags (facultatif)
+        artiste (str) : artiste à écrire dans les tags (facultatif)
+        album (str) : album à écrire dans les tags (facultatif)
+
+    Valeur renvoyee :
+        str : le chemin du fichier créé (= chemin)
+    """
     total_echantillons = int(FREQUENCE_FLAC * DUREE_FLAC)
     # 20 bits de fréquence | 3 bits (canaux - 1) | 5 bits (bits - 1) | 36 bits
     champ = (FREQUENCE_FLAC << 44) | (1 << 41) | (15 << 36) | total_echantillons

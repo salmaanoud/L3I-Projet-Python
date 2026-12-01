@@ -1,12 +1,17 @@
 """
-Module : Lecture audio
+lecteur_audio.py
 
-Role :
-    Permettre la lecture des fichiers musicaux MP3 et FLAC
-    ainsi que des playlists XSPF a l'aide de pygame.
-
-    Ce module est utilisable depuis l'interface graphique
-    et l'interface en ligne de commande.
+Nom : lecteur_audio.py
+Role : lecture des fichiers musicaux MP3 et FLAC ainsi que des playlists
+       XSPF à l'aide de pygame (lecture, pause, reprise, position dans le
+       morceau, passage au morceau suivant). Ce module est utilisable depuis
+       l'interface graphique et l'interface en ligne de commande.
+Auteur : ANOUD Salma, LAIFAOUI Ines
+Version : 1.0 - 01/12/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : module de bibliothèque, importé par gui.py et cli.py (il ne se
+            lance pas seul)
 """
 
 import os
