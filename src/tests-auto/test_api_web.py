@@ -403,7 +403,12 @@ class TestChercherParoles(unittest.TestCase):
 
     def test_lignes_de_metadonnees_retirees(self):
         """
-        Role : les lignes [mm:ss...] sont retirees, le reste est conserve.
+        Role :
+            les lignes [mm:ss...] sont retirees, le reste est conserve.
+        Arguments :
+            Aucun.
+        Valeur renvoyee :
+            Aucune.
         """
         reponse = {"lyrics": "[00:00.00-1] Composed by : Tool\n\nLigne 1\nLigne 2"}
         paroles = api_web.chercher_paroles("Tool", "Lateralus", lambda url: reponse)
@@ -411,8 +416,13 @@ class TestChercherParoles(unittest.TestCase):
 
     def test_que_des_metadonnees_donne_none(self):
         """
-        Role : si seules des metadonnees sont renvoyees, il n'y a pas de
-        paroles.
+        Role :
+            si seules des metadonnees sont renvoyees, il n'y a pas de
+            paroles.
+        Arguments :
+            Aucun.
+        Valeur renvoyee :
+            Aucune.
         """
         reponse = {"lyrics": "[00:00.00-1] Composed by : Tool\n[00:00.00-1] Lyrics by : Tool"}
         self.assertIsNone(api_web.chercher_paroles("Tool", "Faaip de Oiad", lambda url: reponse))
@@ -685,7 +695,12 @@ class TestLireJson(unittest.TestCase):
 
     def test_nouvel_essai_apres_503(self):
         """
-        Role : un 503 isole est retente, la 2e reponse (valide) est renvoyee.
+        Role :
+            un 503 isole est retente, la 2e reponse (valide) est renvoyee.
+        Arguments :
+            Aucun.
+        Valeur renvoyee :
+            Aucune.
         """
         erreur_503 = urllib.error.HTTPError("https://exemple.org", 503, "indisponible", None, None)
         bonne_reponse = mock.MagicMock()
@@ -697,8 +712,13 @@ class TestLireJson(unittest.TestCase):
 
     def test_503_persistant_leve_erreur_apres_les_essais(self):
         """
-        Role : si le serveur reste en 503, l'erreur est levee apres
-        NOMBRE_ESSAIS essais.
+        Role :
+            si le serveur reste en 503, l'erreur est levee apres
+            NOMBRE_ESSAIS essais.
+        Arguments :
+            Aucun.
+        Valeur renvoyee :
+            Aucune.
         """
         erreur_503 = urllib.error.HTTPError("https://exemple.org", 503, "indisponible", None, None)
         with mock.patch("library.api_web.urllib.request.urlopen",

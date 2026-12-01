@@ -34,6 +34,7 @@ Groupe : Groupe projet 03
 - Lecture audio des fichiers MP3 et FLAC dans l'interface graphique
 - Lecture successive des morceaux d'une playlist XSPF
 - Arrêt de la lecture audio
+- Réglage du volume dans l'interface graphique (curseur « Volume » en bas à droite)
 - Extraction et affichage des pochettes intégrées aux fichiers MP3 et FLAC
 - Recherche de pochettes sur Internet avec MusicBrainz et Cover Art Archive
 - Sauvegarde des pochettes au format JPEG après confirmation de l'utilisateur
@@ -109,6 +110,7 @@ L'interface graphique permet de :
 - Modifier les tags (titre, artiste, album) du morceau sélectionné avec le bouton « Modifier les tags ».
 - Composer une playlist : glisser des morceaux (ou un dossier entier) du tableau vers le panneau « Ma playlist », réorganiser l'ordre en glissant les lignes, puis « Enregistrer la playlist » (format XSPF). Les boutons « Ajouter la sélection », « Retirer » et « Vider » font la même chose sans la souris.
 - Arrêter la lecture audio.
+- Régler le volume avec le curseur « Volume » (en bas à droite), pendant la lecture ou avant de lancer un morceau.
 - Afficher la pochette intégrée au morceau sélectionné.
 - Rechercher une pochette sur Internet si aucune pochette n'est affichée.
 - Sauvegarder la pochette dans le dossier du morceau sous le nom `cover.jpg`, après confirmation.

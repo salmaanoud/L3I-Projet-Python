@@ -1,10 +1,17 @@
 """
-Module : Tests automatiques de l'interface graphique
+test_gui.py
 
-Role :
-    Verifier la selection des fichiers et dossiers, les metadonnees,
-    la generation des playlists et la gestion des pochettes.
-    Les interactions externes sont simulees avec unittest.mock.
+Nom : test_gui.py
+Role : tests automatiques de l'interface graphique (gui.py) : sélection
+       des fichiers et dossiers, métadonnées, génération des playlists et
+       gestion des pochettes. Les interactions externes sont simulées avec
+       unittest.mock.
+Auteur : ANOUD Salma
+Version : 1.0 - 01/12/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_gui -v
+            (depuis le dossier src/tests-auto)
 """
 
 import unittest
@@ -25,7 +32,15 @@ class TestMusicGUI(unittest.TestCase):
     """Role : Regrouper les tests de MusicGUI."""
 
     def setUp(self):
-        """Role : Preparer une fenetre masquee pour chaque test."""
+        """
+        Role : Preparer une fenetre masquee pour chaque test.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.fenetre = tk.Tk()
         self.fenetre.withdraw()
         self.application = MusicGUI(self.fenetre)
@@ -37,17 +52,41 @@ class TestMusicGUI(unittest.TestCase):
         self.donnees = tampon.getvalue()
 
     def tearDown(self):
-        """Role : Detruire la fenetre apres chaque test."""
+        """
+        Role : Detruire la fenetre apres chaque test.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.fenetre.destroy()
 
     def selectionner_morceau(self):
-        """Role : Simuler la selection d'un morceau dans le tableau."""
+        """
+        Role : Simuler la selection d'un morceau dans le tableau.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.application.tableau.insert("", "end", iid=self.chemin,
                                         text="musique_test.mp3")
         self.application.tableau.selection_set(self.chemin)
 
     def test_effacer_metadonnees(self):
-        """Role : Verifier la reinitialisation des metadonnees."""
+        """
+        Role : Verifier la reinitialisation des metadonnees.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.application.label_titre.config(text="Titre : Test")
         self.application.label_artiste.config(text="Artiste : Test")
         self.application.label_album.config(text="Album : Test")
@@ -59,13 +98,29 @@ class TestMusicGUI(unittest.TestCase):
         self.assertEqual(self.application.label_duree.cget("text"), "Duree :")
 
     def test_choisir_dossier_annule(self):
-        """Role : Verifier l'annulation du choix d'un dossier."""
+        """
+        Role : Verifier l'annulation du choix d'un dossier.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("gui.gui.filedialog.askdirectory", return_value=""):
             self.application.choisir_dossier()
         self.assertEqual(len(self.application.tableau.get_children()), 0)
 
     def test_afficher_metadonnees(self):
-        """Role : Verifier l'affichage des metadonnees."""
+        """
+        Role : Verifier l'affichage des metadonnees.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         with patch("gui.gui.os.path.isfile", return_value=True), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
@@ -77,7 +132,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertEqual(self.application.label_duree.cget("text"), "Duree : 2:05")
 
     def test_generer_playlist(self):
-        """Role : Verifier la generation d'une playlist XSPF."""
+        """
+        Role : Verifier la generation d'une playlist XSPF.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         dossier = os.path.abspath("test_music")
         sortie = os.path.abspath("playlist_test.xspf")
         self.application.dossier_courant = dossier
@@ -91,13 +154,29 @@ class TestMusicGUI(unittest.TestCase):
             message.assert_called_once()
 
     def test_choisir_morceau_annule(self):
-        """Role : Verifier l'annulation du choix d'un morceau."""
+        """
+        Role : Verifier l'annulation du choix d'un morceau.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("gui.gui.filedialog.askopenfilename", return_value=""):
             self.application.choisir_morceau()
         self.assertEqual(len(self.application.tableau.get_children()), 0)
 
     def test_choisir_morceau_valide(self):
-        """Role : Verifier l'ajout du morceau choisi au tableau."""
+        """
+        Role : Verifier l'ajout du morceau choisi au tableau.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.chemin), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
              patch("gui.gui.extraire_pochette", return_value=None):
@@ -107,7 +186,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertEqual(self.application.tableau.item(lignes[0], "text"), "musique_test.mp3")
 
     def test_afficher_pochette_integree(self):
-        """Role : Verifier l'affichage de la pochette du morceau."""
+        """
+        Role : Verifier l'affichage de la pochette du morceau.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         with patch("gui.gui.os.path.isfile", return_value=True), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
@@ -119,7 +206,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertTrue(self.application.bouton_sauvegarder_pochette.instate(["!disabled"]))
 
     def test_effacer_pochette(self):
-        """Role : Verifier la reinitialisation de la pochette."""
+        """
+        Role : Verifier la reinitialisation de la pochette.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.application.afficher_pochette(self.donnees)
         self.application.effacer_pochette()
         self.assertIsNone(self.application.donnees_pochette)
@@ -127,7 +222,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertTrue(self.application.bouton_sauvegarder_pochette.instate(["disabled"]))
 
     def test_rechercher_pochette(self):
-        """Role : Verifier la recherche et l'affichage sans sauvegarde."""
+        """
+        Role : Verifier la recherche et l'affichage sans sauvegarde.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         with patch("gui.gui.os.path.isfile", return_value=True), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
@@ -139,7 +242,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertEqual(self.application.donnees_pochette, self.donnees)
 
     def test_pochette_introuvable(self):
-        """Role : Verifier le cas d'une pochette introuvable."""
+        """
+        Role : Verifier le cas d'une pochette introuvable.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         with patch("gui.gui.os.path.isfile", return_value=True), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
@@ -150,7 +261,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertIsNone(self.application.donnees_pochette)
 
     def test_pochette_deja_affichee(self):
-        """Role : Eviter une recherche si une pochette est affichee."""
+        """
+        Role : Eviter une recherche si une pochette est affichee.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         self.application.afficher_pochette(self.donnees)
         with patch("gui.gui.os.path.isfile", return_value=True), \
@@ -161,7 +280,15 @@ class TestMusicGUI(unittest.TestCase):
             message.assert_called_once()
 
     def test_erreur_recherche_pochette(self):
-        """Role : Verifier l'affichage d'une erreur de connexion."""
+        """
+        Role : Verifier l'affichage d'une erreur de connexion.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         with patch("gui.gui.os.path.isfile", return_value=True), \
              patch("gui.gui.extract_metadata", return_value=self.morceau), \
@@ -172,7 +299,15 @@ class TestMusicGUI(unittest.TestCase):
         self.assertIsNone(self.application.donnees_pochette)
 
     def test_sauvegarde_pochette_acceptee(self):
-        """Role : Verifier la sauvegarde apres confirmation."""
+        """
+        Role : Verifier la sauvegarde apres confirmation.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         self.application.afficher_pochette(self.donnees)
         with patch("gui.gui.os.path.isfile", return_value=True), \
@@ -187,7 +322,15 @@ class TestMusicGUI(unittest.TestCase):
             message.assert_called_once()
 
     def test_sauvegarde_pochette_refusee(self):
-        """Role : Verifier qu'un refus empeche la sauvegarde."""
+        """
+        Role : Verifier qu'un refus empeche la sauvegarde.
+
+        Arguments :
+            self (TestMusicGUI) : instance de test
+
+        Valeur renvoyee :
+            None
+        """
         self.selectionner_morceau()
         self.application.afficher_pochette(self.donnees)
         with patch("gui.gui.os.path.isfile", return_value=True), \

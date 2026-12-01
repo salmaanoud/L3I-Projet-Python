@@ -1,21 +1,20 @@
 """
-Module : Tests automatiques de la lecture de playlist dans la GUI
+test_gui_lecture_playlist.py
 
-Rôle :
-    Vérifier le lecteur de la GUI (gui.py) : « Lire une playlist » affiche
-    les pistes dans le tableau, la piste jouée est marquée et
-    sélectionnée et change quand les morceaux s'enchaînent ; le bouton
-    ▶/pause, les boutons précédent et suivant, et la barre de
-    progression (déplacement dans le morceau) fonctionnent ; les
-    commandes n'apparaissent que pendant la lecture. Un faux lecteur
-    audio remplace pygame : aucun son n'est joué. Seules les fenêtres de
-    dialogue sont simulées avec unittest.mock.
-
+Nom : test_gui_lecture_playlist.py
+Role : Vérifier le lecteur de la GUI (gui.py) : « Lire une playlist » affiche
+       les pistes dans le tableau, la piste jouée est marquée et
+       sélectionnée et change quand les morceaux s'enchaînent ; le bouton
+       ▶/pause, les boutons précédent et suivant, et la barre de
+       progression (déplacement dans le morceau) fonctionnent ; les
+       commandes n'apparaissent que pendant la lecture. Un faux lecteur
+       audio remplace pygame : aucun son n'est joué. Seules les fenêtres de
+       dialogue sont simulées avec unittest.mock.
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 30/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : python3 -m unittest test_gui_lecture_playlist -v
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_gui_lecture_playlist -v
             (depuis le dossier src/tests-auto)
 """
 
@@ -308,7 +307,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
                 app.ligne_progression.winfo_manager() == "pack")
 
     def test_pistes_affichees_et_premiere_marquee(self):
-        """Rôle : les 3 pistes s'affichent, la 1re est jouée, marquée et sélectionnée."""
+        """
+        Rôle :
+            les 3 pistes s'affichent, la 1re est jouée, marquée et sélectionnée.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.assertEqual(list(self.application.tableau.get_children()), self.morceaux)
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
@@ -319,17 +325,38 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Pause", self.application.bouton_lire.cget("text"))
 
     def test_commandes_masquees_au_depart(self):
-        """Rôle : avant toute lecture, seule la barre de base est visible."""
+        """
+        Rôle :
+            avant toute lecture, seule la barre de base est visible.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.assertEqual(self.commandes_visibles(), (False, False, False))
 
     def test_commandes_affichees_pour_une_playlist(self):
-        """Rôle : une playlist affiche précédent, suivant et la progression."""
+        """
+        Rôle :
+            une playlist affiche précédent, suivant et la progression.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.assertEqual(self.commandes_visibles(), (True, True, True))
         self.assertEqual(self.application.label_total.cget("text"), "3:20")
 
     def test_morceau_seul_sans_precedent_ni_suivant(self):
-        """Rôle : un tableau d'un seul morceau affiche la progression seulement."""
+        """
+        Rôle :
+            un tableau d'un seul morceau affiche la progression seulement.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.application.tableau.insert("", "end", iid=self.morceaux[1], text="b.mp3")
         self.application.basculer_lecture()
         self.assertEqual(self.lecteur.lues, [self.morceaux[1]])
@@ -358,7 +385,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         return dossier
 
     def test_lire_sans_selection_joue_le_premier(self):
-        """Rôle : ▶ sans sélection joue le 1er morceau du tableau, puis la suite suit."""
+        """
+        Rôle :
+            ▶ sans sélection joue le 1er morceau du tableau, puis la suite suit.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.remplir_tableau()
         self.application.basculer_lecture()
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
@@ -367,7 +401,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(1/3)", self.application.label_lecture.cget("text"))
 
     def test_lire_commence_au_morceau_selectionne(self):
-        """Rôle : ▶ avec un morceau sélectionné commence par lui, la suite suit."""
+        """
+        Rôle :
+            ▶ avec un morceau sélectionné commence par lui, la suite suit.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.remplir_tableau()
         self.application.tableau.selection_set(self.morceaux[1])
         self.application.basculer_lecture()
@@ -375,21 +416,42 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_lire_avec_un_dossier_selectionne_commence_au_premier(self):
-        """Rôle : si la sélection est un dossier, la lecture commence au 1er morceau."""
+        """
+        Rôle :
+            si la sélection est un dossier, la lecture commence au 1er morceau.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         dossier = self.remplir_tableau()
         self.application.tableau.selection_set(dossier)
         self.application.basculer_lecture()
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_lire_avec_un_tableau_vide(self):
-        """Rôle : ▶ sans aucun morceau affiché donne un avertissement."""
+        """
+        Rôle :
+            ▶ sans aucun morceau affiché donne un avertissement.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with patch("gui.gui.messagebox") as mock_message:
             self.application.basculer_lecture()
         mock_message.showwarning.assert_called_once()
         self.assertEqual(self.lecteur.lues, [])
 
     def test_fichiers_du_tableau_dans_l_ordre_d_affichage(self):
-        """Rôle : la liste des fichiers suit l'ordre du tableau, sous-dossiers compris."""
+        """
+        Rôle :
+            la liste des fichiers suit l'ordre du tableau, sous-dossiers compris.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.remplir_tableau()
         self.assertEqual(self.application.fichiers_du_tableau(), self.morceaux)
 
@@ -407,7 +469,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         return self.application.bouton_lire.cget("text")
 
     def test_bouton_suit_la_selection(self):
-        """Rôle : choisir un autre morceau change le bouton en « Lire », le revenir en « Pause »."""
+        """
+        Rôle :
+            choisir un autre morceau change le bouton en « Lire », le revenir en « Pause ».
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.assertIn("Pause", self.texte_bouton())
         self.application.tableau.selection_set(self.morceaux[2])
@@ -418,13 +487,27 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Pause", self.texte_bouton())
 
     def test_bouton_en_pause_avec_la_meme_selection(self):
-        """Rôle : en pause sur le morceau sélectionné, le bouton propose « Reprendre »."""
+        """
+        Rôle :
+            en pause sur le morceau sélectionné, le bouton propose « Reprendre ».
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.assertIn("Reprendre", self.texte_bouton())
 
     def test_autre_morceau_selectionne_pendant_la_pause_se_lit(self):
-        """Rôle : en pause, choisir un autre morceau puis ▶ le lit (au lieu de reprendre l'ancien)."""
+        """
+        Rôle :
+            en pause, choisir un autre morceau puis ▶ le lit (au lieu de reprendre l'ancien).
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.application.tableau.selection_set(self.morceaux[2])
@@ -440,7 +523,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Pause", self.texte_bouton())
 
     def test_autre_morceau_selectionne_pendant_la_lecture_se_lit(self):
-        """Rôle : en lecture, choisir un autre morceau puis ▶ le lit, et la suite s'enchaîne."""
+        """
+        Rôle :
+            en lecture, choisir un autre morceau puis ▶ le lit, et la suite s'enchaîne.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.tableau.selection_set(self.morceaux[1])
         self.application.basculer_lecture()
@@ -470,7 +560,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.application.lire_au_clic(SimpleNamespace(x=x1, y=y1))
 
     def test_clic_pendant_la_lecture_lit_directement(self):
-        """Rôle : en lecture, un simple clic sur un autre morceau le lit tout de suite."""
+        """
+        Rôle :
+            en lecture, un simple clic sur un autre morceau le lit tout de suite.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.cliquer(self.morceaux[2])
         self.assertEqual(self.lecteur.lues[-1], self.morceaux[2])
@@ -480,7 +577,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Pause", self.texte_bouton())
 
     def test_clic_pendant_la_pause_lit_directement(self):
-        """Rôle : en pause, un clic sur un autre morceau le lit (pas de reprise de l'ancien)."""
+        """
+        Rôle :
+            en pause, un clic sur un autre morceau le lit (pas de reprise de l'ancien).
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.cliquer(self.morceaux[1])
@@ -489,13 +593,27 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertFalse(self.application.en_pause)
 
     def test_clic_sans_lecture_ne_lit_pas(self):
-        """Rôle : sans lecture en cours, cliquer sur un morceau ne lance rien (bouton « Lire »)."""
+        """
+        Rôle :
+            sans lecture en cours, cliquer sur un morceau ne lance rien (bouton « Lire »).
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.remplir_tableau()
         self.cliquer(self.morceaux[1])
         self.assertEqual(self.lecteur.lues, [])
 
     def test_clic_apres_ouverture_d_une_playlist_ne_lit_pas(self):
-        """Rôle : après « Ouvrir une playlist », un clic sur un morceau ne le lit pas."""
+        """
+        Rôle :
+            après « Ouvrir une playlist », un clic sur un morceau ne le lit pas.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.playlist), \
              patch("gui.gui.messagebox"):
@@ -506,19 +624,40 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Lire", self.texte_bouton())
 
     def test_clic_sur_le_morceau_en_cours_ne_relance_pas(self):
-        """Rôle : cliquer sur le morceau déjà en cours ne le relance pas."""
+        """
+        Rôle :
+            cliquer sur le morceau déjà en cours ne le relance pas.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.cliquer(self.morceaux[0])
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_glisser_deposer_n_est_pas_un_clic(self):
-        """Rôle : tirer un morceau vers la playlist n'en change pas la lecture."""
+        """
+        Rôle :
+            tirer un morceau vers la playlist n'en change pas la lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.cliquer(self.morceaux[2], x0=10, y0=5, x1=150, y1=80)
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_clic_sur_un_dossier_ne_lit_pas(self):
-        """Rôle : cliquer sur une ligne de dossier ne change pas la lecture."""
+        """
+        Rôle :
+            cliquer sur une ligne de dossier ne change pas la lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         dossier = os.path.join(self._tmp.name, "album")
         os.makedirs(dossier, exist_ok=True)
@@ -527,14 +666,28 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_double_clic_sur_le_morceau_en_cours_ne_relance_pas(self):
-        """Rôle : le double-clic sur le morceau en cours ne le relance pas."""
+        """
+        Rôle :
+            le double-clic sur le morceau en cours ne le relance pas.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.tableau.identify_row = lambda y: self.morceaux[0]
         self.application.lire_au_double_clic(SimpleNamespace(y=5))
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_clics_successifs_lisent_chaque_morceau(self):
-        """Rôle : après « Lire une playlist », chaque clic (2e, 3e, puis 1er) lit directement."""
+        """
+        Rôle :
+            après « Lire une playlist », chaque clic (2e, 3e, puis 1er) lit directement.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         for chemin in (self.morceaux[1], self.morceaux[2], self.morceaux[0]):
             self.cliquer(chemin)
@@ -542,7 +695,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
             self.assertIn("Pause", self.texte_bouton())
 
     def test_clic_apres_lecture_par_bouton_arrete_et_propose_lire(self):
-        """Rôle : playlist ouverte puis « Lire » : un clic sur un autre morceau arrête et propose « Lire »."""
+        """
+        Rôle :
+            playlist ouverte puis « Lire » : un clic sur un autre morceau arrête et propose « Lire ».
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.remplir_tableau()
         self.application.tableau.selection_set(self.morceaux[0])
         self.application.basculer_lecture()
@@ -556,7 +716,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.lecteur.lues[-1], self.morceaux[1])
 
     def test_double_clic_lit_directement(self):
-        """Rôle : un double-clic sur un morceau le lit tout de suite."""
+        """
+        Rôle :
+            un double-clic sur un morceau le lit tout de suite.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.tableau.identify_row = lambda y: self.morceaux[1]
         self.application.lire_au_double_clic(SimpleNamespace(y=5))
@@ -565,14 +732,28 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_double_clic_sur_un_dossier_ne_lit_pas(self):
-        """Rôle : un double-clic sur une ligne qui n'est pas un fichier ne lance rien."""
+        """
+        Rôle :
+            un double-clic sur une ligne qui n'est pas un fichier ne lance rien.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         dossier = self.remplir_tableau()
         self.application.tableau.identify_row = lambda y: dossier
         self.application.lire_au_double_clic(SimpleNamespace(y=5))
         self.assertEqual(self.lecteur.lues, [])
 
     def test_ouvrir_une_playlist_arrete_la_lecture_precedente(self):
-        """Rôle : ouvrir une playlist pendant une lecture l'arrête et remet « Lire »."""
+        """
+        Rôle :
+            ouvrir une playlist pendant une lecture l'arrête et remet « Lire ».
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.playlist), \
@@ -585,7 +766,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.nom(0), "a.mp3")
 
     def test_ouvrir_une_playlist_puis_lire_un_morceau(self):
-        """Rôle : après l'ouverture d'une playlist, ▶ lit le morceau choisi, pas l'ancienne lecture."""
+        """
+        Rôle :
+            après l'ouverture d'une playlist, ▶ lit le morceau choisi, pas l'ancienne lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.playlist), \
@@ -600,7 +788,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_choisir_un_morceau_arrete_la_lecture_precedente(self):
-        """Rôle : « Choisir un morceau » pendant une lecture l'arrête."""
+        """
+        Rôle :
+            « Choisir un morceau » pendant une lecture l'arrête.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.morceaux[0]):
             self.application.choisir_morceau()
@@ -608,7 +803,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Lire", self.texte_bouton())
 
     def test_choisir_un_dossier_arrete_la_lecture_precedente(self):
-        """Rôle : « Choisir un dossier » pendant une lecture l'arrête."""
+        """
+        Rôle :
+            « Choisir un dossier » pendant une lecture l'arrête.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         with patch("gui.gui.filedialog.askdirectory", return_value=self._tmp.name):
             self.application.choisir_dossier()
@@ -616,14 +818,28 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Lire", self.texte_bouton())
 
     def test_pause(self):
-        """Rôle : pause puis reprise sont comptées par le lecteur."""
+        """
+        Rôle :
+            pause puis reprise sont comptées par le lecteur.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.application.basculer_lecture()
         self.assertEqual((self.lecteur.pauses, self.lecteur.reprises), (1, 1))
 
     def test_pause_et_reprise(self):
-        """Rôle : le bouton ▶/pause met en pause puis reprend, avec le texte qui change."""
+        """
+        Rôle :
+            le bouton ▶/pause met en pause puis reprend, avec le texte qui change.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.assertEqual(self.lecteur.pauses, 1)
@@ -635,7 +851,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertNotIn("en pause", self.application.label_lecture.cget("text"))
 
     def test_enchainement_automatique_suit_a_l_ecran(self):
-        """Rôle : quand le morceau finit, le suivant est joué, marqué et sélectionné."""
+        """
+        Rôle :
+            quand le morceau finit, le suivant est joué, marqué et sélectionné.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.finir_morceau()
         self.assertEqual(self.lecteur.lues, self.morceaux[:2])
@@ -645,13 +868,27 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_pas_d_enchainement_trop_rapide(self):
-        """Rôle : un silence très bref (moins de 3 vérifications) ne change pas de morceau."""
+        """
+        Rôle :
+            un silence très bref (moins de 3 vérifications) ne change pas de morceau.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.finir_morceau(verifications=2)
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_pas_d_enchainement_pendant_la_pause(self):
-        """Rôle : en pause, le silence du lecteur ne lance pas le morceau suivant."""
+        """
+        Rôle :
+            en pause, le silence du lecteur ne lance pas le morceau suivant.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.lecteur.en_cours = False
@@ -660,7 +897,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_fin_de_playlist(self):
-        """Rôle : après le dernier morceau : « terminée », commandes et marquage retirés."""
+        """
+        Rôle :
+            après le dernier morceau : « terminée », commandes et marquage retirés.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.finir_morceau()
         self.finir_morceau()
@@ -672,7 +916,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("Lire", self.application.bouton_lire.cget("text"))
 
     def test_suivant(self):
-        """Rôle : ▶▶ joue la piste suivante, la marque et la sélectionne."""
+        """
+        Rôle :
+            ▶▶ joue la piste suivante, la marque et la sélectionne.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.piste_suivante()
         self.assertEqual(self.lecteur.lues, self.morceaux[:2])
@@ -682,14 +933,28 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_suivant_sur_la_derniere_piste_sans_effet(self):
-        """Rôle : ▶▶ sur la dernière piste ne relance rien."""
+        """
+        Rôle :
+            ▶▶ sur la dernière piste ne relance rien.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         for _ in range(4):
             self.application.piste_suivante()
         self.assertEqual(self.lecteur.lues, self.morceaux)
 
     def test_precedent_au_debut_d_une_piste_revient_en_arriere(self):
-        """Rôle : ◀◀ en début de piste (moins de 3 s) joue la piste précédente."""
+        """
+        Rôle :
+            ◀◀ en début de piste (moins de 3 s) joue la piste précédente.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.piste_suivante()
         self.lecteur.temps = 1.0
@@ -699,7 +964,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.nom(1), "b.mp3")
 
     def test_precedent_apres_3_secondes_relance_la_piste(self):
-        """Rôle : ◀◀ après 3 s relance la piste en cours depuis le début."""
+        """
+        Rôle :
+            ◀◀ après 3 s relance la piste en cours depuis le début.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.piste_suivante()
         self.lecteur.temps = 30.0
@@ -708,13 +980,27 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertIn("(2/3)", self.application.label_lecture.cget("text"))
 
     def test_precedent_sur_la_premiere_piste_la_relance(self):
-        """Rôle : ◀◀ sur la 1re piste la relance depuis le début."""
+        """
+        Rôle :
+            ◀◀ sur la 1re piste la relance depuis le début.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.piste_precedente()
         self.assertEqual(self.lecteur.lues, [self.morceaux[0], self.morceaux[0]])
 
     def test_progression_mise_a_jour(self):
-        """Rôle : pendant la lecture, le curseur et le temps suivent la position."""
+        """
+        Rôle :
+            pendant la lecture, le curseur et le temps suivent la position.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.lecteur.temps = 65.0
         self.application.verifier_lecture()
@@ -722,7 +1008,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.application.label_ecoule.cget("text"), "1:05")
 
     def test_progression_figee_pendant_que_l_on_tient_le_curseur(self):
-        """Rôle : le curseur tenu par l'utilisateur n'est pas déplacé automatiquement."""
+        """
+        Rôle :
+            le curseur tenu par l'utilisateur n'est pas déplacé automatiquement.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.curseur_position.set(10)
         self.application.debut_glisse(None)
@@ -731,7 +1024,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.application.curseur_position.get(), 10.0)
 
     def test_deplacement_en_relachant_le_curseur(self):
-        """Rôle : relâcher le curseur à 42 s va à 42 s dans le morceau."""
+        """
+        Rôle :
+            relâcher le curseur à 42 s va à 42 s dans le morceau.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.debut_glisse(None)
         self.application.curseur_position.set(42)
@@ -741,7 +1041,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.application.label_ecoule.cget("text"), "0:42")
 
     def test_deplacement_pendant_la_pause_reste_en_pause(self):
-        """Rôle : se déplacer pendant la pause remet la pause (la relance l'annulerait)."""
+        """
+        Rôle :
+            se déplacer pendant la pause remet la pause (la relance l'annulerait).
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.basculer_lecture()
         self.application.aller_a_position(42)
@@ -749,7 +1056,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertTrue(self.application.en_pause)
 
     def test_deplacement_a_la_fin_passe_au_suivant(self):
-        """Rôle : relâcher le curseur tout à droite joue la piste suivante."""
+        """
+        Rôle :
+            relâcher le curseur tout à droite joue la piste suivante.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.lecteur.reponse_aller_a = False
         self.application.aller_a_position(200)
@@ -757,7 +1071,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.nom(1), "▶ b.mp3")
 
     def test_deplacement_a_la_fin_du_dernier_morceau(self):
-        """Rôle : aller à la fin du dernier morceau termine la lecture."""
+        """
+        Rôle :
+            aller à la fin du dernier morceau termine la lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.application.piste_suivante()
         self.application.piste_suivante()
@@ -767,7 +1088,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.commandes_visibles(), (False, False, False))
 
     def test_deplacement_impossible_affiche_une_erreur(self):
-        """Rôle : si pygame ne sait pas se déplacer, un message est affiché."""
+        """
+        Rôle :
+            si pygame ne sait pas se déplacer, un message est affiché.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.demarrer()
         self.lecteur.erreur_aller_a = RuntimeError("non supporté")
         with patch("gui.gui.messagebox") as mock_message:
@@ -776,25 +1104,53 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(self.lecteur.lues, [self.morceaux[0]])
 
     def test_deplacement_sans_lecture(self):
-        """Rôle : se déplacer sans lecture en cours ne fait rien."""
+        """
+        Rôle :
+            se déplacer sans lecture en cours ne fait rien.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.application.aller_a_position(42)
         self.assertEqual(self.lecteur.sauts, [])
 
     def test_formater_temps(self):
-        """Rôle : les secondes sont affichées en minutes:secondes."""
+        """
+        Rôle :
+            les secondes sont affichées en minutes:secondes.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.assertEqual(MusicGUI.formater_temps(0), "0:00")
         self.assertEqual(MusicGUI.formater_temps(65.9), "1:05")
         self.assertEqual(MusicGUI.formater_temps(3605), "60:05")
 
     def test_annulation_du_choix(self):
-        """Rôle : annuler le choix du fichier ne lance rien."""
+        """
+        Rôle :
+            annuler le choix du fichier ne lance rien.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with patch("gui.gui.filedialog.askopenfilename", return_value=""):
             self.application.lire_playlist_audio()
         self.assertEqual(self.lecteur.lues, [])
         self.assertEqual(self.commandes_visibles(), (False, False, False))
 
     def test_playlist_sans_fichier_lisible(self):
-        """Rôle : si tous les fichiers ont disparu, un avertissement est affiché."""
+        """
+        Rôle :
+            si tous les fichiers ont disparu, un avertissement est affiché.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         for chemin in self.morceaux:
             os.remove(chemin)
         with patch("gui.gui.filedialog.askopenfilename", return_value=self.playlist), \
@@ -804,7 +1160,14 @@ class TestLecturePlaylistGUI(unittest.TestCase):
         self.assertEqual(mock_message.showwarning.call_count, 2)
 
     def test_titre_de_la_fenetre(self):
-        """Rôle : la fenêtre porte le nom PyTunes."""
+        """
+        Rôle :
+            la fenêtre porte le nom PyTunes.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         self.assertIn("PyTunes", self.fenetre.title())
 
 

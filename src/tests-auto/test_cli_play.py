@@ -1,18 +1,17 @@
 """
-Module : Tests automatiques de l'option -p (lecture en console)
+test_cli_play.py
 
-Rôle :
-    Vérifier que l'option -p de cli.py joue un morceau MP3/FLAC ou une
-    playlist .xspf, attend la fin de la lecture, s'arrête proprement avec
-    Ctrl+C et signale les erreurs (fichier absent, illisible, carte son
-    indisponible). Les tests utilisent un faux lecteur audio : aucun son
-    n'est joué.
-
+Nom : test_cli_play.py
+Role : Vérifier que l'option -p de cli.py joue un morceau MP3/FLAC ou une
+       playlist .xspf, attend la fin de la lecture, s'arrête proprement avec
+       Ctrl+C et signale les erreurs (fichier absent, illisible, carte son
+       indisponible). Les tests utilisent un faux lecteur audio : aucun son
+       n'est joué.
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 30/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : python3 -m unittest test_cli_play -v
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_cli_play -v
             (depuis le dossier src/tests-auto)
 """
 
@@ -202,7 +201,14 @@ class TestLectureConsole(unittest.TestCase):
         self._tmp.cleanup()
 
     def test_morceau_joue_jusqu_a_la_fin(self):
-        """Rôle : le morceau est lancé, son titre affiché, le lecteur fermé."""
+        """
+        Rôle :
+            le morceau est lancé, son titre affiché, le lecteur fermé.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         lecteur = FauxLecteur()
         code, sortie, _ = lancer(self.mp3, lecteur)
         self.assertEqual(code, 0)
@@ -213,14 +219,28 @@ class TestLectureConsole(unittest.TestCase):
         self.assertTrue(lecteur.ferme)
 
     def test_attente_pendant_la_lecture(self):
-        """Rôle : le programme attend tant que le morceau est en cours."""
+        """
+        Rôle :
+            le programme attend tant que le morceau est en cours.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         lecteur = FauxLecteur(tours=3)
         attentes = []
         lancer(self.mp3, lecteur, attendre=attentes.append)
         self.assertEqual(len(attentes), 3)
 
     def test_fichier_inexistant(self):
-        """Rôle : un fichier absent donne une erreur sans créer de lecteur."""
+        """
+        Rôle :
+            un fichier absent donne une erreur sans créer de lecteur.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         appels = []
         code, _, erreur = lancer("absent.mp3", creer=lambda: appels.append(1))
         self.assertEqual(code, 1)
@@ -228,7 +248,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertEqual(appels, [])
 
     def test_fichier_corrompu(self):
-        """Rôle : un faux MP3 est refusé avant toute lecture."""
+        """
+        Rôle :
+            un faux MP3 est refusé avant toute lecture.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         faux = os.path.join(self._tmp.name, "faux.mp3")
         with open(faux, "w") as fichier:
             fichier.write("pas de la musique")
@@ -239,7 +266,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertEqual(lecteur.morceaux, [])
 
     def test_format_non_pris_en_charge(self):
-        """Rôle : un fichier .txt est refusé avec un message d'erreur."""
+        """
+        Rôle :
+            un fichier .txt est refusé avec un message d'erreur.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         texte = os.path.join(self._tmp.name, "notes.txt")
         with open(texte, "w") as fichier:
             fichier.write("bonjour")
@@ -248,7 +282,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertIn("Erreur", erreur)
 
     def test_ctrl_c_arrete_proprement(self):
-        """Rôle : Ctrl+C interrompt la lecture, ferme le lecteur, code 0."""
+        """
+        Rôle :
+            Ctrl+C interrompt la lecture, ferme le lecteur, code 0.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         lecteur = FauxLecteur(tours=10)
 
         def interrompre(secondes):
@@ -268,7 +309,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertTrue(lecteur.ferme)
 
     def test_carte_son_indisponible(self):
-        """Rôle : une erreur à la création du lecteur est signalée."""
+        """
+        Rôle :
+            une erreur à la création du lecteur est signalée.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         def echouer():
             """
             Rôle :
@@ -285,7 +333,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertIn("pas de carte son", erreur)
 
     def test_erreur_au_lancement_ferme_le_lecteur(self):
-        """Rôle : si le lancement échoue, l'erreur est affichée et le lecteur fermé."""
+        """
+        Rôle :
+            si le lancement échoue, l'erreur est affichée et le lecteur fermé.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         lecteur = FauxLecteur(erreur_lecture=ValueError("Format musical non pris en charge."))
         code, _, erreur = lancer(self.mp3, lecteur)
         self.assertEqual(code, 1)
@@ -293,7 +348,14 @@ class TestLectureConsole(unittest.TestCase):
         self.assertTrue(lecteur.ferme)
 
     def test_playlist_xspf(self):
-        """Rôle : un fichier .xspf est joué comme une playlist."""
+        """
+        Rôle :
+            un fichier .xspf est joué comme une playlist.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         playlist = os.path.join(self._tmp.name, "liste.xspf")
         with open(playlist, "w") as fichier:
             fichier.write("<playlist/>")
@@ -306,27 +368,55 @@ class TestLectureConsole(unittest.TestCase):
         self.assertTrue(lecteur.ferme)
 
     def test_main_route_vers_la_lecture(self):
-        """Rôle : main -p appelle lire_en_console avec le fichier donné."""
+        """
+        Rôle :
+            main -p appelle lire_en_console avec le fichier donné.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with patch("cli.lire_en_console", return_value=0) as faux:
             self.assertEqual(cli.main(["-p", self.mp3]), 0)
         faux.assert_called_once_with(self.mp3)
 
     def test_p_et_f_sont_exclusifs(self):
-        """Rôle : -p ne se combine pas avec -f."""
+        """
+        Rôle :
+            -p ne se combine pas avec -f.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as contexte:
                 cli.main(["-p", self.mp3, "-f", self.mp3])
         self.assertEqual(contexte.exception.code, 2)
 
     def test_p_avec_o_refuse(self):
-        """Rôle : -o n'a de sens qu'avec -d."""
+        """
+        Rôle :
+            -o n'a de sens qu'avec -d.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as contexte:
                 cli.main(["-p", self.mp3, "-o", "liste.xspf"])
         self.assertEqual(contexte.exception.code, 2)
 
     def test_p_avec_infos_refuse(self):
-        """Rôle : -i ne s'utilise qu'avec -f."""
+        """
+        Rôle :
+            -i ne s'utilise qu'avec -f.
+        Arguments :
+            Aucun.
+        Valeur renvoyée :
+            Aucune.
+        """
         with contextlib.redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as contexte:
                 cli.main(["-p", self.mp3, "-i"])
