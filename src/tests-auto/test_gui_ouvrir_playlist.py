@@ -1,23 +1,21 @@
 """
-Module : Tests automatiques de la réouverture d'une playlist dans la GUI
+test_gui_ouvrir_playlist.py
 
-Rôle :
-    Vérifier que le bouton « Ouvrir une playlist » de l'interface
-    graphique (gui.py) rouvre une playlist XSPF enregistrée : ses pistes
-    s'affichent dans le tableau avec leurs métadonnées, y compris quand
-    le chemin contient des espaces et des accents (URI encodées), et les
-    cas d'erreur (annulation, fichier invalide, playlist vide, fichiers
-    déplacés) sont signalés sans planter.
-
-    Les tests travaillent avec de vrais fichiers dans un dossier
-    temporaire. Seules les fenêtres de dialogue sont simulées avec
-    unittest.mock.
-
+Nom : test_gui_ouvrir_playlist.py
+Role : Vérifier que le bouton « Ouvrir une playlist » de l'interface
+       graphique (gui.py) rouvre une playlist XSPF enregistrée : ses pistes
+       s'affichent dans le tableau avec leurs métadonnées, y compris quand
+       le chemin contient des espaces et des accents (URI encodées), et les
+       cas d'erreur (annulation, fichier invalide, playlist vide, fichiers
+       déplacés) sont signalés sans planter.
+       Les tests travaillent avec de vrais fichiers dans un dossier
+       temporaire. Seules les fenêtres de dialogue sont simulées avec
+       unittest.mock.
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 30/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : python3 -m unittest test_gui_ouvrir_playlist -v
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_gui_ouvrir_playlist -v
             (depuis le dossier src/tests-auto)
 """
 

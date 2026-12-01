@@ -1,19 +1,17 @@
 """
-Module : Tests automatiques de la fenêtre des informations d'un album
+test_fenetre_infos_album.py
 
-Rôle :
-    Vérifier le bouton « Infos de l'album » de l'interface graphique
-    (gui.py) et la fenêtre qui affiche l'album et les paroles
-    (fenetre_infos_album.py).
-
-    Aucun test n'utilise Internet : la recherche d'album et les
-    fenêtres de message sont simulées à l'aide de unittest.mock.
-
+Nom : test_fenetre_infos_album.py
+Role : Vérifier le bouton « Infos de l'album » de l'interface graphique
+       (gui.py) et la fenêtre qui affiche l'album et les paroles
+       (fenetre_infos_album.py).
+       Aucun test n'utilise Internet : la recherche d'album et les
+       fenêtres de message sont simulées à l'aide de unittest.mock.
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 29/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : python3 -m unittest test_fenetre_infos_album -v
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_fenetre_infos_album -v
             (depuis le dossier src/tests-auto)
 """
 

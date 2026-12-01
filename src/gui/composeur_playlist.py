@@ -1,22 +1,20 @@
 """
-Module : Composition d'une playlist par glisser-déposer
+composeur_playlist.py
 
-Rôle :
-    Fournir le panneau « Ma playlist » de l'interface graphique. On y
-    glisse des morceaux (ou un dossier entier) depuis le tableau de la
-    bibliothèque, on réorganise l'ordre en glissant les lignes, puis on
-    enregistre la playlist au format XSPF.
-
-    Le glisser-déposer est écrit avec les événements de la souris de
-    Tkinter (aucune bibliothèque externe). Les boutons « Ajouter la
-    sélection », « Retirer » et « Vider » offrent la même chose sans
-    la souris.
-
+Nom : composeur_playlist.py
+Role : Fournir le panneau « Ma playlist » de l'interface graphique. On y
+       glisse des morceaux (ou un dossier entier) depuis le tableau de la
+       bibliothèque, on réorganise l'ordre en glissant les lignes, puis on
+       enregistre la playlist au format XSPF.
+       Le glisser-déposer est écrit avec les événements de la souris de
+       Tkinter (aucune bibliothèque externe). Les boutons « Ajouter la
+       sélection », « Retirer » et « Vider » offrent la même chose sans
+       la souris.
 Auteur : SIMYA Meriem
 Version : 1.0 - 29/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : ce module est utilisé par gui.py (panneau « Ma playlist »)
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : ce module est utilisé par gui.py (panneau « Ma playlist »)
 """
 
 import os

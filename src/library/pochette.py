@@ -1,10 +1,15 @@
 """
-Module : Gestion des pochettes d'albums
+pochette.py
 
-Role :
-    Extraire les pochettes integrees aux fichiers musicaux
-    MP3 et FLAC, rechercher les pochettes sur Internet
-    et permettre leur sauvegarde au format JPEG.
+Nom : pochette.py
+Role : extraction des pochettes intégrées aux fichiers musicaux MP3 et FLAC,
+       recherche des pochettes sur Internet et sauvegarde au format JPEG.
+Auteur : ANOUD Salma
+Version : 1.0 - 01/12/2026
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : module de bibliothèque, importé par gui.py (il ne se lance pas
+            seul)
 """
 
 import os

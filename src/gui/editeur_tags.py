@@ -1,17 +1,16 @@
 """
-Module : Fenêtre de modification des tags
+editeur_tags.py
 
-Rôle :
-    Fournir la fenêtre de dialogue permettant de modifier le titre,
-    l'artiste et l'album d'un fichier musical (MP3 ou FLAC) depuis
-    l'interface graphique. L'écriture dans le fichier est réalisée par
-    la fonction write_metadata du module library.metadata.
-
+Nom : editeur_tags.py
+Role : Fournir la fenêtre de dialogue permettant de modifier le titre,
+       l'artiste et l'album d'un fichier musical (MP3 ou FLAC) depuis
+       l'interface graphique. L'écriture dans le fichier est réalisée par
+       la fonction write_metadata du module library.metadata.
 Auteur : SIMYA Meriem
 Version : 1.0 - 29/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : ce module est utilisé par gui.py (bouton « Modifier les tags »)
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : ce module est utilisé par gui.py (bouton « Modifier les tags »)
 """
 
 import os

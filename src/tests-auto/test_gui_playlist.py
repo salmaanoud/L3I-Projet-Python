@@ -1,21 +1,19 @@
 """
-Module : Tests automatiques de la playlist par défaut dans la GUI
+test_gui_playlist.py
 
-Rôle :
-    Vérifier que le bouton « Générer la playlist par défaut » de
-    l'interface graphique (gui.py) fait ce que demande le sujet : la
-    playlist contient tous les MP3 et FLAC du dossier actuellement
-    exploré (sous-dossiers compris), sans redemander de dossier.
-
-    Les tests travaillent avec de vrais fichiers dans un dossier
-    temporaire. Seules les fenêtres de dialogue sont simulées avec
-    unittest.mock.
-
+Nom : test_gui_playlist.py
+Role : Vérifier que le bouton « Générer la playlist par défaut » de
+       l'interface graphique (gui.py) fait ce que demande le sujet : la
+       playlist contient tous les MP3 et FLAC du dossier actuellement
+       exploré (sous-dossiers compris), sans redemander de dossier.
+       Les tests travaillent avec de vrais fichiers dans un dossier
+       temporaire. Seules les fenêtres de dialogue sont simulées avec
+       unittest.mock.
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 29/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : python3 -m unittest test_gui_playlist -v
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : python3 -m unittest test_gui_playlist -v
             (depuis le dossier src/tests-auto)
 """
 

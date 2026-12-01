@@ -1,17 +1,16 @@
 """
-Module : Fenêtre des informations d'un album
+fenetre_infos_album.py
 
-Rôle :
-    Fournir la fenêtre Tkinter qui affiche les informations complètes
-    d'un album (titre, artiste, date, liste des pistes) et les paroles
-    de tous ses morceaux, récupérées sur Internet par une API web
-    (module library/api_web.py).
-
+Nom : fenetre_infos_album.py
+Role : Fournir la fenêtre Tkinter qui affiche les informations complètes
+       d'un album (titre, artiste, date, liste des pistes) et les paroles
+       de tous ses morceaux, récupérées sur Internet par une API web
+       (module library/api_web.py).
 Auteur : LAIFAOUI Ines
 Version : 1.0 - 29/11/2026
-Licence : usage pédagogique (L3)
-Compilation : aucune (Python interprété)
-Exécution : ce module est utilisé par gui.py (bouton « Infos de l'album »)
+Licence : usage pedagogique (L3)
+Compilation : aucune (Python interprete)
+Execution : ce module est utilisé par gui.py (bouton « Infos de l'album »)
 """
 
 import tkinter as tk
