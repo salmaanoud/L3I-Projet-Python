@@ -4,10 +4,10 @@ lecteur_audio.py
 Nom : lecteur_audio.py
 Role : lecture des fichiers musicaux MP3 et FLAC ainsi que des playlists
        XSPF à l'aide de pygame (lecture, pause, reprise, position dans le
-       morceau, passage au morceau suivant). Ce module est utilisable depuis
+       morceau, volume, passage au morceau suivant). Ce module est utilisable depuis
        l'interface graphique et l'interface en ligne de commande.
-Auteur : ANOUD Salma, LAIFAOUI Ines
-Version : 1.0 - 01/12/2026
+Auteur : ANOUD Salma, LAIFAOUI Ines, SIMYA Meriem
+Version : 1.1 - 01/12/2026
 Licence : usage pedagogique (L3)
 Compilation : aucune (Python interprete)
 Execution : module de bibliothèque, importé par gui.py et cli.py (il ne se
@@ -219,6 +219,37 @@ class LecteurAudio:
             Aucune.
         """
         pygame.mixer.music.unpause()
+
+    def regler_volume(self, valeur):
+        """
+        Role :
+            Regler le volume de la musique. Le volume reste le meme d'un
+            morceau a l'autre, tant que le lecteur n'est pas ferme.
+
+        Arguments :
+            valeur (float) : volume voulu, de 0.0 (silence) a 1.0 (maximum).
+            Une valeur hors de ces limites est ramenee a la limite la plus
+            proche.
+
+        Valeur renvoyee :
+            float : le volume reellement applique, entre 0.0 et 1.0.
+        """
+        volume = min(1.0, max(0.0, float(valeur)))
+        pygame.mixer.music.set_volume(volume)
+        return volume
+
+    def volume(self):
+        """
+        Role :
+            Donner le volume actuel de la musique.
+
+        Arguments :
+            Aucun.
+
+        Valeur renvoyee :
+            float : volume entre 0.0 (silence) et 1.0 (maximum).
+        """
+        return pygame.mixer.music.get_volume()
 
     def est_en_lecture(self):
         """
