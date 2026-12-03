@@ -6,10 +6,10 @@ Role : interface en ligne de commande (CLI) du projet : affichage des
        métadonnées d'un fichier MP3/FLAC, modification de ses tags
        (--title, --artist, --album), analyse récursive d'un dossier et
        génération d'une playlist XSPF, lecture d'un morceau ou d'une
-       playlist (-p). Réutilise la bibliothèque
+       playlist (-p), pilotée au clavier (p, r, s). Réutilise la bibliothèque
        (metadata.py, explorateur.py, playlist_xspf.py, api_web.py).
 Auteur : SIMYA Meriem
-Version : 1.2 - 30/11/2026
+Version : 1.3 - 03/12/2026
 Licence : usage pedagogique (L3)
 Compilation : aucune (Python interprete)
 Execution : python3 cli.py -h
@@ -114,7 +114,7 @@ def creer_parser():
     entree.add_argument(
         "-p", "--play", metavar="FICHIER",
         help="joue un fichier MP3/FLAC, ou une playlist .xspf "
-             "(Ctrl+C pour arrêter)",
+             "(touches : p pause, r reprendre, s arrêter)",
     )
     parser.add_argument(
         "-o", "--output", metavar="PLAYLIST.xspf",
@@ -275,12 +275,71 @@ def traiter_dossier(dossier, sortie):
     return 0
 
 
-def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep):
+def lire_touche():
+    """
+    Role : lit sans bloquer la touche tapée au clavier. Sous Windows, la
+    touche est lue directement ; sous Linux et macOS, il faut la valider
+    avec Entrée.
+
+    Arguments :
+        Aucun.
+
+    Valeur renvoyee :
+        str : la touche en minuscule, ou "" si rien n'a été tapé
+    """
+    if os.name == "nt":
+        import msvcrt
+        return msvcrt.getwch().lower() if msvcrt.kbhit() else ""
+    import select
+    if select.select([sys.stdin], [], [], 0)[0]:
+        return sys.stdin.readline().strip().lower()[:1]
+    return ""
+
+
+def piloter_lecture(lecteur, continuer, attendre, touche):
+    """
+    Role : tant que la lecture continue, écoute le clavier : p met en
+    pause, r reprend, s arrête la lecture. En pause, on n'interroge pas
+    « continuer » (le lecteur indiquerait à tort que la lecture est finie).
+
+    Arguments :
+        lecteur (LecteurAudio) : lecteur utilisé (mettre_en_pause,
+            reprendre, arreter)
+        continuer (fonction) : renvoie True tant qu'il reste à lire
+            (lecteur.est_en_lecture pour un morceau,
+            lecteur.morceau_suivant pour une playlist)
+        attendre (fonction) : fonction d'attente en secondes
+        touche (fonction) : renvoie la touche tapée ("" si aucune)
+
+    Valeur renvoyee :
+        Aucune
+    """
+    en_pause = False
+    while en_pause or continuer():
+        commande = touche()
+        if commande == "p" and not en_pause:
+            lecteur.mettre_en_pause()
+            en_pause = True
+            print("Pause (r pour reprendre).")
+        elif commande == "r" and en_pause:
+            lecteur.reprendre()
+            en_pause = False
+            print("Lecture reprise.")
+        elif commande == "s":
+            lecteur.arreter()
+            print("Lecture arrêtée.")
+            return
+        attendre(0.2)
+    print("Lecture terminée.")
+
+
+def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep,
+                    touche=lire_touche):
     """
     Role : option -p. Joue un fichier MP3/FLAC, ou toutes les pistes d'une
-    playlist .xspf, puis attend la fin de la lecture. Ctrl+C arrête la
-    lecture proprement. Pour un morceau, affiche d'abord son titre et son
-    artiste. Si le fichier n'existe pas, n'est pas lisible ou si la
+    playlist .xspf, en laissant l'utilisateur la piloter au clavier
+    (p pause, r reprendre, s arrêter, voir piloter_lecture). Pour un
+    morceau, affiche d'abord son titre et son artiste. Si le fichier n'existe pas, n'est pas lisible ou si la
     carte son n'est pas disponible, affiche un message d'erreur sur la
     sortie d'erreur.
 
@@ -292,10 +351,12 @@ def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep):
             de pygame) ; sert à tester sans son
         attendre (fonction) : fonction d'attente en secondes (par défaut
             time.sleep)
+        touche (fonction) : renvoie la touche tapée, "" si aucune (par
+            défaut lire_touche, le clavier) ; sert à tester sans clavier
 
     Valeur renvoyee :
-        int : 0 si la lecture s'est terminée (ou a été interrompue par
-            Ctrl+C), 1 en cas d'erreur
+        int : 0 si la lecture s'est terminée ou a été arrêtée avec s,
+            1 en cas d'erreur
     """
     if not os.path.isfile(chemin):
         print(f"Erreur : le fichier « {chemin} » n'existe pas.", file=sys.stderr)
@@ -322,19 +383,16 @@ def lire_en_console(chemin, creer_lecteur=None, attendre=time.sleep):
 
     try:
         if playlist:
-            print(f"Lecture de la playlist « {chemin} » (Ctrl+C pour arrêter)...")
+            print(f"Lecture de la playlist « {chemin} » (p pause, r reprendre, s arrêter)...")
             lecteur.lire_playlist(chemin)
-            while lecteur.morceau_suivant():
-                attendre(0.2)
+            piloter_lecture(lecteur, lecteur.morceau_suivant, attendre, touche)
         else:
             titre = track.title or os.path.basename(chemin)
             artiste = track.artist or "artiste inconnu"
             print(f"Lecture : {titre} - {artiste} ({format_duree(track.duration)}) "
-                  "(Ctrl+C pour arrêter)...")
+                  "(p pause, r reprendre, s arrêter)...")
             lecteur.lire_morceau(chemin)
-            while lecteur.est_en_lecture():
-                attendre(0.2)
-        print("Lecture terminée.")
+            piloter_lecture(lecteur, lecteur.est_en_lecture, attendre, touche)
     except KeyboardInterrupt:
         print("\nLecture interrompue.")
     except (OSError, ValueError, RuntimeError) as erreur:

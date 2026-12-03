@@ -3,8 +3,8 @@ test_cli_play.py
 
 Nom : test_cli_play.py
 Role : Vérifier que l'option -p de cli.py joue un morceau MP3/FLAC ou une
-       playlist .xspf, attend la fin de la lecture, s'arrête proprement avec
-       Ctrl+C et signale les erreurs (fichier absent, illisible, carte son
+       playlist .xspf, attend la fin de la lecture, s'arrête proprement en cas d'interruption
+       et signale les erreurs (fichier absent, illisible, carte son
        indisponible). Les tests utilisent un faux lecteur audio : aucun son
        n'est joué.
 Auteur : LAIFAOUI Ines
@@ -157,7 +157,7 @@ def lancer(chemin, lecteur=None, creer=None, attendre=lambda secondes: None):
     if creer is None:
         creer = lambda: lecteur
     with contextlib.redirect_stdout(sortie), contextlib.redirect_stderr(erreur):
-        code = cli.lire_en_console(chemin, creer, attendre)
+        code = cli.lire_en_console(chemin, creer, attendre, lambda: "")
     return code, sortie.getvalue(), erreur.getvalue()
 
 
@@ -376,6 +376,7 @@ class TestLectureConsole(unittest.TestCase):
         Valeur renvoyée :
             Aucune.
         """
+        # noinspection unresolved-references
         with patch("cli.lire_en_console", return_value=0) as faux:
             self.assertEqual(cli.main(["-p", self.mp3]), 0)
         faux.assert_called_once_with(self.mp3)
