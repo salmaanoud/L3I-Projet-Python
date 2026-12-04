@@ -1,0 +1,17 @@
+# Doxyfile du projet PyTunes (a lancer depuis la racine du depot : doxygen doc/Doxyfile)
+PROJECT_NAME           = "PyTunes"
+PROJECT_BRIEF          = "Gestion de fichiers audio et de playlists en Python"
+OUTPUT_LANGUAGE        = French
+INPUT                  = src
+RECURSIVE              = YES
+FILE_PATTERNS          = *.py
+EXCLUDE_PATTERNS       = */tests-auto/*
+OUTPUT_DIRECTORY       = doc/documentation
+OPTIMIZE_OUTPUT_JAVA   = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+QUIET                  = YES

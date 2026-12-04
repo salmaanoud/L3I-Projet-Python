@@ -1,0 +1,618 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PyTunes: Référence de la classe src.library.lecteur_audio.LecteurAudio</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PyTunes
+   </div>
+   <div id="projectbrief">Gestion de fichiers audio et de playlists en Python</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classsrc_1_1library_1_1lecteur__audio_1_1_lecteur_audio.html','','classsrc_1_1library_1_1lecteur__audio_1_1_lecteur_audio-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe src.library.lecteur_audio.LecteurAudio</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:ab4cfe223ceefa2f8a6397d7ce154f74c" id="r_ab4cfe223ceefa2f8a6397d7ce154f74c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab4cfe223ceefa2f8a6397d7ce154f74c">__init__</a> (self)</td></tr>
+<tr class="memitem:a73a467946c770f9afcbc9a40735f23a0" id="r_a73a467946c770f9afcbc9a40735f23a0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73a467946c770f9afcbc9a40735f23a0">lire_morceau</a> (self, chemin)</td></tr>
+<tr class="memitem:ab5deb60b3853e638af8fd94ab540742a" id="r_ab5deb60b3853e638af8fd94ab540742a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab5deb60b3853e638af8fd94ab540742a">charger_playlist</a> (self, chemin)</td></tr>
+<tr class="memitem:a1862112da5a50c259ade0e1314c80097" id="r_a1862112da5a50c259ade0e1314c80097"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1862112da5a50c259ade0e1314c80097">lire_playlist</a> (self, chemin)</td></tr>
+<tr class="memitem:a5b692a7fd12258931fea471efc5daedc" id="r_a5b692a7fd12258931fea471efc5daedc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5b692a7fd12258931fea471efc5daedc">morceau_suivant</a> (self)</td></tr>
+<tr class="memitem:accf8c1d8b9534ca1f6057b043da04184" id="r_accf8c1d8b9534ca1f6057b043da04184"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#accf8c1d8b9534ca1f6057b043da04184">arreter</a> (self)</td></tr>
+<tr class="memitem:a07421c97845c8b38af7733af29fb587b" id="r_a07421c97845c8b38af7733af29fb587b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a07421c97845c8b38af7733af29fb587b">position</a> (self)</td></tr>
+<tr class="memitem:acdaa5b70aa05173d1c36eb82f5e4fab2" id="r_acdaa5b70aa05173d1c36eb82f5e4fab2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acdaa5b70aa05173d1c36eb82f5e4fab2">aller_a</a> (self, secondes, duree=None)</td></tr>
+<tr class="memitem:a33acf32c706293ef225db692a358eb52" id="r_a33acf32c706293ef225db692a358eb52"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a33acf32c706293ef225db692a358eb52">mettre_en_pause</a> (self)</td></tr>
+<tr class="memitem:ac30560a6389141e67e7f0d2be0ce55e8" id="r_ac30560a6389141e67e7f0d2be0ce55e8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac30560a6389141e67e7f0d2be0ce55e8">reprendre</a> (self)</td></tr>
+<tr class="memitem:a753ea80544a66f7e898916205b64f41e" id="r_a753ea80544a66f7e898916205b64f41e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a753ea80544a66f7e898916205b64f41e">regler_volume</a> (self, valeur)</td></tr>
+<tr class="memitem:a893abc6921b876cc8b1fd11d0a72c3e5" id="r_a893abc6921b876cc8b1fd11d0a72c3e5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a893abc6921b876cc8b1fd11d0a72c3e5">volume</a> (self)</td></tr>
+<tr class="memitem:a5b50c54d6227faa0b7ee141150bb7970" id="r_a5b50c54d6227faa0b7ee141150bb7970"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5b50c54d6227faa0b7ee141150bb7970">est_en_lecture</a> (self)</td></tr>
+<tr class="memitem:a6fb5f02e7ea5931ac5da1ea92ae37de0" id="r_a6fb5f02e7ea5931ac5da1ea92ae37de0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6fb5f02e7ea5931ac5da1ea92ae37de0">fermer</a> (self)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Attributs publics</h2></td></tr>
+<tr class="memitem:a3c8faadbf1695c8559764aa5a1b64b9f" id="r_a3c8faadbf1695c8559764aa5a1b64b9f"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#a3c8faadbf1695c8559764aa5a1b64b9f">morceaux</a> = []</td></tr>
+<tr class="memitem:a854669d8b3ca6f2d55329fc9f3c8c53a" id="r_a854669d8b3ca6f2d55329fc9f3c8c53a"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a854669d8b3ca6f2d55329fc9f3c8c53a">decalage</a> = 0.0</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><pre class="fragment">Role :
+    Gerer la lecture et l'arret des fichiers musicaux
+    ainsi que l'enchainement des morceaux d'une playlist.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00023">23</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="ab4cfe223ceefa2f8a6397d7ce154f74c" name="ab4cfe223ceefa2f8a6397d7ce154f74c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab4cfe223ceefa2f8a6397d7ce154f74c">&#9670;&#160;</a></span>__init__()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.__init__ </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Initialiser le systeme de lecture audio.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00030">30</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="acdaa5b70aa05173d1c36eb82f5e4fab2" name="acdaa5b70aa05173d1c36eb82f5e4fab2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acdaa5b70aa05173d1c36eb82f5e4fab2">&#9670;&#160;</a></span>aller_a()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.aller_a </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>secondes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>duree</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Se placer à une position du morceau en cours : la lecture
+    reprend à cet endroit.
+
+Arguments :
+    secondes (float) : position voulue, en secondes depuis le
+    début du morceau.
+    duree (float ou None) : durée du morceau en secondes, si on
+    la connaît.
+
+Valeur renvoyée :
+    bool : True si la lecture a repris à cette position, False
+    si la position est à la fin du morceau ou au-delà (rien
+    n'est alors changé).
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00172">172</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="accf8c1d8b9534ca1f6057b043da04184" name="accf8c1d8b9534ca1f6057b043da04184"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#accf8c1d8b9534ca1f6057b043da04184">&#9670;&#160;</a></span>arreter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.arreter </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Arreter la lecture et vider la liste des morceaux.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00144">144</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="ab5deb60b3853e638af8fd94ab540742a" name="ab5deb60b3853e638af8fd94ab540742a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5deb60b3853e638af8fd94ab540742a">&#9670;&#160;</a></span>charger_playlist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.charger_playlist </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>chemin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Recuperer les chemins des morceaux contenus
+    dans une playlist XSPF valide.
+
+Arguments :
+    chemin (str) : Chemin de la playlist XSPF.
+
+Valeur renvoyee :
+    list[str] : Liste des chemins des fichiers musicaux.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00069">69</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a5b50c54d6227faa0b7ee141150bb7970" name="a5b50c54d6227faa0b7ee141150bb7970"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b50c54d6227faa0b7ee141150bb7970">&#9670;&#160;</a></span>est_en_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.est_en_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Verifier si un morceau est en cours de lecture.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    bool : True si un morceau est en cours de lecture,
+    False sinon.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00254">254</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a6fb5f02e7ea5931ac5da1ea92ae37de0" name="a6fb5f02e7ea5931ac5da1ea92ae37de0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fb5f02e7ea5931ac5da1ea92ae37de0">&#9670;&#160;</a></span>fermer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.fermer </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Arreter la lecture et liberer les ressources audio.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00268">268</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a73a467946c770f9afcbc9a40735f23a0" name="a73a467946c770f9afcbc9a40735f23a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73a467946c770f9afcbc9a40735f23a0">&#9670;&#160;</a></span>lire_morceau()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.lire_morceau </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>chemin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Charger et lire un fichier musical MP3 ou FLAC.
+
+Arguments :
+    chemin (str) : Chemin du fichier musical.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00045">45</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a1862112da5a50c259ade0e1314c80097" name="a1862112da5a50c259ade0e1314c80097"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1862112da5a50c259ade0e1314c80097">&#9670;&#160;</a></span>lire_playlist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.lire_playlist </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>chemin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Charger une playlist et lancer son premier morceau.
+
+Arguments :
+    chemin (str) : Chemin de la playlist XSPF.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00104">104</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a33acf32c706293ef225db692a358eb52" name="a33acf32c706293ef225db692a358eb52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33acf32c706293ef225db692a358eb52">&#9670;&#160;</a></span>mettre_en_pause()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.mettre_en_pause </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Mettre en pause le morceau en cours de lecture.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyée :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00196">196</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a5b692a7fd12258931fea471efc5daedc" name="a5b692a7fd12258931fea471efc5daedc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b692a7fd12258931fea471efc5daedc">&#9670;&#160;</a></span>morceau_suivant()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.morceau_suivant </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Lire le morceau suivant lorsque le morceau
+    en cours est termine.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    bool : True si la lecture continue,
+    False si la playlist est terminee.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00119">119</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a07421c97845c8b38af7733af29fb587b" name="a07421c97845c8b38af7733af29fb587b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07421c97845c8b38af7733af29fb587b">&#9670;&#160;</a></span>position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.position </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Donner la position actuelle de la lecture dans le morceau.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyée :
+    float : position en secondes depuis le début du morceau.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00158">158</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a753ea80544a66f7e898916205b64f41e" name="a753ea80544a66f7e898916205b64f41e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a753ea80544a66f7e898916205b64f41e">&#9670;&#160;</a></span>regler_volume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.regler_volume </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valeur</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Regler le volume de la musique. Le volume reste le meme d'un
+    morceau a l'autre, tant que le lecteur n'est pas ferme.
+
+Arguments :
+    valeur (float) : volume voulu, de 0.0 (silence) a 1.0 (maximum).
+    Une valeur hors de ces limites est ramenee a la limite la plus
+    proche.
+
+Valeur renvoyee :
+    float : le volume reellement applique, entre 0.0 et 1.0.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00223">223</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="ac30560a6389141e67e7f0d2be0ce55e8" name="ac30560a6389141e67e7f0d2be0ce55e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac30560a6389141e67e7f0d2be0ce55e8">&#9670;&#160;</a></span>reprendre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.reprendre </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Reprendre la lecture d'un morceau mis en pause, à l'endroit
+    où il s'était arrêté.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyée :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00209">209</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a893abc6921b876cc8b1fd11d0a72c3e5" name="a893abc6921b876cc8b1fd11d0a72c3e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a893abc6921b876cc8b1fd11d0a72c3e5">&#9670;&#160;</a></span>volume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">src.library.lecteur_audio.LecteurAudio.volume </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Donner le volume actuel de la musique.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    float : volume entre 0.0 (silence) et 1.0 (maximum).
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00241">241</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentation des données membres</h2>
+<a id="a854669d8b3ca6f2d55329fc9f3c8c53a" name="a854669d8b3ca6f2d55329fc9f3c8c53a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a854669d8b3ca6f2d55329fc9f3c8c53a">&#9670;&#160;</a></span>decalage</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float src.library.lecteur_audio.LecteurAudio.decalage = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00043">43</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<a id="a3c8faadbf1695c8559764aa5a1b64b9f" name="a3c8faadbf1695c8559764aa5a1b64b9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c8faadbf1695c8559764aa5a1b64b9f">&#9670;&#160;</a></span>morceaux</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">list src.library.lecteur_audio.LecteurAudio.morceaux = []</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="lecteur__audio_8py_source.html#l00042">42</a> du fichier <a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a>.</p>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>src/library/<a class="el" href="lecteur__audio_8py_source.html">lecteur_audio.py</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacesrc.html">src</a></li><li class="navelem"><a href="namespacesrc_1_1library.html">library</a></li><li class="navelem"><a href="namespacesrc_1_1library_1_1lecteur__audio.html">lecteur_audio</a></li><li class="navelem"><a href="classsrc_1_1library_1_1lecteur__audio_1_1_lecteur_audio.html">LecteurAudio</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

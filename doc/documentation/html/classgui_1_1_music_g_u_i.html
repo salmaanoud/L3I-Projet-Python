@@ -1,0 +1,2709 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PyTunes: Référence de la classe gui.MusicGUI</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">PyTunes
+   </div>
+   <div id="projectbrief">Gestion de fichiers audio et de playlists en Python</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Généré par Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Recherche" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classgui_1_1_music_g_u_i.html','','classgui_1_1_music_g_u_i-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Chargement...</div>
+<div class="SRStatus" id="Searching">Recherche...</div>
+<div class="SRStatus" id="NoMatches">Aucune correspondance</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Référence de la classe gui.MusicGUI</div></div>
+</div><!--header-->
+<div class="contents">
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Fonctions membres publiques</h2></td></tr>
+<tr class="memitem:a893f001461df3bb8db2b3caeb1616104" id="r_a893f001461df3bb8db2b3caeb1616104"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a893f001461df3bb8db2b3caeb1616104">__init__</a> (self, fenetre)</td></tr>
+<tr class="memitem:acebcc45a775641fe1995c0493198b622" id="r_acebcc45a775641fe1995c0493198b622"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acebcc45a775641fe1995c0493198b622">choisir_morceau</a> (self)</td></tr>
+<tr class="memitem:a0cea5ffac79394c4e182b4100d70b2b9" id="r_a0cea5ffac79394c4e182b4100d70b2b9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0cea5ffac79394c4e182b4100d70b2b9">choisir_dossier</a> (self)</td></tr>
+<tr class="memitem:ad317893a29d595c0be258a1c26cf0791" id="r_ad317893a29d595c0be258a1c26cf0791"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad317893a29d595c0be258a1c26cf0791">generer_playlist</a> (self)</td></tr>
+<tr class="memitem:a6f978cedfe246ad01f478dbbd15fe48a" id="r_a6f978cedfe246ad01f478dbbd15fe48a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6f978cedfe246ad01f478dbbd15fe48a">ouvrir_playlist</a> (self)</td></tr>
+<tr class="memitem:afc6879b9b533f4695995c454933c1444" id="r_afc6879b9b533f4695995c454933c1444"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afc6879b9b533f4695995c454933c1444">afficher_playlist</a> (self, titre_fenetre)</td></tr>
+<tr class="memitem:a21deb49a7715916bf83c45e8044eef82" id="r_a21deb49a7715916bf83c45e8044eef82"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a21deb49a7715916bf83c45e8044eef82">afficher_infos_album</a> (self)</td></tr>
+<tr class="memitem:ab2233e892650761f1fcc474483e65755" id="r_ab2233e892650761f1fcc474483e65755"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab2233e892650761f1fcc474483e65755">effacer_metadonnees</a> (self)</td></tr>
+<tr class="memitem:a655c524283cd16b777ac203c587eddb1" id="r_a655c524283cd16b777ac203c587eddb1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a655c524283cd16b777ac203c587eddb1">afficher_metadonnees</a> (self, event)</td></tr>
+<tr class="memitem:a8fae74a4429e9eca5afdc9141ce2ba89" id="r_a8fae74a4429e9eca5afdc9141ce2ba89"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8fae74a4429e9eca5afdc9141ce2ba89">effacer_pochette</a> (self)</td></tr>
+<tr class="memitem:a362a16b905bd5949e1271f7e2770f4d2" id="r_a362a16b905bd5949e1271f7e2770f4d2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a362a16b905bd5949e1271f7e2770f4d2">afficher_pochette</a> (self, donnees)</td></tr>
+<tr class="memitem:aa24d4e43b13f52c277ff45cc29563b68" id="r_aa24d4e43b13f52c277ff45cc29563b68"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aa24d4e43b13f52c277ff45cc29563b68">rechercher_pochette</a> (self)</td></tr>
+<tr class="memitem:ae2d7c5c602e5e386ed9fe437b4a607d0" id="r_ae2d7c5c602e5e386ed9fe437b4a607d0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae2d7c5c602e5e386ed9fe437b4a607d0">enregistrer_pochette</a> (self)</td></tr>
+<tr class="memitem:aacffd9c46895adeed857cefc00624069" id="r_aacffd9c46895adeed857cefc00624069"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aacffd9c46895adeed857cefc00624069">modifier_tags_selectionne</a> (self)</td></tr>
+<tr class="memitem:a55b0cc5df67fce64097b3f273bb9216c" id="r_a55b0cc5df67fce64097b3f273bb9216c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a55b0cc5df67fce64097b3f273bb9216c">apres_modification_tags</a> (self, morceau)</td></tr>
+<tr class="memitem:aed39fae52818c24434529f32e541da20" id="r_aed39fae52818c24434529f32e541da20"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aed39fae52818c24434529f32e541da20">fichiers_du_tableau</a> (self, parent=&quot;&quot;)</td></tr>
+<tr class="memitem:af11d02fe27a9d44ac72a2c4c354dc484" id="r_af11d02fe27a9d44ac72a2c4c354dc484"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af11d02fe27a9d44ac72a2c4c354dc484">lire_morceau_selectionne</a> (self)</td></tr>
+<tr class="memitem:a6073a29a3e7142161fdfce491440113c" id="r_a6073a29a3e7142161fdfce491440113c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6073a29a3e7142161fdfce491440113c">selection_differente</a> (self)</td></tr>
+<tr class="memitem:a9f9aadd647b107c0d5287ec41f5bca3e" id="r_a9f9aadd647b107c0d5287ec41f5bca3e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9f9aadd647b107c0d5287ec41f5bca3e">mettre_a_jour_bouton_lire</a> (self, _evenement=None)</td></tr>
+<tr class="memitem:a496c33d55b1f676ca5e16b85c5bcb8de" id="r_a496c33d55b1f676ca5e16b85c5bcb8de"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a496c33d55b1f676ca5e16b85c5bcb8de">noter_clic</a> (self, evenement)</td></tr>
+<tr class="memitem:a43764e51d64dfc5118b6c69c78dc2e86" id="r_a43764e51d64dfc5118b6c69c78dc2e86"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a43764e51d64dfc5118b6c69c78dc2e86">lire_au_clic</a> (self, evenement)</td></tr>
+<tr class="memitem:abeacfbb0e7351a1e3460d5f903fecb24" id="r_abeacfbb0e7351a1e3460d5f903fecb24"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abeacfbb0e7351a1e3460d5f903fecb24">lire_au_double_clic</a> (self, evenement)</td></tr>
+<tr class="memitem:a59fb7294c1b50748a48112dfa4cc6d44" id="r_a59fb7294c1b50748a48112dfa4cc6d44"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a59fb7294c1b50748a48112dfa4cc6d44">basculer_lecture</a> (self)</td></tr>
+<tr class="memitem:a0c041fba852a26ed1240f28d735b7c89" id="r_a0c041fba852a26ed1240f28d735b7c89"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0c041fba852a26ed1240f28d735b7c89">lire_playlist_audio</a> (self)</td></tr>
+<tr class="memitem:a0719c43b872d69c241f03e7b415307b6" id="r_a0719c43b872d69c241f03e7b415307b6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0719c43b872d69c241f03e7b415307b6">demarrer_file</a> (self, chemins, index=0, playlist=False)</td></tr>
+<tr class="memitem:ac0f497dbac315830f015733d58b530ec" id="r_ac0f497dbac315830f015733d58b530ec"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac0f497dbac315830f015733d58b530ec">afficher_commandes</a> (self, playlist)</td></tr>
+<tr class="memitem:ace13dadb96c4c04c2d81711a6034096d" id="r_ace13dadb96c4c04c2d81711a6034096d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ace13dadb96c4c04c2d81711a6034096d">masquer_commandes</a> (self)</td></tr>
+<tr class="memitem:a7bb23dea6c7993c4541f066fc868533a" id="r_a7bb23dea6c7993c4541f066fc868533a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7bb23dea6c7993c4541f066fc868533a">jouer_index</a> (self, index)</td></tr>
+<tr class="memitem:a76509e331016cf30140645f1f2191f0c" id="r_a76509e331016cf30140645f1f2191f0c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a76509e331016cf30140645f1f2191f0c">marquer_piste</a> (self, chemin)</td></tr>
+<tr class="memitem:a4705f431b80dcd5cc5ad2e838cbadaf0" id="r_a4705f431b80dcd5cc5ad2e838cbadaf0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4705f431b80dcd5cc5ad2e838cbadaf0">afficher_etat_lecture</a> (self)</td></tr>
+<tr class="memitem:a3077d0a4a2124b06dc1812afc98418db" id="r_a3077d0a4a2124b06dc1812afc98418db"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3077d0a4a2124b06dc1812afc98418db">basculer_pause</a> (self)</td></tr>
+<tr class="memitem:aef3df96dfc2ae7f7d427d1e828c8ed71" id="r_aef3df96dfc2ae7f7d427d1e828c8ed71"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aef3df96dfc2ae7f7d427d1e828c8ed71">piste_suivante</a> (self)</td></tr>
+<tr class="memitem:a01db79bc560ce4750f96d133463d02d0" id="r_a01db79bc560ce4750f96d133463d02d0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a01db79bc560ce4750f96d133463d02d0">piste_precedente</a> (self)</td></tr>
+<tr class="memitem:a11375cdf768d1cd708ad6153db453699" id="r_a11375cdf768d1cd708ad6153db453699"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a11375cdf768d1cd708ad6153db453699">changer_piste</a> (self, index)</td></tr>
+<tr class="memitem:a1a3052c272729bd24b35e606bbab8a8d" id="r_a1a3052c272729bd24b35e606bbab8a8d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1a3052c272729bd24b35e606bbab8a8d">debut_glisse</a> (self, _evenement)</td></tr>
+<tr class="memitem:a0cea190c2ff7744a47d3aba791ee2073" id="r_a0cea190c2ff7744a47d3aba791ee2073"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0cea190c2ff7744a47d3aba791ee2073">pendant_glisse</a> (self, _evenement)</td></tr>
+<tr class="memitem:a98521c32bebcb8468b139a361aebc45f" id="r_a98521c32bebcb8468b139a361aebc45f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a98521c32bebcb8468b139a361aebc45f">fin_glisse</a> (self, _evenement)</td></tr>
+<tr class="memitem:a09df52d0b274808e9cae7046cf40b09f" id="r_a09df52d0b274808e9cae7046cf40b09f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a09df52d0b274808e9cae7046cf40b09f">aller_a_position</a> (self, secondes)</td></tr>
+<tr class="memitem:a94e8444509728d788f340bc1a1f449d7" id="r_a94e8444509728d788f340bc1a1f449d7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a94e8444509728d788f340bc1a1f449d7">mettre_a_jour_progression</a> (self)</td></tr>
+<tr class="memitem:a04418599c108d112909e263a4ce6ce91" id="r_a04418599c108d112909e263a4ce6ce91"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a04418599c108d112909e263a4ce6ce91">terminer_lecture</a> (self)</td></tr>
+<tr class="memitem:a9adc3dfceb876f612800d4e7dde65072" id="r_a9adc3dfceb876f612800d4e7dde65072"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9adc3dfceb876f612800d4e7dde65072">lancer_verification</a> (self)</td></tr>
+<tr class="memitem:a84c0f4af5a0d94046f2a151a53b8e888" id="r_a84c0f4af5a0d94046f2a151a53b8e888"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a84c0f4af5a0d94046f2a151a53b8e888">verifier_lecture</a> (self)</td></tr>
+<tr class="memitem:a73e419647bcfd931485c1c2191176e43" id="r_a73e419647bcfd931485c1c2191176e43"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a73e419647bcfd931485c1c2191176e43">arreter_lecture</a> (self)</td></tr>
+<tr class="memitem:a56dfa0b573cd1ddac986237b7b765048" id="r_a56dfa0b573cd1ddac986237b7b765048"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a56dfa0b573cd1ddac986237b7b765048">initialiser_lecteur</a> (self)</td></tr>
+<tr class="memitem:a4310f3678be1fccf89a96ed34b464ba2" id="r_a4310f3678be1fccf89a96ed34b464ba2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4310f3678be1fccf89a96ed34b464ba2">changer_volume</a> (self, valeur)</td></tr>
+<tr class="memitem:a18b6c933a616307cab9708e0478ceaf4" id="r_a18b6c933a616307cab9708e0478ceaf4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a18b6c933a616307cab9708e0478ceaf4">fermer_fenetre</a> (self)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-methods" class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Fonctions membres publiques statiques</h2></td></tr>
+<tr class="memitem:a878d59ba0e33213f96c4fce425befc15" id="r_a878d59ba0e33213f96c4fce425befc15"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a878d59ba0e33213f96c4fce425befc15">formater_temps</a> (secondes)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Attributs publics</h2></td></tr>
+<tr class="memitem:a7671b16d2607f83deb36e6ca0a9364f0" id="r_a7671b16d2607f83deb36e6ca0a9364f0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7671b16d2607f83deb36e6ca0a9364f0">fenetre</a> = fenetre</td></tr>
+<tr class="memitem:a19a55f4294324772ee7f91785308b4df" id="r_a19a55f4294324772ee7f91785308b4df"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a19a55f4294324772ee7f91785308b4df">lecteur</a> = None</td></tr>
+<tr class="memitem:aeb40eab78a88b20e3ab0651890b68812" id="r_aeb40eab78a88b20e3ab0651890b68812"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#aeb40eab78a88b20e3ab0651890b68812">volume</a> = 1.0</td></tr>
+<tr class="memitem:a1dec15bedb3f83b66ead46692cb08853" id="r_a1dec15bedb3f83b66ead46692cb08853"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1dec15bedb3f83b66ead46692cb08853">tache_audio</a> = None</td></tr>
+<tr class="memitem:aa82f9bdaf1fa5fcbe41aa66fa3920d58" id="r_aa82f9bdaf1fa5fcbe41aa66fa3920d58"><td class="memItemLeft">list&#160;</td><td class="memItemRight"><a class="el" href="#aa82f9bdaf1fa5fcbe41aa66fa3920d58">file_lecture</a> = []</td></tr>
+<tr class="memitem:a65f22252035f1d9c932bf1fc3c01f19e" id="r_a65f22252035f1d9c932bf1fc3c01f19e"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a65f22252035f1d9c932bf1fc3c01f19e">index_lecture</a> = 0</td></tr>
+<tr class="memitem:a4428db85bf530f76ded258ab9f0c0f78" id="r_a4428db85bf530f76ded258ab9f0c0f78"><td class="memItemLeft">int&#160;</td><td class="memItemRight"><a class="el" href="#a4428db85bf530f76ded258ab9f0c0f78">polls_inactifs</a> = 0</td></tr>
+<tr class="memitem:a46ac7cd6df65c5ed509ddb671b1ed276" id="r_a46ac7cd6df65c5ed509ddb671b1ed276"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a46ac7cd6df65c5ed509ddb671b1ed276">piste_marquee</a> = None</td></tr>
+<tr class="memitem:a4fbaf06e0c6d156400aacb6d53ba0c36" id="r_a4fbaf06e0c6d156400aacb6d53ba0c36"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4fbaf06e0c6d156400aacb6d53ba0c36">en_pause</a> = False</td></tr>
+<tr class="memitem:a53f943c2cff008940b28c1d0aa1aa1e1" id="r_a53f943c2cff008940b28c1d0aa1aa1e1"><td class="memItemLeft">float&#160;</td><td class="memItemRight"><a class="el" href="#a53f943c2cff008940b28c1d0aa1aa1e1">duree_courante</a> = 0.0</td></tr>
+<tr class="memitem:a41a8cb2ef16a3e1bc338957aecbdd4e0" id="r_a41a8cb2ef16a3e1bc338957aecbdd4e0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a41a8cb2ef16a3e1bc338957aecbdd4e0">glisse</a> = False</td></tr>
+<tr class="memitem:ae148654fff72cfebf3d06a08252171c4" id="r_ae148654fff72cfebf3d06a08252171c4"><td class="memItemLeft">tuple&#160;</td><td class="memItemRight"><a class="el" href="#ae148654fff72cfebf3d06a08252171c4">point_clic</a> = None</td></tr>
+<tr class="memitem:adc434685bee2c756fcbb5fd868f0e23f" id="r_adc434685bee2c756fcbb5fd868f0e23f"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#adc434685bee2c756fcbb5fd868f0e23f">clic_direct</a> = False</td></tr>
+<tr class="memitem:a273e5d5380b73a7135d85aaf4c407f9d" id="r_a273e5d5380b73a7135d85aaf4c407f9d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a273e5d5380b73a7135d85aaf4c407f9d">image_pochette</a> = None</td></tr>
+<tr class="memitem:a04312c6208c5e675823e214d3d2e1bbf" id="r_a04312c6208c5e675823e214d3d2e1bbf"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a04312c6208c5e675823e214d3d2e1bbf">donnees_pochette</a> = None</td></tr>
+<tr class="memitem:a0d5d73b52ba5df2934289e0a75509893" id="r_a0d5d73b52ba5df2934289e0a75509893"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0d5d73b52ba5df2934289e0a75509893">fermer_fenetre</a></td></tr>
+<tr class="memitem:a3a615b54d7bbf5fe0f8e51f7cc4f28f2" id="r_a3a615b54d7bbf5fe0f8e51f7cc4f28f2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a3a615b54d7bbf5fe0f8e51f7cc4f28f2">dossier_courant</a> = None</td></tr>
+<tr class="memitem:a79d412716fdde8ea84c47d972024189c" id="r_a79d412716fdde8ea84c47d972024189c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a79d412716fdde8ea84c47d972024189c">cadre_audio</a> = tk.Frame(self.fenetre, bg=panneau)</td></tr>
+<tr class="memitem:ae73ec0578cf2017cd8cc47a416427b53" id="r_ae73ec0578cf2017cd8cc47a416427b53"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae73ec0578cf2017cd8cc47a416427b53">label_lecture</a></td></tr>
+<tr class="memitem:a8d5882d41df47cc2d58b822a0a50afbe" id="r_a8d5882d41df47cc2d58b822a0a50afbe"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a8d5882d41df47cc2d58b822a0a50afbe">cadre_volume</a> = tk.Frame(self.cadre_audio, bg=panneau)</td></tr>
+<tr class="memitem:aacb816b0aacad146798e1a0e328b2c11" id="r_aacb816b0aacad146798e1a0e328b2c11"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aacb816b0aacad146798e1a0e328b2c11">curseur_volume</a></td></tr>
+<tr class="memitem:ae9bf142dd019537e29ae6eb590d308fb" id="r_ae9bf142dd019537e29ae6eb590d308fb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae9bf142dd019537e29ae6eb590d308fb">label_volume</a></td></tr>
+<tr class="memitem:af26f3a7c8cefc2fc698937237f505af2" id="r_af26f3a7c8cefc2fc698937237f505af2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af26f3a7c8cefc2fc698937237f505af2">ligne_boutons</a> = tk.Frame(zone_controles, bg=panneau)</td></tr>
+<tr class="memitem:ab79bf950652e961cc939b08d4c1fc5f9" id="r_ab79bf950652e961cc939b08d4c1fc5f9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab79bf950652e961cc939b08d4c1fc5f9">bouton_precedent</a></td></tr>
+<tr class="memitem:af7aea2d66e7ff0d9731ba7086b0ede01" id="r_af7aea2d66e7ff0d9731ba7086b0ede01"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af7aea2d66e7ff0d9731ba7086b0ede01">bouton_lire</a></td></tr>
+<tr class="memitem:aefcbd059c7e2c54fdcd6fc21cfacfe52" id="r_aefcbd059c7e2c54fdcd6fc21cfacfe52"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aefcbd059c7e2c54fdcd6fc21cfacfe52">bouton_suivant</a></td></tr>
+<tr class="memitem:ac46f7942955b72af4ffcef65f097ff60" id="r_ac46f7942955b72af4ffcef65f097ff60"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ac46f7942955b72af4ffcef65f097ff60">cale_gauche</a></td></tr>
+<tr class="memitem:ab414d9def80d9faa23851c460f7a6414" id="r_ab414d9def80d9faa23851c460f7a6414"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab414d9def80d9faa23851c460f7a6414">cale_droite</a></td></tr>
+<tr class="memitem:a35814287b416a7f5b3f1a1e196195b3d" id="r_a35814287b416a7f5b3f1a1e196195b3d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a35814287b416a7f5b3f1a1e196195b3d">ligne_progression</a> = tk.Frame(zone_controles, bg=panneau)</td></tr>
+<tr class="memitem:a4892dbf439cc2306d71dca04ff7cdac4" id="r_a4892dbf439cc2306d71dca04ff7cdac4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4892dbf439cc2306d71dca04ff7cdac4">label_ecoule</a></td></tr>
+<tr class="memitem:acb3acb1782ad759f1d4d003ed2ae301b" id="r_acb3acb1782ad759f1d4d003ed2ae301b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#acb3acb1782ad759f1d4d003ed2ae301b">curseur_position</a></td></tr>
+<tr class="memitem:a14ba230c60c214cfa87e243fdd4d3e77" id="r_a14ba230c60c214cfa87e243fdd4d3e77"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a14ba230c60c214cfa87e243fdd4d3e77">label_total</a></td></tr>
+<tr class="memitem:a0f3e90405d2b5ee0d864822a0fa6a09d" id="r_a0f3e90405d2b5ee0d864822a0fa6a09d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0f3e90405d2b5ee0d864822a0fa6a09d">debut_glisse</a></td></tr>
+<tr class="memitem:a18f75cc60fd410ee3be9e65b1523ed01" id="r_a18f75cc60fd410ee3be9e65b1523ed01"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a18f75cc60fd410ee3be9e65b1523ed01">pendant_glisse</a></td></tr>
+<tr class="memitem:aaea3990573b9734372f3bd9446deeb50" id="r_aaea3990573b9734372f3bd9446deeb50"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aaea3990573b9734372f3bd9446deeb50">fin_glisse</a></td></tr>
+<tr class="memitem:a1130a6bbcb2b1a89c8295724d12f200e" id="r_a1130a6bbcb2b1a89c8295724d12f200e"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1130a6bbcb2b1a89c8295724d12f200e">bouton_dossier</a></td></tr>
+<tr class="memitem:a29bbf13d66866536b78a40601695f6a6" id="r_a29bbf13d66866536b78a40601695f6a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a29bbf13d66866536b78a40601695f6a6">bouton_morceau</a></td></tr>
+<tr class="memitem:a39a835bcf9d288b7a0dba84740e5c2c7" id="r_a39a835bcf9d288b7a0dba84740e5c2c7"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a39a835bcf9d288b7a0dba84740e5c2c7">bouton_tags</a></td></tr>
+<tr class="memitem:ab6d488e983bbc145e6feb39afe427b86" id="r_ab6d488e983bbc145e6feb39afe427b86"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ab6d488e983bbc145e6feb39afe427b86">bouton_playlist</a></td></tr>
+<tr class="memitem:a71fc5cbc4ef3a8104b998aea3deebcbc" id="r_a71fc5cbc4ef3a8104b998aea3deebcbc"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a71fc5cbc4ef3a8104b998aea3deebcbc">bouton_ouvrir_playlist</a></td></tr>
+<tr class="memitem:a40a62e4fdb10439e6e384356fdd9d03f" id="r_a40a62e4fdb10439e6e384356fdd9d03f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a40a62e4fdb10439e6e384356fdd9d03f">bouton_lire_playlist</a></td></tr>
+<tr class="memitem:add432d0f051a9f0868dcd3f0d2921003" id="r_add432d0f051a9f0868dcd3f0d2921003"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#add432d0f051a9f0868dcd3f0d2921003">bouton_infos</a></td></tr>
+<tr class="memitem:a7c2d97c5f9d2e8d462043ad70adcba5c" id="r_a7c2d97c5f9d2e8d462043ad70adcba5c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7c2d97c5f9d2e8d462043ad70adcba5c">bouton_pochette_web</a></td></tr>
+<tr class="memitem:a0c44417bb0c40c603ccb63fb6e9389ce" id="r_a0c44417bb0c40c603ccb63fb6e9389ce"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0c44417bb0c40c603ccb63fb6e9389ce">composeur</a> = <a class="el" href="classcomposeur__playlist_1_1_composeur_playlist.html">ComposeurPlaylist</a>(contenu)</td></tr>
+<tr class="memitem:aabd1c595bd503d69d621c3454ce7980b" id="r_aabd1c595bd503d69d621c3454ce7980b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aabd1c595bd503d69d621c3454ce7980b">zone_infos</a></td></tr>
+<tr class="memitem:a66d8c62b343d6455ea6281a1bd21e3ee" id="r_a66d8c62b343d6455ea6281a1bd21e3ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a66d8c62b343d6455ea6281a1bd21e3ee">label_pochette</a></td></tr>
+<tr class="memitem:a61e08c4a75419774728cdb676aeabc7a" id="r_a61e08c4a75419774728cdb676aeabc7a"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a61e08c4a75419774728cdb676aeabc7a">bouton_sauvegarder_pochette</a></td></tr>
+<tr class="memitem:aac9f68c9a6010e5b706eaf417369efd4" id="r_aac9f68c9a6010e5b706eaf417369efd4"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aac9f68c9a6010e5b706eaf417369efd4">label_titre</a> = ttk.Label(infos, text=&quot;Titre :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td></tr>
+<tr class="memitem:a22b17aae50ca5d90459e608d800b1cc2" id="r_a22b17aae50ca5d90459e608d800b1cc2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a22b17aae50ca5d90459e608d800b1cc2">label_artiste</a> = ttk.Label(infos, text=&quot;Artiste :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td></tr>
+<tr class="memitem:aff0b7c4c6255d3e50e53656ecfc041b6" id="r_aff0b7c4c6255d3e50e53656ecfc041b6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aff0b7c4c6255d3e50e53656ecfc041b6">label_album</a> = ttk.Label(infos, text=&quot;Album :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td></tr>
+<tr class="memitem:a4024055806d7fbb5049f4900095c7970" id="r_a4024055806d7fbb5049f4900095c7970"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a4024055806d7fbb5049f4900095c7970">label_duree</a> = ttk.Label(infos, text=&quot;Duree :&quot;, style=&quot;Infos.TLabel&quot;)</td></tr>
+<tr class="memitem:a9b87ddbb74c9a51c9fbc3b605d0f871d" id="r_a9b87ddbb74c9a51c9fbc3b605d0f871d"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a9b87ddbb74c9a51c9fbc3b605d0f871d">cadre_tableau</a> = tk.Frame(principal, bg=panneau)</td></tr>
+<tr class="memitem:a387735c1116634b56244e76174275c87" id="r_a387735c1116634b56244e76174275c87"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a387735c1116634b56244e76174275c87">tableau</a></td></tr>
+<tr class="memitem:ae77186c24c15dd79a05223f22c8bce40" id="r_ae77186c24c15dd79a05223f22c8bce40"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae77186c24c15dd79a05223f22c8bce40">barre_horizontale</a></td></tr>
+<tr class="memitem:a7e3a21521da1949234aa5805fdbaab6b" id="r_a7e3a21521da1949234aa5805fdbaab6b"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7e3a21521da1949234aa5805fdbaab6b">barre_verticale</a></td></tr>
+<tr class="memitem:a2fbeb344ad849fc1ede3a9f08e5e0a28" id="r_a2fbeb344ad849fc1ede3a9f08e5e0a28"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2fbeb344ad849fc1ede3a9f08e5e0a28">afficher_metadonnees</a></td></tr>
+<tr class="memitem:a86db1ade41a30aaabef2792df007f3d0" id="r_a86db1ade41a30aaabef2792df007f3d0"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a86db1ade41a30aaabef2792df007f3d0">mettre_a_jour_bouton_lire</a></td></tr>
+<tr class="memitem:a19e73cb125c9c296d26fae667aff60ee" id="r_a19e73cb125c9c296d26fae667aff60ee"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a19e73cb125c9c296d26fae667aff60ee">lire_au_double_clic</a></td></tr>
+<tr class="memitem:ae38efdbf69a2f18de3763f3b02c14428" id="r_ae38efdbf69a2f18de3763f3b02c14428"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ae38efdbf69a2f18de3763f3b02c14428">noter_clic</a></td></tr>
+<tr class="memitem:a7f80442c508df0f073f9b47f789c4a28" id="r_a7f80442c508df0f073f9b47f789c4a28"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a7f80442c508df0f073f9b47f789c4a28">lire_au_clic</a></td></tr>
+<tr class="memitem:a6ca2604f2de1d2aed3ab321d7f381bc2" id="r_a6ca2604f2de1d2aed3ab321d7f381bc2"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a6ca2604f2de1d2aed3ab321d7f381bc2">apres_modification_tags</a></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Description détaillée</h2>
+<div class="textblock"><pre class="fragment">Role :
+    Representer l'interface graphique du gestionnaire musical.
+
+    Cette classe permet de parcourir les fichiers MP3 et FLAC,
+    d'afficher leurs metadonnees, de generer des playlists XSPF et de
+    rouvrir une playlist enregistree.
+
+Attributs :
+    fenetre : Fenetre principale Tkinter.
+    tableau : Arborescence des fichiers musicaux.
+    cadre_tableau : Conteneur du tableau.
+    barre_horizontale : Barre de defilement horizontale.
+    zone_infos : Zone d'affichage des metadonnees.
+    dossier_courant (str ou None) : Dossier explore et affiche dans
+        le tableau (None tant qu'aucun dossier n'a ete choisi). C'est
+        lui qui est utilise pour la playlist par defaut.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00055">55</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Documentation des constructeurs et destructeur</h2>
+<a id="a893f001461df3bb8db2b3caeb1616104" name="a893f001461df3bb8db2b3caeb1616104"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a893f001461df3bb8db2b3caeb1616104">&#9670;&#160;</a></span>__init__()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.__init__ </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>fenetre</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Initialiser la fenetre principale et les composants graphiques.
+
+Arguments :
+    fenetre (tk.Tk) : Fenetre principale de l'application.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00075">75</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentation des fonctions membres</h2>
+<a id="ac0f497dbac315830f015733d58b530ec" name="ac0f497dbac315830f015733d58b530ec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0f497dbac315830f015733d58b530ec">&#9670;&#160;</a></span>afficher_commandes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_commandes </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>playlist</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher la barre de progression et, pour une playlist, les
+    boutons « precedent » et « suivant ».
+Arguments :
+    playlist (bool) : True pour une playlist.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01136">1136</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4705f431b80dcd5cc5ad2e838cbadaf0" name="a4705f431b80dcd5cc5ad2e838cbadaf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4705f431b80dcd5cc5ad2e838cbadaf0">&#9670;&#160;</a></span>afficher_etat_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_etat_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher dans la barre de lecture le morceau en cours, avec
+    sa position dans la liste (par exemple « 3/12 ») et la
+    mention « en pause » le cas echeant.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01235">1235</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a21deb49a7715916bf83c45e8044eef82" name="a21deb49a7715916bf83c45e8044eef82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a21deb49a7715916bf83c45e8044eef82">&#9670;&#160;</a></span>afficher_infos_album()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_infos_album </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher les informations completes de l'album du morceau
+    selectionne, avec les paroles de tous ses morceaux, dans une
+    nouvelle fenetre (recherche par API web sur Internet).
+
+    Un message est affiche si aucun morceau n'est selectionne,
+    si le fichier est illisible ou si son artiste ou son album
+    est absent des tags.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00665">665</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a655c524283cd16b777ac203c587eddb1" name="a655c524283cd16b777ac203c587eddb1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a655c524283cd16b777ac203c587eddb1">&#9670;&#160;</a></span>afficher_metadonnees()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_metadonnees </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>event</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher les metadonnees du fichier musical selectionne.
+
+    Verifier que l'element selectionne est un fichier,
+    puis afficher son titre, son artiste, son album
+    et sa duree dans la zone d'informations.
+
+    Effacer les informations si un dossier est selectionne.
+
+Arguments :
+    event (tkinter.Event) :
+        Evenement declenche lors de la selection
+        d'un element du tableau.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00732">732</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="afc6879b9b533f4695995c454933c1444" name="afc6879b9b533f4695995c454933c1444"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc6879b9b533f4695995c454933c1444">&#9670;&#160;</a></span>afficher_playlist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_playlist </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>titre_fenetre</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Choisir une playlist XSPF enregistrée et afficher ses pistes
+    dans le tableau avec leurs métadonnées, à la place du contenu
+    actuel. Sert à « Ouvrir une playlist » et à « Lire une
+    playlist ».
+
+    Un fichier musical qui n'existe plus (déplacé ou supprimé)
+    est affiché avec la mention « Fichier introuvable », et un
+    avertissement indique combien de pistes sont concernées.
+    Un morceau présent plusieurs fois n'est affiché qu'une fois.
+
+Arguments :
+    titre_fenetre (str) : titre de la fenêtre de choix du fichier.
+
+Valeur renvoyée :
+    list[str] ou None : chemins des fichiers musicaux existants,
+    dans l'ordre de la playlist (None si le choix est annulé ou
+    si la playlist est invalide ou vide).
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00577">577</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a362a16b905bd5949e1271f7e2770f4d2" name="a362a16b905bd5949e1271f7e2770f4d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a362a16b905bd5949e1271f7e2770f4d2">&#9670;&#160;</a></span>afficher_pochette()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_pochette </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>donnees</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role : Afficher une pochette sans modifier ses proportions.
+Arguments : donnees (bytes) : donnees de l'image.
+Valeur renvoyee : Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00815">815</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a09df52d0b274808e9cae7046cf40b09f" name="a09df52d0b274808e9cae7046cf40b09f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09df52d0b274808e9cae7046cf40b09f">&#9670;&#160;</a></span>aller_a_position()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.aller_a_position </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>secondes</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Aller a une position du morceau en cours. Si elle est a la
+    fin du morceau ou au-dela, passer au morceau suivant (ou
+    terminer la lecture s'il n'y en a plus).
+Arguments :
+    secondes (float) : position voulue, en secondes.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01366">1366</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a55b0cc5df67fce64097b3f273bb9216c" name="a55b0cc5df67fce64097b3f273bb9216c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55b0cc5df67fce64097b3f273bb9216c">&#9670;&#160;</a></span>apres_modification_tags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.apres_modification_tags </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>morceau</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Mettre à jour le tableau et la zone d'informations
+    après l'enregistrement de nouveaux tags.
+
+Arguments :
+    morceau (Track) :
+        Morceau relu depuis le fichier modifié.
+
+Valeur renvoyée :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00910">910</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a73e419647bcfd931485c1c2191176e43" name="a73e419647bcfd931485c1c2191176e43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73e419647bcfd931485c1c2191176e43">&#9670;&#160;</a></span>arreter_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.arreter_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Arreter la lecture, vider la liste de lecture, masquer les
+    commandes et annuler la verification programmee. Appelee
+    avant chaque nouvelle lecture et a la fermeture de la fenetre.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01482">1482</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a59fb7294c1b50748a48112dfa4cc6d44" name="a59fb7294c1b50748a48112dfa4cc6d44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59fb7294c1b50748a48112dfa4cc6d44">&#9670;&#160;</a></span>basculer_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.basculer_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Bouton principal de lecture : lance la lecture a partir du
+    morceau selectionne (ou du premier du tableau) si rien ne joue
+    ou si un autre morceau est selectionne, sinon met en pause ou
+    reprend la lecture du morceau en cours.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01073">1073</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a3077d0a4a2124b06dc1812afc98418db" name="a3077d0a4a2124b06dc1812afc98418db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3077d0a4a2124b06dc1812afc98418db">&#9670;&#160;</a></span>basculer_pause()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.basculer_pause </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Mettre la lecture en pause, ou la reprendre si elle est deja
+    en pause. Sans effet si rien n'est en lecture.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01259">1259</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a11375cdf768d1cd708ad6153db453699" name="a11375cdf768d1cd708ad6153db453699"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11375cdf768d1cd708ad6153db453699">&#9670;&#160;</a></span>changer_piste()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.changer_piste </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Jouer le morceau d'indice donne et relancer la surveillance
+    de la lecture.
+Arguments :
+    index (int) : indice du morceau dans la liste de lecture.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01312">1312</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4310f3678be1fccf89a96ed34b464ba2" name="a4310f3678be1fccf89a96ed34b464ba2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4310f3678be1fccf89a96ed34b464ba2">&#9670;&#160;</a></span>changer_volume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.changer_volume </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>valeur</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Appliquer le volume choisi avec le curseur : l'afficher en
+    pourcentage, le memoriser et, si le lecteur existe, le lui
+    transmettre. Le volume memorise est applique des la creation
+    du lecteur.
+
+Arguments :
+    valeur (str ou float) : position du curseur, de 0 a 100.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01521">1521</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0cea5ffac79394c4e182b4100d70b2b9" name="a0cea5ffac79394c4e182b4100d70b2b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cea5ffac79394c4e182b4100d70b2b9">&#9670;&#160;</a></span>choisir_dossier()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.choisir_dossier </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Permettre a  l'utilisateur de selectionner un dossier musical.
+
+    Rechercher les fichiers MP3 et FLAC dans le dossier
+    et ses sous-dossiers, puis afficher leur arborescence
+    et leurs metadonnees dans le tableau.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00387">387</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="acebcc45a775641fe1995c0493198b622" name="acebcc45a775641fe1995c0493198b622"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acebcc45a775641fe1995c0493198b622">&#9670;&#160;</a></span>choisir_morceau()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.choisir_morceau </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Permettre a  l'utilisateur de choisir un fichier MP3 ou FLAC.
+
+    Le fichier selectionne est affiche dans le tableau
+    avec ses metadonnees.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00322">322</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a1a3052c272729bd24b35e606bbab8a8d" name="a1a3052c272729bd24b35e606bbab8a8d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a3052c272729bd24b35e606bbab8a8d">&#9670;&#160;</a></span>debut_glisse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.debut_glisse </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Noter que l'utilisateur tient le curseur de progression :
+    la mise a jour automatique est suspendue.
+Arguments :
+    _evenement (tkinter.Event) : clic sur le curseur.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01329">1329</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0719c43b872d69c241f03e7b415307b6" name="a0719c43b872d69c241f03e7b415307b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0719c43b872d69c241f03e7b415307b6">&#9670;&#160;</a></span>demarrer_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.demarrer_file </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>chemins</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>index</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>playlist</em></span><span class="paramdefsep"> = </span><span class="paramdefval">False</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Lancer la lecture d'une liste de morceaux : le morceau
+    d'indice donne est joue, puis les suivants s'enchainent.
+Arguments :
+    chemins (list[str]) : chemins des fichiers musicaux a lire.
+    index (int) : indice du morceau par lequel commencer.
+    playlist (bool) : True pour une playlist : les boutons
+    « precedent » et « suivant » sont alors affiches.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01110">1110</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ab2233e892650761f1fcc474483e65755" name="ab2233e892650761f1fcc474483e65755"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2233e892650761f1fcc474483e65755">&#9670;&#160;</a></span>effacer_metadonnees()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.effacer_metadonnees </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Reinitialiser les informations du morceau selectionne.
+
+    Remettre les champs titre, artiste, album et duree
+    a  leurs valeurs initiales.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00712">712</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a8fae74a4429e9eca5afdc9141ce2ba89" name="a8fae74a4429e9eca5afdc9141ce2ba89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8fae74a4429e9eca5afdc9141ce2ba89">&#9670;&#160;</a></span>effacer_pochette()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.effacer_pochette </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role : Reinitialiser la zone de la pochette : remettre le texte
+par defaut, oublier l'image affichee et desactiver le bouton de
+sauvegarde.
+Arguments : Aucun.
+Valeur renvoyee : Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00802">802</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae2d7c5c602e5e386ed9fe437b4a607d0" name="ae2d7c5c602e5e386ed9fe437b4a607d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2d7c5c602e5e386ed9fe437b4a607d0">&#9670;&#160;</a></span>enregistrer_pochette()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.enregistrer_pochette </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role : Sauvegarder la pochette affichee sous le nom cover.jpg
+dans le dossier du morceau selectionne, apres confirmation de
+l'utilisateur. Ne fait rien s'il n'y a pas de morceau selectionne
+ou de pochette affichee.
+Arguments : Aucun.
+Valeur renvoyee : Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00858">858</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a18b6c933a616307cab9708e0478ceaf4" name="a18b6c933a616307cab9708e0478ceaf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18b6c933a616307cab9708e0478ceaf4">&#9670;&#160;</a></span>fermer_fenetre()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fermer_fenetre </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Liberer les ressources audio avant de fermer la fenetre.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01541">1541</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aed39fae52818c24434529f32e541da20" name="aed39fae52818c24434529f32e541da20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed39fae52818c24434529f32e541da20">&#9670;&#160;</a></span>fichiers_du_tableau()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fichiers_du_tableau </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>parent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">&quot;&quot;</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Lister les fichiers musicaux affiches dans le tableau, dans
+    l'ordre d'affichage (sous-dossiers compris).
+Arguments :
+    parent (str) : ligne dont on liste le contenu (la racine du
+    tableau par defaut).
+Valeur renvoyee :
+    list[str] : chemins des fichiers musicaux.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00931">931</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a98521c32bebcb8468b139a361aebc45f" name="a98521c32bebcb8468b139a361aebc45f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98521c32bebcb8468b139a361aebc45f">&#9670;&#160;</a></span>fin_glisse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fin_glisse </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Aller a la position choisie quand l'utilisateur relache le
+    curseur de progression.
+Arguments :
+    _evenement (tkinter.Event) : relachement du curseur.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01353">1353</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a878d59ba0e33213f96c4fce425befc15" name="a878d59ba0e33213f96c4fce425befc15"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a878d59ba0e33213f96c4fce425befc15">&#9670;&#160;</a></span>formater_temps()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.formater_temps </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>secondes</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Convertir une duree en secondes en texte « minutes:secondes ».
+Arguments :
+    secondes (float) : duree en secondes.
+Valeur renvoyee :
+    str : par exemple « 3:05 ».
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01203">1203</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ad317893a29d595c0be258a1c26cf0791" name="ad317893a29d595c0be258a1c26cf0791"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad317893a29d595c0be258a1c26cf0791">&#9670;&#160;</a></span>generer_playlist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.generer_playlist </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Generer la playlist par defaut au format XSPF : tous les
+    fichiers MP3 et FLAC du dossier actuellement explore (celui
+    affiche dans le tableau), sous-dossiers compris.
+
+    Demander seulement l'emplacement d'enregistrement, avec
+    default_playlist.xspf comme nom propose.
+
+    Afficher un message avec le nombre de pistes et le resultat
+    de la validation du fichier, ou un message d'erreur. Si
+    aucun dossier n'a ete explore, inviter a en choisir un.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00493">493</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a56dfa0b573cd1ddac986237b7b765048" name="a56dfa0b573cd1ddac986237b7b765048"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a56dfa0b573cd1ddac986237b7b765048">&#9670;&#160;</a></span>initialiser_lecteur()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.initialiser_lecteur </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Initialiser le lecteur audio uniquement au moment de son utilisation.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01507">1507</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a7bb23dea6c7993c4541f066fc868533a" name="a7bb23dea6c7993c4541f066fc868533a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7bb23dea6c7993c4541f066fc868533a">&#9670;&#160;</a></span>jouer_index()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.jouer_index </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Jouer le morceau d'indice donne dans la liste en cours, le
+    marquer et le selectionner dans le tableau, et remettre la
+    barre de progression a zero.
+Arguments :
+    index (int) : indice du morceau dans la liste de lecture.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01169">1169</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a9adc3dfceb876f612800d4e7dde65072" name="a9adc3dfceb876f612800d4e7dde65072"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9adc3dfceb876f612800d4e7dde65072">&#9670;&#160;</a></span>lancer_verification()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lancer_verification </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    (Re)demarrer la surveillance de la lecture, en annulant celle
+    qui serait deja programmee.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01433">1433</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a43764e51d64dfc5118b6c69c78dc2e86" name="a43764e51d64dfc5118b6c69c78dc2e86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43764e51d64dfc5118b6c69c78dc2e86">&#9670;&#160;</a></span>lire_au_clic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_au_clic </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Gerer un clic sur un autre morceau pendant une lecture (en
+    cours ou en pause). Si la lecture vient de « Lire une
+    playlist », le morceau est lu directement. Si elle a ete lancee
+    avec le bouton « Lire » (playlist ou dossier ouvert), la lecture
+    s'arrete et le bouton propose « Lire » pour le morceau choisi.
+    Sans lecture en cours, ne rien faire. Un glisser-deposer n'est
+    pas un clic.
+Arguments :
+    evenement (tkinter.Event) : relachement du bouton de la souris.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01022">1022</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="abeacfbb0e7351a1e3460d5f903fecb24" name="abeacfbb0e7351a1e3460d5f903fecb24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeacfbb0e7351a1e3460d5f903fecb24">&#9670;&#160;</a></span>lire_au_double_clic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_au_double_clic </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Lire directement le morceau sur lequel on double-clique dans
+    le tableau (les suivants s'enchainent), sauf s'il est deja
+    en cours de lecture.
+Arguments :
+    evenement (tkinter.Event) : double-clic dans le tableau.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01054">1054</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="af11d02fe27a9d44ac72a2c4c354dc484" name="af11d02fe27a9d44ac72a2c4c354dc484"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af11d02fe27a9d44ac72a2c4c354dc484">&#9670;&#160;</a></span>lire_morceau_selectionne()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_morceau_selectionne </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Lancer la lecture des morceaux affiches dans le tableau, a
+    partir du morceau selectionne, ou du premier s'il n'y a pas
+    de selection. Les morceaux suivants s'enchainent.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00950">950</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0c041fba852a26ed1240f28d735b7c89" name="a0c041fba852a26ed1240f28d735b7c89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c041fba852a26ed1240f28d735b7c89">&#9670;&#160;</a></span>lire_playlist_audio()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_playlist_audio </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Choisir une playlist XSPF, afficher ses pistes dans le tableau
+    et lancer sa lecture, piste par piste, depuis la premiere.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01090">1090</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a76509e331016cf30140645f1f2191f0c" name="a76509e331016cf30140645f1f2191f0c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a76509e331016cf30140645f1f2191f0c">&#9670;&#160;</a></span>marquer_piste()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.marquer_piste </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>chemin</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Marquer dans le tableau le morceau qui est joue en ajoutant
+    « ▶ » devant son nom, et retirer le marquage du morceau
+    precedent.
+Arguments :
+    chemin (str ou None) : chemin du morceau a marquer, ou None
+    pour retirer tout marquage.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01215">1215</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ace13dadb96c4c04c2d81711a6034096d" name="ace13dadb96c4c04c2d81711a6034096d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace13dadb96c4c04c2d81711a6034096d">&#9670;&#160;</a></span>masquer_commandes()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.masquer_commandes </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Masquer la barre de progression et les boutons
+    « precedent » et « suivant ».
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01153">1153</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a9f9aadd647b107c0d5287ec41f5bca3e" name="a9f9aadd647b107c0d5287ec41f5bca3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f9aadd647b107c0d5287ec41f5bca3e">&#9670;&#160;</a></span>mettre_a_jour_bouton_lire()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.mettre_a_jour_bouton_lire </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_evenement</em></span><span class="paramdefsep"> = </span><span class="paramdefval">None</span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher sur le bouton principal l'action qu'il va faire :
+    « Lire » (rien ne joue, ou un autre morceau est selectionne),
+    « Pause » ou « Reprendre » (le morceau en cours).
+Arguments :
+    _evenement (tkinter.Event ou None) : evenement de selection
+    du tableau.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00990">990</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a94e8444509728d788f340bc1a1f449d7" name="a94e8444509728d788f340bc1a1f449d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a94e8444509728d788f340bc1a1f449d7">&#9670;&#160;</a></span>mettre_a_jour_progression()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.mettre_a_jour_progression </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Deplacer le curseur de progression et le temps ecoule selon
+    la position de la lecture (sauf si l'utilisateur le tient).
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01393">1393</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aacffd9c46895adeed857cefc00624069" name="aacffd9c46895adeed857cefc00624069"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacffd9c46895adeed857cefc00624069">&#9670;&#160;</a></span>modifier_tags_selectionne()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.modifier_tags_selectionne </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Ouvrir la fenêtre de modification des tags du morceau
+    sélectionné dans le tableau.
+
+    La lecture est arrêtée avant, car le fichier en cours de
+    lecture ne peut pas toujours être modifié (Windows).
+
+Arguments :
+    Aucun.
+
+Valeur renvoyée :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00883">883</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a496c33d55b1f676ca5e16b85c5bcb8de" name="a496c33d55b1f676ca5e16b85c5bcb8de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a496c33d55b1f676ca5e16b85c5bcb8de">&#9670;&#160;</a></span>noter_clic()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.noter_clic </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Memoriser l'endroit ou l'on appuie dans le tableau, pour
+    distinguer un simple clic d'un glisser-deposer.
+Arguments :
+    evenement (tkinter.Event) : appui sur le bouton de la souris.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01010">1010</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a6f978cedfe246ad01f478dbbd15fe48a" name="a6f978cedfe246ad01f478dbbd15fe48a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f978cedfe246ad01f478dbbd15fe48a">&#9670;&#160;</a></span>ouvrir_playlist()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.ouvrir_playlist </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Rôle :
+    Rouvrir une playlist XSPF enregistrée : choisir le fichier,
+    puis afficher ses pistes dans le tableau avec leurs
+    métadonnées, à la place du contenu actuel.
+
+Arguments :
+    Aucun.
+
+Valeur renvoyée :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00562">562</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0cea190c2ff7744a47d3aba791ee2073" name="a0cea190c2ff7744a47d3aba791ee2073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cea190c2ff7744a47d3aba791ee2073">&#9670;&#160;</a></span>pendant_glisse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.pendant_glisse </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>_evenement</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Afficher le temps correspondant a la position du curseur
+    pendant que l'utilisateur le deplace.
+Arguments :
+    _evenement (tkinter.Event) : deplacement du curseur.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01341">1341</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a01db79bc560ce4750f96d133463d02d0" name="a01db79bc560ce4750f96d133463d02d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01db79bc560ce4750f96d133463d02d0">&#9670;&#160;</a></span>piste_precedente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.piste_precedente </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Revenir au debut du morceau en cours s'il est joue depuis
+    plus de 3 secondes (ou s'il est le premier), sinon passer
+    au morceau precedent.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01294">1294</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aef3df96dfc2ae7f7d427d1e828c8ed71" name="aef3df96dfc2ae7f7d427d1e828c8ed71"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef3df96dfc2ae7f7d427d1e828c8ed71">&#9670;&#160;</a></span>piste_suivante()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.piste_suivante </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Passer au morceau suivant de la liste en cours (sans effet
+    sur le dernier morceau).
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01280">1280</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aa24d4e43b13f52c277ff45cc29563b68" name="aa24d4e43b13f52c277ff45cc29563b68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa24d4e43b13f52c277ff45cc29563b68">&#9670;&#160;</a></span>rechercher_pochette()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.rechercher_pochette </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role : Rechercher sur Internet la pochette du morceau selectionne
+quand aucune n'est affichee, puis l'afficher. Un message est
+montre si aucun morceau n'est selectionne, si l'artiste ou
+l'album manque dans les tags, si rien n'est trouve ou en cas
+d'erreur.
+Arguments : Aucun.
+Valeur renvoyee : Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00828">828</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a6073a29a3e7142161fdfce491440113c" name="a6073a29a3e7142161fdfce491440113c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6073a29a3e7142161fdfce491440113c">&#9670;&#160;</a></span>selection_differente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.selection_differente </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Indiquer si le morceau selectionne dans le tableau n'est pas
+    celui qui est en cours de lecture.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    bool : True si un fichier est selectionne alors qu'une
+    lecture est en cours sur un autre morceau.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00973">973</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a04418599c108d112909e263a4ce6ce91" name="a04418599c108d112909e263a4ce6ce91"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04418599c108d112909e263a4ce6ce91">&#9670;&#160;</a></span>terminer_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.terminer_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Terminer la lecture apres le dernier morceau : arreter le
+    son, retirer le marquage et masquer les commandes.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01409">1409</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a84c0f4af5a0d94046f2a151a53b8e888" name="a84c0f4af5a0d94046f2a151a53b8e888"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84c0f4af5a0d94046f2a151a53b8e888">&#9670;&#160;</a></span>verifier_lecture()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.verifier_lecture </td>
+          <td>(</td>
+          <td class="paramtype"></td>          <td class="paramname"><span class="paramname"><em>self</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<pre class="fragment">Role :
+    Verifier la lecture sans bloquer Tkinter : mettre a jour la
+    barre de progression et, quand un morceau est termine
+    (3 verifications de suite sans son), lancer le suivant de
+    la liste et l'afficher dans le tableau.
+Arguments :
+    Aucun.
+Valeur renvoyee :
+    Aucune.
+</pre> 
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l01448">1448</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentation des données membres</h2>
+<a id="a2fbeb344ad849fc1ede3a9f08e5e0a28" name="a2fbeb344ad849fc1ede3a9f08e5e0a28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fbeb344ad849fc1ede3a9f08e5e0a28">&#9670;&#160;</a></span>afficher_metadonnees</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.afficher_metadonnees</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00313">313</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a6ca2604f2de1d2aed3ab321d7f381bc2" name="a6ca2604f2de1d2aed3ab321d7f381bc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ca2604f2de1d2aed3ab321d7f381bc2">&#9670;&#160;</a></span>apres_modification_tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.apres_modification_tags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00906">906</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae77186c24c15dd79a05223f22c8bce40" name="ae77186c24c15dd79a05223f22c8bce40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae77186c24c15dd79a05223f22c8bce40">&#9670;&#160;</a></span>barre_horizontale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.barre_horizontale</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Scrollbar(self.cadre_tableau,</div>
+<div class="line">                                               orient=<span class="stringliteral">&quot;horizontal&quot;</span>, command=self.tableau.xview)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00304">304</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a7e3a21521da1949234aa5805fdbaab6b" name="a7e3a21521da1949234aa5805fdbaab6b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e3a21521da1949234aa5805fdbaab6b">&#9670;&#160;</a></span>barre_verticale</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.barre_verticale</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Scrollbar(self.cadre_tableau,</div>
+<div class="line">                                             orient=<span class="stringliteral">&quot;vertical&quot;</span>, command=self.tableau.yview)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00307">307</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a1130a6bbcb2b1a89c8295724d12f200e" name="a1130a6bbcb2b1a89c8295724d12f200e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1130a6bbcb2b1a89c8295724d12f200e">&#9670;&#160;</a></span>bouton_dossier</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_dossier</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Choisir un dossier&quot;</span>,</div>
+<div class="line">                                         command=self.choisir_dossier)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00225">225</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="add432d0f051a9f0868dcd3f0d2921003" name="add432d0f051a9f0868dcd3f0d2921003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add432d0f051a9f0868dcd3f0d2921003">&#9670;&#160;</a></span>bouton_infos</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_infos</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Infos de l&#39;album&quot;</span>,</div>
+<div class="line">                                       command=self.afficher_infos_album)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00249">249</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="af7aea2d66e7ff0d9731ba7086b0ede01" name="af7aea2d66e7ff0d9731ba7086b0ede01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7aea2d66e7ff0d9731ba7086b0ede01">&#9670;&#160;</a></span>bouton_lire</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_lire</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(self.ligne_boutons, text=<span class="stringliteral">&quot;▶  Lire&quot;</span>,</div>
+<div class="line">                                      style=<span class="stringliteral">&quot;Lecture.TButton&quot;</span>, width=13,</div>
+<div class="line">                                      command=self.basculer_lecture)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00186">186</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a40a62e4fdb10439e6e384356fdd9d03f" name="a40a62e4fdb10439e6e384356fdd9d03f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a40a62e4fdb10439e6e384356fdd9d03f">&#9670;&#160;</a></span>bouton_lire_playlist</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_lire_playlist</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Lire une playlist&quot;</span>,</div>
+<div class="line">                                               command=self.lire_playlist_audio)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00243">243</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a29bbf13d66866536b78a40601695f6a6" name="a29bbf13d66866536b78a40601695f6a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29bbf13d66866536b78a40601695f6a6">&#9670;&#160;</a></span>bouton_morceau</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_morceau</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Choisir un morceau&quot;</span>,</div>
+<div class="line">                                         command=self.choisir_morceau)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00228">228</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a71fc5cbc4ef3a8104b998aea3deebcbc" name="a71fc5cbc4ef3a8104b998aea3deebcbc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71fc5cbc4ef3a8104b998aea3deebcbc">&#9670;&#160;</a></span>bouton_ouvrir_playlist</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_ouvrir_playlist</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Ouvrir une playlist&quot;</span>,</div>
+<div class="line">                                                 command=self.ouvrir_playlist)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00240">240</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ab6d488e983bbc145e6feb39afe427b86" name="ab6d488e983bbc145e6feb39afe427b86"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6d488e983bbc145e6feb39afe427b86">&#9670;&#160;</a></span>bouton_playlist</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_playlist</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Générer la playlist&quot;</span>,</div>
+<div class="line">                                          command=self.generer_playlist)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00237">237</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a7c2d97c5f9d2e8d462043ad70adcba5c" name="a7c2d97c5f9d2e8d462043ad70adcba5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c2d97c5f9d2e8d462043ad70adcba5c">&#9670;&#160;</a></span>bouton_pochette_web</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_pochette_web</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Chercher une pochette&quot;</span>,</div>
+<div class="line">                                              command=self.rechercher_pochette)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00252">252</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ab79bf950652e961cc939b08d4c1fc5f9" name="ab79bf950652e961cc939b08d4c1fc5f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab79bf950652e961cc939b08d4c1fc5f9">&#9670;&#160;</a></span>bouton_precedent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_precedent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(self.ligne_boutons, text=<span class="stringliteral">&quot;◀◀&quot;</span>, width=5,</div>
+<div class="line">                                           command=self.piste_precedente)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00184">184</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a61e08c4a75419774728cdb676aeabc7a" name="a61e08c4a75419774728cdb676aeabc7a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61e08c4a75419774728cdb676aeabc7a">&#9670;&#160;</a></span>bouton_sauvegarder_pochette</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_sauvegarder_pochette</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(</div>
+<div class="line">            self.zone_infos, text=<span class="stringliteral">&quot;Sauvegarder la pochette&quot;</span>,</div>
+<div class="line">            command=self.enregistrer_pochette, state=<span class="stringliteral">&quot;disabled&quot;</span>)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00273">273</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aefcbd059c7e2c54fdcd6fc21cfacfe52" name="aefcbd059c7e2c54fdcd6fc21cfacfe52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefcbd059c7e2c54fdcd6fc21cfacfe52">&#9670;&#160;</a></span>bouton_suivant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_suivant</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(self.ligne_boutons, text=<span class="stringliteral">&quot;▶▶&quot;</span>, width=5,</div>
+<div class="line">                                         command=self.piste_suivante)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00189">189</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a39a835bcf9d288b7a0dba84740e5c2c7" name="a39a835bcf9d288b7a0dba84740e5c2c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a39a835bcf9d288b7a0dba84740e5c2c7">&#9670;&#160;</a></span>bouton_tags</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.bouton_tags</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Button(menu, text=<span class="stringliteral">&quot;Modifier les tags&quot;</span>,</div>
+<div class="line">                                      command=self.modifier_tags_selectionne)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00231">231</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a79d412716fdde8ea84c47d972024189c" name="a79d412716fdde8ea84c47d972024189c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79d412716fdde8ea84c47d972024189c">&#9670;&#160;</a></span>cadre_audio</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.cadre_audio = tk.Frame(self.fenetre, bg=panneau)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00156">156</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a9b87ddbb74c9a51c9fbc3b605d0f871d" name="a9b87ddbb74c9a51c9fbc3b605d0f871d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9b87ddbb74c9a51c9fbc3b605d0f871d">&#9670;&#160;</a></span>cadre_tableau</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.cadre_tableau = tk.Frame(principal, bg=panneau)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00287">287</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a8d5882d41df47cc2d58b822a0a50afbe" name="a8d5882d41df47cc2d58b822a0a50afbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d5882d41df47cc2d58b822a0a50afbe">&#9670;&#160;</a></span>cadre_volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.cadre_volume = tk.Frame(self.cadre_audio, bg=panneau)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00163">163</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ab414d9def80d9faa23851c460f7a6414" name="ab414d9def80d9faa23851c460f7a6414"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab414d9def80d9faa23851c460f7a6414">&#9670;&#160;</a></span>cale_droite</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.cale_droite</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Frame(self.ligne_boutons, bg=panneau,</div>
+<div class="line">                                    width=largeur_cale, height=1)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00196">196</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ac46f7942955b72af4ffcef65f097ff60" name="ac46f7942955b72af4ffcef65f097ff60"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac46f7942955b72af4ffcef65f097ff60">&#9670;&#160;</a></span>cale_gauche</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.cale_gauche</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Frame(self.ligne_boutons, bg=panneau,</div>
+<div class="line">                                    width=largeur_cale, height=1)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00194">194</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="adc434685bee2c756fcbb5fd868f0e23f" name="adc434685bee2c756fcbb5fd868f0e23f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc434685bee2c756fcbb5fd868f0e23f">&#9670;&#160;</a></span>clic_direct</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui.MusicGUI.clic_direct = False</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00098">98</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0c44417bb0c40c603ccb63fb6e9389ce" name="a0c44417bb0c40c603ccb63fb6e9389ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c44417bb0c40c603ccb63fb6e9389ce">&#9670;&#160;</a></span>composeur</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.composeur = <a class="el" href="classcomposeur__playlist_1_1_composeur_playlist.html">ComposeurPlaylist</a>(contenu)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00256">256</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="acb3acb1782ad759f1d4d003ed2ae301b" name="acb3acb1782ad759f1d4d003ed2ae301b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acb3acb1782ad759f1d4d003ed2ae301b">&#9670;&#160;</a></span>curseur_position</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.curseur_position</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Scale(self.ligne_progression, from_=0, to=1,</div>
+<div class="line">                                          orient=<span class="stringliteral">&quot;horizontal&quot;</span>, length=240)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00205">205</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aacb816b0aacad146798e1a0e328b2c11" name="aacb816b0aacad146798e1a0e328b2c11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aacb816b0aacad146798e1a0e328b2c11">&#9670;&#160;</a></span>curseur_volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.curseur_volume</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Scale(self.cadre_volume, from_=0, to=100,</div>
+<div class="line">                                        orient=<span class="stringliteral">&quot;horizontal&quot;</span>, length=110)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00167">167</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0f3e90405d2b5ee0d864822a0fa6a09d" name="a0f3e90405d2b5ee0d864822a0fa6a09d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f3e90405d2b5ee0d864822a0fa6a09d">&#9670;&#160;</a></span>debut_glisse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.debut_glisse</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00212">212</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a04312c6208c5e675823e214d3d2e1bbf" name="a04312c6208c5e675823e214d3d2e1bbf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a04312c6208c5e675823e214d3d2e1bbf">&#9670;&#160;</a></span>donnees_pochette</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.donnees_pochette = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00100">100</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a3a615b54d7bbf5fe0f8e51f7cc4f28f2" name="a3a615b54d7bbf5fe0f8e51f7cc4f28f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a615b54d7bbf5fe0f8e51f7cc4f28f2">&#9670;&#160;</a></span>dossier_courant</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.dossier_courant = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00104">104</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a53f943c2cff008940b28c1d0aa1aa1e1" name="a53f943c2cff008940b28c1d0aa1aa1e1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53f943c2cff008940b28c1d0aa1aa1e1">&#9670;&#160;</a></span>duree_courante</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">float gui.MusicGUI.duree_courante = 0.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00095">95</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4fbaf06e0c6d156400aacb6d53ba0c36" name="a4fbaf06e0c6d156400aacb6d53ba0c36"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fbaf06e0c6d156400aacb6d53ba0c36">&#9670;&#160;</a></span>en_pause</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui.MusicGUI.en_pause = False</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00094">94</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a7671b16d2607f83deb36e6ca0a9364f0" name="a7671b16d2607f83deb36e6ca0a9364f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7671b16d2607f83deb36e6ca0a9364f0">&#9670;&#160;</a></span>fenetre</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fenetre = fenetre</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00086">86</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a0d5d73b52ba5df2934289e0a75509893" name="a0d5d73b52ba5df2934289e0a75509893"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d5d73b52ba5df2934289e0a75509893">&#9670;&#160;</a></span>fermer_fenetre</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fermer_fenetre</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00101">101</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aa82f9bdaf1fa5fcbe41aa66fa3920d58" name="aa82f9bdaf1fa5fcbe41aa66fa3920d58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa82f9bdaf1fa5fcbe41aa66fa3920d58">&#9670;&#160;</a></span>file_lecture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.file_lecture = []</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00090">90</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aaea3990573b9734372f3bd9446deeb50" name="aaea3990573b9734372f3bd9446deeb50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaea3990573b9734372f3bd9446deeb50">&#9670;&#160;</a></span>fin_glisse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.fin_glisse</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00214">214</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a41a8cb2ef16a3e1bc338957aecbdd4e0" name="a41a8cb2ef16a3e1bc338957aecbdd4e0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41a8cb2ef16a3e1bc338957aecbdd4e0">&#9670;&#160;</a></span>glisse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool gui.MusicGUI.glisse = False</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00096">96</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a273e5d5380b73a7135d85aaf4c407f9d" name="a273e5d5380b73a7135d85aaf4c407f9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a273e5d5380b73a7135d85aaf4c407f9d">&#9670;&#160;</a></span>image_pochette</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.image_pochette = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00099">99</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a65f22252035f1d9c932bf1fc3c01f19e" name="a65f22252035f1d9c932bf1fc3c01f19e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65f22252035f1d9c932bf1fc3c01f19e">&#9670;&#160;</a></span>index_lecture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.index_lecture = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00091">91</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aff0b7c4c6255d3e50e53656ecfc041b6" name="aff0b7c4c6255d3e50e53656ecfc041b6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff0b7c4c6255d3e50e53656ecfc041b6">&#9670;&#160;</a></span>label_album</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_album = ttk.Label(infos, text=&quot;Album :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00281">281</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a22b17aae50ca5d90459e608d800b1cc2" name="a22b17aae50ca5d90459e608d800b1cc2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22b17aae50ca5d90459e608d800b1cc2">&#9670;&#160;</a></span>label_artiste</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_artiste = ttk.Label(infos, text=&quot;Artiste :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00280">280</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4024055806d7fbb5049f4900095c7970" name="a4024055806d7fbb5049f4900095c7970"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4024055806d7fbb5049f4900095c7970">&#9670;&#160;</a></span>label_duree</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_duree = ttk.Label(infos, text=&quot;Duree :&quot;, style=&quot;Infos.TLabel&quot;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00282">282</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4892dbf439cc2306d71dca04ff7cdac4" name="a4892dbf439cc2306d71dca04ff7cdac4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4892dbf439cc2306d71dca04ff7cdac4">&#9670;&#160;</a></span>label_ecoule</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_ecoule</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Label(self.ligne_progression, text=<span class="stringliteral">&quot;0:00&quot;</span>, bg=panneau,</div>
+<div class="line">                                     fg=secondaire, font=(<span class="stringliteral">&quot;Segoe UI&quot;</span>, 9), width=5)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00203">203</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae73ec0578cf2017cd8cc47a416427b53" name="ae73ec0578cf2017cd8cc47a416427b53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae73ec0578cf2017cd8cc47a416427b53">&#9670;&#160;</a></span>label_lecture</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_lecture</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Label(self.cadre_audio,</div>
+<div class="line">                                      text=<span class="stringliteral">&quot;Lecture : arrêtée&quot;</span>, bg=panneau,</div>
+<div class="line">                                      fg=secondaire, font=(<span class="stringliteral">&quot;Segoe UI&quot;</span>, 11))</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00158">158</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a66d8c62b343d6455ea6281a1bd21e3ee" name="a66d8c62b343d6455ea6281a1bd21e3ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66d8c62b343d6455ea6281a1bd21e3ee">&#9670;&#160;</a></span>label_pochette</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_pochette</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Label(self.zone_infos, text=<span class="stringliteral">&quot;♫\nPochette&quot;</span>,</div>
+<div class="line">                                        bg=<span class="stringliteral">&quot;#334155&quot;</span>, fg=<span class="stringliteral">&quot;#c4b5fd&quot;</span>,</div>
+<div class="line">                                        font=(<span class="stringliteral">&quot;Segoe UI&quot;</span>, 12), width=12, height=5)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00269">269</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aac9f68c9a6010e5b706eaf417369efd4" name="aac9f68c9a6010e5b706eaf417369efd4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac9f68c9a6010e5b706eaf417369efd4">&#9670;&#160;</a></span>label_titre</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_titre = ttk.Label(infos, text=&quot;Titre :&quot;, style=&quot;Infos.TLabel&quot;, wraplength=480)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00279">279</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a14ba230c60c214cfa87e243fdd4d3e77" name="a14ba230c60c214cfa87e243fdd4d3e77"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a14ba230c60c214cfa87e243fdd4d3e77">&#9670;&#160;</a></span>label_total</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_total</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Label(self.ligne_progression, text=<span class="stringliteral">&quot;0:00&quot;</span>, bg=panneau,</div>
+<div class="line">                                    fg=secondaire, font=(<span class="stringliteral">&quot;Segoe UI&quot;</span>, 9), width=5)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00207">207</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae9bf142dd019537e29ae6eb590d308fb" name="ae9bf142dd019537e29ae6eb590d308fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9bf142dd019537e29ae6eb590d308fb">&#9670;&#160;</a></span>label_volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.label_volume</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  tk.Label(self.cadre_volume, text=<span class="stringliteral">&quot;100 %&quot;</span>, bg=panneau,</div>
+<div class="line">                                     fg=secondaire, font=(<span class="stringliteral">&quot;Segoe UI&quot;</span>, 9), width=5)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00170">170</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a19a55f4294324772ee7f91785308b4df" name="a19a55f4294324772ee7f91785308b4df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19a55f4294324772ee7f91785308b4df">&#9670;&#160;</a></span>lecteur</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lecteur = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00087">87</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="af26f3a7c8cefc2fc698937237f505af2" name="af26f3a7c8cefc2fc698937237f505af2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af26f3a7c8cefc2fc698937237f505af2">&#9670;&#160;</a></span>ligne_boutons</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.ligne_boutons = tk.Frame(zone_controles, bg=panneau)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00182">182</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a35814287b416a7f5b3f1a1e196195b3d" name="a35814287b416a7f5b3f1a1e196195b3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35814287b416a7f5b3f1a1e196195b3d">&#9670;&#160;</a></span>ligne_progression</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.ligne_progression = tk.Frame(zone_controles, bg=panneau)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00202">202</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a7f80442c508df0f073f9b47f789c4a28" name="a7f80442c508df0f073f9b47f789c4a28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f80442c508df0f073f9b47f789c4a28">&#9670;&#160;</a></span>lire_au_clic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_au_clic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00319">319</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a19e73cb125c9c296d26fae667aff60ee" name="a19e73cb125c9c296d26fae667aff60ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a19e73cb125c9c296d26fae667aff60ee">&#9670;&#160;</a></span>lire_au_double_clic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.lire_au_double_clic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00316">316</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a86db1ade41a30aaabef2792df007f3d0" name="a86db1ade41a30aaabef2792df007f3d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86db1ade41a30aaabef2792df007f3d0">&#9670;&#160;</a></span>mettre_a_jour_bouton_lire</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.mettre_a_jour_bouton_lire</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00315">315</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae38efdbf69a2f18de3763f3b02c14428" name="ae38efdbf69a2f18de3763f3b02c14428"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae38efdbf69a2f18de3763f3b02c14428">&#9670;&#160;</a></span>noter_clic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.noter_clic</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00318">318</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a18f75cc60fd410ee3be9e65b1523ed01" name="a18f75cc60fd410ee3be9e65b1523ed01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18f75cc60fd410ee3be9e65b1523ed01">&#9670;&#160;</a></span>pendant_glisse</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.pendant_glisse</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00213">213</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a46ac7cd6df65c5ed509ddb671b1ed276" name="a46ac7cd6df65c5ed509ddb671b1ed276"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46ac7cd6df65c5ed509ddb671b1ed276">&#9670;&#160;</a></span>piste_marquee</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.piste_marquee = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00093">93</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="ae148654fff72cfebf3d06a08252171c4" name="ae148654fff72cfebf3d06a08252171c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae148654fff72cfebf3d06a08252171c4">&#9670;&#160;</a></span>point_clic</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">tuple gui.MusicGUI.point_clic = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00097">97</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a4428db85bf530f76ded258ab9f0c0f78" name="a4428db85bf530f76ded258ab9f0c0f78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4428db85bf530f76ded258ab9f0c0f78">&#9670;&#160;</a></span>polls_inactifs</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int gui.MusicGUI.polls_inactifs = 0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00092">92</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a387735c1116634b56244e76174275c87" name="a387735c1116634b56244e76174275c87"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a387735c1116634b56244e76174275c87">&#9670;&#160;</a></span>tableau</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.tableau</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.Treeview(self.cadre_tableau,</div>
+<div class="line">                                    columns=(<span class="stringliteral">&quot;format&quot;</span>, <span class="stringliteral">&quot;titre&quot;</span>, <span class="stringliteral">&quot;artiste&quot;</span>, <span class="stringliteral">&quot;album&quot;</span>, <span class="stringliteral">&quot;duree&quot;</span>),</div>
+<div class="line">                                    show=<span class="stringliteral">&quot;tree headings&quot;</span>)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00289">289</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="a1dec15bedb3f83b66ead46692cb08853" name="a1dec15bedb3f83b66ead46692cb08853"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dec15bedb3f83b66ead46692cb08853">&#9670;&#160;</a></span>tache_audio</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.tache_audio = None</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00089">89</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aeb40eab78a88b20e3ab0651890b68812" name="aeb40eab78a88b20e3ab0651890b68812"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb40eab78a88b20e3ab0651890b68812">&#9670;&#160;</a></span>volume</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.volume = 1.0</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00088">88</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<a id="aabd1c595bd503d69d621c3454ce7980b" name="aabd1c595bd503d69d621c3454ce7980b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd1c595bd503d69d621c3454ce7980b">&#9670;&#160;</a></span>zone_infos</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">gui.MusicGUI.zone_infos</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Valeur initiale :</b><div class="fragment"><div class="line">=  ttk.LabelFrame(principal, text=<span class="stringliteral">&quot;Informations du morceau&quot;</span>,</div>
+<div class="line">                                         style=<span class="stringliteral">&quot;Infos.TLabelframe&quot;</span>, padding=10)</div>
+</div><!-- fragment -->
+<p class="definition">Définition à la ligne <a class="el" href="gui_8py_source.html#l00266">266</a> du fichier <a class="el" href="gui_8py_source.html">gui.py</a>.</p>
+
+</div>
+</div>
+<hr/>La documentation de cette classe a été générée à partir du fichier suivant :<ul>
+<li>src/gui/<a class="el" href="gui_8py_source.html">gui.py</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacegui.html">gui</a></li><li class="navelem"><a href="classgui_1_1_music_g_u_i.html">MusicGUI</a></li>
+    <li class="footer">Généré par <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>
