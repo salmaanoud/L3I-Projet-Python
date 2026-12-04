@@ -118,7 +118,7 @@ Le menu de gauche est organisé en trois parties : Bibliothèque, Playlists et I
 - Générer une playlist XSPF avec « Générer la playlist ».
 - Ouvrir une playlist XSPF avec « Ouvrir une playlist » : elle s'affiche dans le tableau.
 - Lire un morceau avec le bouton « Lire » (qui devient « Pause » puis « Reprendre »), ou en double-cliquant sur sa ligne. Les morceaux suivants s'enchaînent.
-- Lire les morceaux d'une playlist successivement avec « Lire une playlist » : la lecture démarre tout de suite, les boutons ◀◀ et ▶▶ passent au morceau précédent ou suivant, la barre de progression permet de se déplacer dans le morceau (temps écoulé et durée affichés), et un clic sur un autre morceau le lit directement.
+- Lire les morceaux d'une playlist successivement avec « Lire une playlist » : la lecture démarre tout de suite, les boutons « précédent » et « suivant » (les deux flèches de chaque côté du bouton « Lire ») passent au morceau précédent ou suivant, la barre de progression permet de se déplacer dans le morceau (temps écoulé et durée affichés), et un clic sur un autre morceau le lit directement.
 - Régler le volume avec le curseur « Volume », pendant la lecture ou avant de lancer un morceau.
 - Composer une playlist : glisser des morceaux (ou un dossier entier) du tableau vers le panneau « Ma playlist », réorganiser l'ordre en glissant les lignes, puis « Enregistrer la playlist » (format XSPF). Les boutons « Ajouter la sélection », « Retirer » et « Vider » font la même chose sans la souris, et la touche Suppr retire la ligne sélectionnée.
 - Afficher les informations de l'album et les paroles avec « Infos de l'album » (Internet requis).
