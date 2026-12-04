@@ -6,27 +6,43 @@
 - Ines LAIFAOUI
 - Meriem SIMYA
 
-## 2. Travail réalisé au 13 novembre 2026
+## 2. Travail réalisé (état final du projet)
 
 ### Meriem SIMYA
 - Création de la classe `Track` (`track.py`).
-- Extraction des métadonnées MP3 et FLAC (`metadata.py`).
-- Développement de l'interface en ligne de commande (`cli.py`) avec les options `-f`, `-d`, `-o` et `-h`.
-- Gestion des erreurs dans l'interface en ligne de commande.
--  Création de trente-six tests automatiques : classe `Track`, extraction des métadonnées et interface en ligne de commande (`test_track.py`, `test_metadata.py`, `test_cli.py`).
+- Extraction et écriture des métadonnées MP3 (ID3) et FLAC (Vorbis) (`metadata.py`).
+- Développement de l'interface en ligne de commande (`cli.py`) : options `-f`, `-d`, `-o` et `-h`, gestion des erreurs, modification des tags en console (`--title`, `--artist`, `--album`).
+- Pause, reprise et arrêt de la lecture au clavier en console (touches `p`, `r` et `s`), à la place de Ctrl+C.
+- Modification et sauvegarde des tags dans l'interface graphique (`editeur_tags.py`).
+- Composition d'une playlist par glisser-déposer dans l'interface graphique (`composeur_playlist.py`).
+- Réglage du volume dans l'interface graphique.
+- Corrections de l'interface graphique (menu de gauche, doublons dans `gui.py`).
+- Outils de test (`outils_audio.py`) et tests automatiques de ses modules.
+- Harmonisation de la documentation du code (en-têtes et docstrings).
+- Diagramme de classes, maquettes de l'interface et diagramme de Gantt mis à jour pour le rapport ; dépôt Moodle.
 
 ### Ines LAIFAOUI
-- Développement de l'exploration récursive des dossiers (`explorateur.py`).
-- Vérification des extensions et des types MIME des fichiers MP3 et FLAC.
-- Développement de la génération, de la lecture et de la validation des playlists XSPF (`playlist_xspf.py`).
-- Création de trente-sept tests automatiques : exploration des dossiers et playlists XSPF (`test_explorateur.py`, `test_playlist_xspf.py`).
+- Exploration récursive des dossiers avec vérification de l'extension et du type MIME (`explorateur.py`).
+- Génération, lecture et validation des playlists XSPF (`playlist_xspf.py`).
+- Informations d'album et paroles par Internet, en console (`-i`) et dans l'interface graphique (`api_web.py`, `fenetre_infos_album.py`).
+- Lecture d'un morceau ou d'une playlist en console (option `-p`).
+- Bouton « Ouvrir une playlist » et barre de lecture de l'interface graphique : morceau suivant et précédent, barre de progression.
+- Tests automatiques de ses modules.
+- Documentation générée avec Doxygen et mise à jour du README.
 
 ### Salma ANOUD
-- Développement de l'interface graphique avec Tkinter (`gui.py`).
-- Mise en place de la sélection des dossiers et des fichiers musicaux.
-- Affichage de l'arborescence et des métadonnées des morceaux.
+- Interface graphique avec Tkinter (`gui.py`) : fenêtre, sélection des dossiers et des fichiers, arborescence, tableau et affichage des métadonnées.
 - Intégration de la génération des playlists XSPF dans l'interface.
-- Création de six tests automatiques de l'interface graphique (`test_gui.py`).
+- Lecture audio des fichiers MP3 et FLAC et lecture des playlists (`lecteur_audio.py`).
+- Extraction, recherche sur Internet, affichage et sauvegarde des pochettes d'albums (`pochette.py`).
+- Tests automatiques de ses modules.
+- Première rédaction du rapport.
+
+### Travail commun
+- Dépôt GitHub partagé, Pull Requests et intégration des modules.
+- Conception de l'architecture et des classes.
+- Tests automatiques : chacun a écrit les tests de ses propres modules (plus de 330 tests au total).
+- README, rapport, diaporama et vidéo de démonstration.
 
 ## 3. Organisation du groupe
 
@@ -34,12 +50,12 @@ Le projet est réalisé en mode hybride, avec une organisation combinant le trav
 
 Chaque membre est responsable des fonctionnalités qui lui ont été attribuées, conformément au diagramme de Gantt.
 
-Le dépôt GitHub commun permet de partager le code source, de suivre les modifications et d'intégrer progressivement les différents modules du projet.
+Le dépôt GitHub commun permet de partager le code source, de suivre les modifications et d'intégrer progressivement les différents modules du projet, par branches et Pull Requests.
 
 Les membres du groupe collaborent pour assurer la cohérence entre les différentes fonctionnalités de l'application.
 
-## 4. Travaux prévus après le point d'avancement
+## 4. Travaux restants
 
-- **Meriem :** modification et sauvegarde des tags musicaux.
-- **Ines :** intégration d'une API web pour les informations des albums et les paroles.
-- **Salma :** ajout de la lecture audio dans l'application.
+- Nettoyage du code.
+- Rapport, diaporama et vidéo de démonstration.
+- Dépôt de l'archive sur Moodle et partage par lien Smash.
