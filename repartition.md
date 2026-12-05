@@ -54,6 +54,16 @@ Le dépôt GitHub commun permet de partager le code source, de suivre les modifi
 
 Les membres du groupe collaborent pour assurer la cohérence entre les différentes fonctionnalités de l'application.
 
+### Chef de projet (roulement mensuel)
+
+Suite à la consigne donnée lors du premier point d'avancement, un chef de projet est nommé pour chaque mois du projet, avec un roulement entre les trois membres du groupe. Le chef de projet du mois organise le travail, veille au respect des échéances et à la cohérence entre les modules, et sert de point de contact pour le groupe.
+
+| Période | Chef de projet |
+|---|---|
+| Octobre 2026 | Salma ANOUD |
+| Novembre 2026 | Ines LAIFAOUI |
+| Décembre 2026 | Meriem SIMYA |
+
 ## 4. Travaux restants
 
 - Nettoyage du code.
