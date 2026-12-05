@@ -25,8 +25,7 @@
 - Exploration récursive des dossiers avec vérification de l'extension et du type MIME (`explorateur.py`).
 - Génération, lecture et validation des playlists XSPF (`playlist_xspf.py`).
 - Informations d'album et paroles par Internet, en console (`-i`) et dans l'interface graphique (`api_web.py`, `fenetre_infos_album.py`).
-- Lecture d'un morceau ou d'une playlist en console (option `-p`).
-- Bouton « Ouvrir une playlist » et barre de lecture de l'interface graphique : morceau suivant et précédent, barre de progression.
+- Barre de lecture de l'interface graphique : morceau suivant et précédent, barre de progression.
 - Tests automatiques de ses modules.
 - Documentation générée avec Doxygen et mise à jour du README.
 
@@ -34,6 +33,8 @@
 - Interface graphique avec Tkinter (`gui.py`) : fenêtre, sélection des dossiers et des fichiers, arborescence, tableau et affichage des métadonnées.
 - Intégration de la génération des playlists XSPF dans l'interface.
 - Lecture audio des fichiers MP3 et FLAC et lecture des playlists (`lecteur_audio.py`).
+- Lecture d'un morceau ou d'une playlist en console (option `-p`).
+- Réouverture d'une playlist enregistrée : bouton « Ouvrir une playlist » de l'interface graphique.
 - Extraction, recherche sur Internet, affichage et sauvegarde des pochettes d'albums (`pochette.py`).
 - Tests automatiques de ses modules.
 - Première rédaction du rapport.
