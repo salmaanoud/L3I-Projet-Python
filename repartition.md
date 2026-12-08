@@ -1,4 +1,4 @@
-# Répartition du travail — Groupe projet 03
+# Répartition du travail - Groupe projet 03
 
 ## 1. Membres du groupe
 
