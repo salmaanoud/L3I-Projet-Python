@@ -288,6 +288,7 @@ def lire_touche():
         str : la touche en minuscule, ou "" si rien n'a été tapé
     """
     if os.name == "nt":
+        #Sous Windows avec le module msvcrt : kbhit() dit si une touche est en attente, getwch() la lit directement
         import msvcrt
         return msvcrt.getwch().lower() if msvcrt.kbhit() else ""
     import select

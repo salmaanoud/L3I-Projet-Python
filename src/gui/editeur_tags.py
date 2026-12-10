@@ -69,7 +69,9 @@ class EditeurTags(tk.Toplevel):
         super().__init__(parent)
         self.chemin = chemin
         self.track = None
+        #Fonction de rappel donnée par la fenêtre principale, appelée après l'écriture
         self.apres_enregistrement = apres_enregistrement
+        #Tags d'origine, pour savoir plus tard quels champs ont été modifiés
         self.valeurs_initiales = {
             "title": morceau.title,
             "artist": morceau.artist,
@@ -128,22 +130,25 @@ class EditeurTags(tk.Toplevel):
         Valeur renvoyée :
             Aucune.
         """
+        #On ne garde que les champs différents de leur valeur d'origine
         modifications = {}
         for cle, zone in self.champs.items():
             valeur = zone.get().strip()
             if valeur != self.valeurs_initiales[cle]:
                 modifications[cle] = valeur
-
+        #Rien de modifié : on ne touche pas au fichier
         if not modifications:
             self.destroy()
             return
 
         try:
+            #Ecrit les tags et renvoie le morceau relu depuis le fichier
             self.track = write_metadata(self.chemin, **modifications)
         except ValueError as erreur:
+            #L'écriture a échoué : message d'erreur, la fenêtre reste ouverte
             messagebox.showerror("Erreur", str(erreur), parent=self)
             return
-
+        #Succès : on prévient la fenêtre principale avec le nouveau Track
         if self.apres_enregistrement is not None:
             self.apres_enregistrement(self.track)
         self.destroy()

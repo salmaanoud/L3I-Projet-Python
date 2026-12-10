@@ -139,9 +139,7 @@ class ComposeurPlaylist(tk.Frame):
 
         self._maj_compteur()
 
-    # ------------------------------------------------------------------
     # Contenu de la playlist
-    # ------------------------------------------------------------------
 
     def activer_glisser(self, source):
         """
@@ -379,10 +377,7 @@ class ComposeurPlaylist(tk.Frame):
         mot = "morceaux" if nombre > 1 else "morceau"
         self.label_compteur.config(text=f"{nombre} {mot}")
 
-    # ------------------------------------------------------------------
     # Enregistrement
-    # ------------------------------------------------------------------
-
     def enregistrer(self):
         """
         Rôle :
@@ -431,9 +426,9 @@ class ComposeurPlaylist(tk.Frame):
         messagebox.showinfo("Playlist enregistrée", message)
         return sortie
 
-    # ------------------------------------------------------------------
+
     # Glisser-déposer (événements de la souris)
-    # ------------------------------------------------------------------
+
 
     def _presser(self, evenement):
         """

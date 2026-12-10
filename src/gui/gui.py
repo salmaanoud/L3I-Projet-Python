@@ -903,8 +903,10 @@ class MusicGUI:
 
         self.arreter_lecture()
         try:
+            #On donne à l'éditeur la fct à appeler quand l'enregistrement a réusi
             EditeurTags(self.fenetre, selection[0], self.apres_modification_tags)
         except ValueError as erreur:
+            #Le fichier n'a pas pu être lu: la fenêtre d'édition ne s'ouvre pas
             messagebox.showerror("Erreur", str(erreur))
 
     def apres_modification_tags(self, morceau):
